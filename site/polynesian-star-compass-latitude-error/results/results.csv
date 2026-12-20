@@ -1,0 +1,5 @@
+err_deg,cross_track_km,hits_55km_screen
+0.5,26.2,true
+1,52.4,true
+2,104.7,false
+4,209.3,false

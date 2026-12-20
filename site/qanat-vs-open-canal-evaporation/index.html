@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qanat vs. Open Desert Canal</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #272 · Arid Hydraulics · Derivative (OM/AE/GLOBAL)</div><h1>How much water does an underground qanat save over an open desert canal?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Water lost to evaporation (% of 4 MLD supply) by desert transit length</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Length comparison</h3><a class="small" href="calculator.html">Slide canal length &amp; pan evap →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Qanat Evaporation Audit', brandSub: 'Underground Tunnel vs Desert Sun', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { transitLoss } from './js/model.js';
+const data = await (await fetch('./data/qanat.json')).json();
+const rows=data.lengths_km.map(l=>transitLoss(data,l));
+document.getElementById('thesis').innerHTML = `At <strong>40 km under 10 mm/day desert sun</strong>, an open canal evaporates <strong>${rows[3].openLossPct.toFixed(0)}% of flow</strong> (${rows[3].openLossMld.toFixed(2)} MLD). A qanat cuts that loss <strong>98%</strong> down to <strong>${rows[3].qanatLossPct.toFixed(1)}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${rows[1].openLossPct.toFixed(1)}%</b><span>10 km open loss</span></div><div class="kpi bad"><b>${rows[2].openLossPct.toFixed(1)}%</b><span>20 km open loss</span></div><div class="kpi bad"><b>${rows[3].openLossPct.toFixed(0)}%</b><span>40 km open loss</span></div><div class="kpi good"><b>${rows[3].qanatLossPct.toFixed(1)}%</b><span>40 km qanat loss</span></div>`;
+const W=680,H=190,sx=scale(0,30,130,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,122,y+17,`${r.lenKm} km`,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+3,width:Math.max(3,sx(r.openLossPct)-130),height:20,rx:3,fill:COL.terra},g);text(g,sx(r.openLossPct)+6,y+18,`${r.openLossPct.toFixed(1)}% open vs ${r.qanatLossPct.toFixed(2)}% qanat`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Length</th><th class="num">Open MLD</th><th class="num">Open %</th><th class="num">Qanat %</th><th class="num">Saved MLD</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.lenKm} km</td><td class="num">${r.openLossMld.toFixed(2)}</td><td class="num">${r.openLossPct.toFixed(1)}%</td><td class="num">${r.qanatLossPct.toFixed(2)}%</td><td class="num">${r.savedMld.toFixed(2)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

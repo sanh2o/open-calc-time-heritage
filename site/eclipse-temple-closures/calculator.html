@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sutak Lab · Eclipse Closures</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Tradition Settings</div><h1>Compare solar-only vs. solar+lunar sutak rules</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-l">Include lunar eclipses?</label><select id="sel-l"><option value="1">Yes (Solar + Lunar)</option><option value="0">No (Solar only)</option></select></div>
+<div class="ctl"><label>Mean eclipse duration (h) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1.5" max="5.0" step="0.5" value="3.0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Decadal closure hours</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { closureStats } from './js/model.js';
+renderChrome({ brandMain: 'Eclipse Temple Closures', brandSub: 'Sutak hours per decade', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Sutak Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/eclipses.json')).json();
+const sl = document.getElementById('sel-l'), rd = document.getElementById('r-d');
+function render() {
+  const incL = sl.value === '1', dur = +rd.value;
+  document.getElementById('l-d').textContent = `${dur.toFixed(1)} h`;
+  history.replaceState(null, '', `?${new URLSearchParams({ lunar: sl.value, dur: String(dur) })}`);
+  const rows = closureStats(data.cities, { includeLunar: incL, durationH: dur });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi warn"><b>${rows[0].closureDaysDec.toFixed(2)} d</b><span>Varanasi days eq./dec</span></div><div class="kpi"><b>${rows[0].totalHrsDec.toFixed(0)} h</b><span>Varanasi hrs/dec</span></div><div class="kpi"><b>${rows[4].totalHrsDec.toFixed(0)} h</b><span>Toronto hrs/dec</span></div><div class="kpi"><b>${rows[0].eventCountDec.toFixed(1)}</b><span>Events/decade</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 195, sx = scale(0, Math.max(80, rows[1].totalHrsDec)*1.15, 140, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 14 + i*35; text(g, 132, y+17, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:140,y:y+3,width:sx(r.totalHrsDec)-140,height:20,rx:3,fill:incL?COL.indigo:COL.sage},g); text(g, sx(r.totalHrsDec)+5, y+17, `${r.totalHrsDec.toFixed(0)} h`, {class:'lbl'}); });
+}
+[sl, rd].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

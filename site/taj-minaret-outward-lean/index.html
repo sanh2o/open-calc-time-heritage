@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taj Minarets Outward Lean Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #176 · Rigid-Body Mechanics vs. Legend</div><h1>Were the Taj Mahal’s minarets really engineered to lean outward?</h1><p class="thesis">Survey data shows <strong>asymmetric leans from 3.5 cm (0.05°) to 21.6 cm (0.31°)</strong>. At 0.2g earthquake shaking, seismic torque dwarfs tilt torque by <strong>37×–229×</strong>—and a 40 m tower ~47 m away misses the tomb wall by <strong>7 m</strong> even falling straight inward.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Measured outward tilt across the four minarets (cm)</h3><div id="chart-tilt"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Survey &amp; torque ledger</h3><a class="small" href="calculator.html">Test earthquake PGA &amp; tilt →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { minaretAudit } from './js/model.js';
+renderChrome({ brandMain: 'Taj Minaret Lean Audit', brandSub: 'Geometry & Quake', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Torque Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Published Survey of India / ASI measurements</span><span>MIT License</span>' });
+const data = await (await fetch('./data/minarets.json')).json();
+const rows = data.minarets.map((m) => minaretAudit(m, 0.20));
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi warn"><b>3.5–21.6 cm</b><span>Measured tilts (6× asymmetric)</span></div><div class="kpi"><b>0.05°–0.31°</b><span>Lean angles (40 m height)</span></div><div class="kpi good"><b>+7 m</b><span>Gap even if falling straight inward</span></div><div class="kpi bad"><b>37×–229×</b><span>0.2g quake torque vs gravity tilt</span></div>`;
+const W = 680, H = 190, sx = scale(0, 26, 200, W - 80);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-tilt'));
+rows.forEach((r, i) => {
+  const y = 18 + i * 40;
+  text(s, 192, y+18, `${r.id} · ${r.name}`, {'text-anchor':'end','font-size':11.5});
+  const b = svg('rect', { x: 200, y: y+4, width: Math.max(4, sx(r.tilt_cm)-200), height: 22, rx: 3, fill: i === 0 ? COL.terra : COL.ochre }, s);
+  text(s, sx(r.tilt_cm)+6, y+19, `${r.tilt_cm} cm (${r.angleDeg.toFixed(2)}°)`, {class:'lbl'});
+  hover(b, `<b>${r.id}</b><br>Quake/tilt torque ratio @ 0.2g: ${r.torqueRatio.toFixed(0)}×`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Minaret</th><th class="num">Tilt</th><th class="num">Angle</th><th class="num">Gap Inward</th><th class="num">Torque @ 0.2g</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.id} (${r.name})</td><td class="num">${r.tilt_cm} cm</td><td class="num">${r.angleDeg.toFixed(2)}°</td><td class="num">+${r.gapIfInwardM.toFixed(0)} m</td><td class="num">${r.torqueRatio.toFixed(0)}×</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

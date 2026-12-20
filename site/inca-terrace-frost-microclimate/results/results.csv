@@ -1,0 +1,5 @@
+ring,depth_m,day_c,night_c,night_buffer_c,equiv_alt_drop_m
+rim,0,16.0,-2.0,0.0,0
+upper,10,19.5,0.2,2.2,538
+mid,20,23.0,1.8,3.8,1077
+bot,30,27.5,2.9,4.9,1769

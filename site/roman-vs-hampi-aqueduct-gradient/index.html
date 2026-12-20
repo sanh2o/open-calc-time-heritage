@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roman vs. Hampi Aqueduct Gradients</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #271 · Historical Hydraulics · Derivative (FR/ES/IN)</div><h1>How do Roman stone aqueducts stack up against Hampi’s gravity channels?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Gravity flow capacity (million litres / day, Manning n=0.018)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Cross-civilization comparison</h3><a class="small" href="calculator.html">Slide slope &amp; roughness →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Ancient Aqueduct Slopes', brandSub: 'Manning Velocity &amp; Silt Floor', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { manningFlow } from './js/model.js';
+const data = await (await fetch('./data/aqueducts.json')).json();
+const rows=data.channels.map(c=>manningFlow(c,{n:data.n}));
+document.getElementById('thesis').innerHTML = `Separated by 1,500 years, engineers converged on <strong>0.34–1.0 m/km gravity grades</strong>: <strong>Pont du Gard ${rows[0].mld.toFixed(1)} MLD</strong>, <strong>Hampi ${rows[1].mld.toFixed(1)} MLD</strong>, <strong>Segovia ${rows[2].mld.toFixed(1)} MLD</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].mld.toFixed(1)} MLD</b><span>Pont du Gard (0.34 m/km)</span></div><div class="kpi good"><b>${rows[1].mld.toFixed(1)} MLD</b><span>Hampi (0.60 m/km)</span></div><div class="kpi"><b>${rows[2].mld.toFixed(1)} MLD</b><span>Segovia (1.0 m/km)</span></div><div class="kpi"><b>0.6 m/s</b><span>Silt self-clean floor</span></div>`;
+const W=680,H=165,sx=scale(0,65,205,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,196,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+4,width:Math.max(3,sx(r.mld)-205),height:22,rx:3,fill:i===1?COL.ochre:COL.teal},g);text(g,sx(r.mld)+6,y+19,`${r.mld.toFixed(1)} MLD (${r.velMs.toFixed(2)} m/s)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Aqueduct</th><th class="num">Slope</th><th class="num">Vel (m/s)</th><th class="num">Flow MLD</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.sKm} m/km</td><td class="num">${r.velMs.toFixed(2)}</td><td class="num">${r.mld.toFixed(1)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ramadan Daylight Swing (33-Yr Cycle)</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #274 · Astronomical Calendar · Derivative (SA/IN/GB/NO/GLOBAL)</div><h1>How many daylight hours does Ramadan fasting swing across latitudes over 33 years?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>33-year seasonal swing in daylight + twilight hours (shortest vs. longest)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Latitude table</h3><a class="small" href="calculator.html">Slide any latitude (0–70°N) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Lunar-Solar Drift', brandSub: 'Daylight Hours by Latitude', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { cycleSwing } from './js/model.js';
+const data = await (await fetch('./data/hijri.json')).json();
+const rows=data.cities.map(c=>({...c,...cycleSwing(c.lat,{twilightHrs:data.twilight_hrs})}));
+document.getElementById('thesis').innerHTML = `As the lunar year drifts <strong>−10.87 d/yr</strong>, fasting hours swing <strong>${rows[0].swingHrs.toFixed(1)} h in Mecca</strong>, <strong>${rows[1].swingHrs.toFixed(1)} h in Delhi</strong>, and <strong>${rows[2].swingHrs.toFixed(1)} h in London</strong> over 33.6 years.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].swingHrs.toFixed(1)} h</b><span>Mecca swing</span></div><div class="kpi"><b>${rows[1].swingHrs.toFixed(1)} h</b><span>Delhi swing</span></div><div class="kpi warn"><b>${rows[2].swingHrs.toFixed(1)} h</b><span>London swing</span></div><div class="kpi bad"><b>${rows[3].swingHrs.toFixed(1)} h</b><span>Tromsø (solar ext.)</span></div>`;
+const W=680,H=190,sx=scale(0,25,180,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,172,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:sx(r.minFast),y:y+3,width:Math.max(4,sx(r.maxFast)-sx(r.minFast)),height:20,rx:3,fill:COL.indigo},g);text(g,sx(r.maxFast)+6,y+18,`${r.minFast.toFixed(1)}–${r.maxFast.toFixed(1)} h`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>City</th><th class="num">Winter Min</th><th class="num">Summer Max</th><th class="num">33-yr Swing</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.minFast.toFixed(1)} h</td><td class="num">${r.maxFast.toFixed(1)} h</td><td class="num">${r.swingHrs.toFixed(1)} h</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

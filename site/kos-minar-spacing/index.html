@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mughal Kos Minar Spacing</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #183 · Historical Metrology</div><h1>Do Mughal kos minars match one standard kos?</h1><p class="thesis" id="thesis-km">Checking inter-pillar spacings against historical definitions...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Mean absolute error (km) vs. 4 historical kos definitions</h3><div id="chart-km"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Definition fit test</h3><a class="small" href="calculator.html">Inspect individual pillar spacings →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { kosStats } from './js/model.js';
+renderChrome({ brandMain: 'Kos Minar Spacing', brandSub: 'Mughal metrology audit', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Fit Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative GT-Road spacings</span><span>MIT License</span>' });
+const data = await (await fetch('./data/kos.json')).json();
+const s = kosStats(data);
+document.getElementById('thesis-km').innerHTML = `Mean spacing across ${s.n} illustrative GT-Road intervals is <strong>${s.meanKm.toFixed(2)} ± ${s.stdKm.toFixed(2)} km</strong> — tightly matching the <strong>Akbari kos (3.22 km, ~2 miles)</strong> within <strong>${s.defs[1].absErrPct.toFixed(1)}%</strong>.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${s.meanKm.toFixed(2)} km</b><span>Observed mean spacing</span></div><div class="kpi"><b>±${s.stdKm.toFixed(2)} km</b><span>Std deviation (CV ${s.cvPct.toFixed(1)}%)</span></div><div class="kpi good"><b>${s.defs[1].absErrPct.toFixed(1)}%</b><span>Mismatch vs. Akbari</span></div><div class="kpi bad"><b>${s.defs[0].absErrPct.toFixed(0)}%</b><span>Mismatch vs. short kos</span></div>`;
+const W = 680, H = 195, sx = scale(0, 1.65, 225, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-km'));
+s.defs.forEach((d, i) => { const y = 20 + i*40; text(g, 217, y+18, d.name, {'text-anchor':'end','font-size':11}); const b = svg('rect',{x:225,y:y+4,width:Math.max(4,sx(d.maeKm)-225),height:21,rx:3,fill:d.maeKm<0.15?COL.sage:COL.terra},g); text(g, sx(d.maeKm)+6, y+18, `${d.maeKm.toFixed(3)} km MAE`, {class:'lbl'}); hover(b, `<b>${d.name}</b><br>Error: ${d.errPct>0?'+':''}${d.errPct.toFixed(1)}%`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Definition</th><th class="num">Length</th><th class="num">Error %</th><th class="num">MAE (km)</th></tr></thead><tbody>` + s.defs.map((d) => `<tr><td>${d.name}</td><td class="num">${d.km.toFixed(2)} km</td><td class="num">${d.errPct>0?'+':''}${d.errPct.toFixed(1)}%</td><td class="num">${d.maeKm.toFixed(3)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

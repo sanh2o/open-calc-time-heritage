@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polynesian Star-Compass Drift</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #277 · Celestial Wayfinding · Original (NZ/GLOBAL)</div><h1>How many kilometres off course does a 1° star-angle error put a Pacific canoe?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Cross-track drift (km) over 3,000 km vs. 55 km bird/cloud island screen</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Bearing error table</h3><a class="small" href="calculator.html">Slide distance &amp; angle error →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Star-Compass Error', brandSub: 'Cross-Track Drift Over 3,000 km', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { driftKm } from './js/model.js';
+const data = await (await fetch('./data/wayfind.json')).json();
+const rows=data.errors_deg.map(e=>driftKm(data.dist_km,e,{screenKm:data.screen_km}));
+document.getElementById('thesis').innerHTML = `Over <strong>3,000 km</strong>, a <strong>1.0° star-angle error</strong> drifts <strong>${rows[1].crossKm.toFixed(1)} km</strong> — still caught by a <strong>55 km bird/cloud screen</strong>. A <strong>4° slip drifts ${rows[3].crossKm.toFixed(0)} km</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].crossKm.toFixed(0)} km</b><span>0.5° error (hits)</span></div><div class="kpi good"><b>${rows[1].crossKm.toFixed(1)} km</b><span>1.0° error (hits)</span></div><div class="kpi warn"><b>${rows[2].crossKm.toFixed(0)} km</b><span>2.0° error (misses)</span></div><div class="kpi bad"><b>${rows[3].crossKm.toFixed(0)} km</b><span>4.0° error (misses)</span></div>`;
+const W=680,H=190,sx=scale(0,240,120,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(55),x2:sx(55),y1:10,y2:H-16,stroke:COL.teal,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=16+i*40;text(g,112,y+17,`${r.errDeg.toFixed(1)}° err`,{'text-anchor':'end','font-size':12});svg('rect',{x:120,y:y+3,width:Math.max(3,sx(r.crossKm)-120),height:20,rx:3,fill:r.hitScreen?COL.teal:COL.terra},g);text(g,sx(r.crossKm)+6,y+18,`${r.crossKm.toFixed(1)} km (${r.hitScreen?'Caught':'Missed'})`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Angle Error</th><th class="num">Drift (km)</th><th>55 km Screen?</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.errDeg.toFixed(1)}°</td><td class="num">${r.crossKm.toFixed(1)} km</td><td>${r.hitScreen?'Hits':'Misses'}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

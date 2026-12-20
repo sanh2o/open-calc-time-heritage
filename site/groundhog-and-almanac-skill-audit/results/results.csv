@@ -1,0 +1,6 @@
+forecaster,acc_pct,base_rate_pct,skill_vs_coin,skill_vs_base
+phil,39,75,-0.22,-1.44
+willie,35,68,-0.30,-1.03
+almanac,51,50,0.02,0.02
+coin,50,50,0.00,0.00
+dumb,75,75,0.50,0.00

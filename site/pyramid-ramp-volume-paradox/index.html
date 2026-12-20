@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Great Pyramid Ramp Volume Paradox</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #278 · Monument Physics · Original (EG)</div><h1>How big would a straight ramp to build the Great Pyramid have to be?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Straight-ramp volume vs. Great Pyramid itself (2.58M m³)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Ramp geometry table</h3><a class="small" href="calculator.html">Slide grade % &amp; width →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Pyramid Ramp Paradox', brandSub: 'Ramp Rubble vs Khufu Stone', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { rampVolume } from './js/model.js';
+const data = await (await fetch('./data/pyramid.json')).json();
+const rows=data.grades_pct.map(g=>rampVolume(data,g));
+document.getElementById('thesis').innerHTML = `A straight <strong>5% ramp</strong> to 146.6 m runs <strong>${rows[0].lengthKm.toFixed(2)} km</strong> and takes <strong>${rows[0].volMm3.toFixed(1)}M m³ — ${rows[0].ratioVsPyr.toFixed(1)}× the Great Pyramid itself</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>2.58M m³</b><span>Khufu pyramid</span></div><div class="kpi bad"><b>${rows[0].ratioVsPyr.toFixed(1)}×</b><span>5% straight ramp</span></div><div class="kpi warn"><b>${rows[3].ratioVsPyr.toFixed(1)}×</b><span>10% straight ramp</span></div><div class="kpi"><b>${rows[0].lengthKm.toFixed(2)} km</b><span>5% ramp length</span></div>`;
+const W=680,H=205,sx=scale(0,28,125,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(2.58),x2:sx(2.58),y1:10,y2:H-16,stroke:COL.teal,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=14+i*36;text(g,117,y+17,`${r.gradePct}% grade`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:125,y:y+3,width:Math.max(3,sx(r.volMm3)-125),height:20,rx:3,fill:COL.terra},g);text(g,sx(r.volMm3)+6,y+18,`${r.volMm3.toFixed(1)}M m³ (${r.ratioVsPyr.toFixed(1)}×)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Grade</th><th class="num">Length</th><th class="num">Ramp m³</th><th class="num">× Pyramid</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.gradePct}%</td><td class="num">${r.lengthKm.toFixed(2)} km</td><td class="num">${r.volMm3.toFixed(1)}M</td><td class="num">${r.ratioVsPyr.toFixed(1)}×</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

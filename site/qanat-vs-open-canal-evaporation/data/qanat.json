@@ -1,0 +1,1 @@
+{"schema":"qanat-evap-v1","sources":{"basis":"Illustrative arid desert transit (10\u201340 km open canal, 2.5 m wide, 10 mm/day pan evap vs 0.2 mm/day enclosed qanat)"},"width_m":2.5,"flow_mld":4.0,"open_evap_mm_day":10.0,"qanat_evap_mm_day":0.2,"lengths_km":[5,10,20,40]}

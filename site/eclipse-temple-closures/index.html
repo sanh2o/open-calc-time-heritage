@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eclipse Temple Closures</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #182 · Astronomy × Ritual Calendar</div><h1>How many days do eclipses close temples in a decade?</h1><p class="thesis" id="thesis-ec">Computing sutak + eclipse duration hours...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total sutak + eclipse closure hours per decade</h3><div id="chart-ec"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">5-city decadal visibility &amp; closure hours</h3><a class="small" href="calculator.html">Toggle lunar eclipses &amp; duration →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { closureStats } from './js/model.js';
+renderChrome({ brandMain: 'Eclipse Temple Closures', brandSub: 'Sutak hours per decade', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Sutak Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Saros-cycle average visibility</span><span>MIT License</span>' });
+const data = await (await fetch('./data/eclipses.json')).json();
+const rows = closureStats(data.cities);
+document.getElementById('thesis-ec').innerHTML = `At <strong>~12 visible eclipses per decade</strong>, strict 12 h solar / 9 h lunar sutak adds up to <strong>${rows[0].closureDaysDec.toFixed(1)}–${rows[1].closureDaysDec.toFixed(1)} days-equivalent closed every 10 years</strong> (<strong>${Math.round(rows[0].totalHrsDec)}–${Math.round(rows[1].totalHrsDec)} hours</strong>) — with lunar eclipses driving most of the total.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi"><b>${rows[0].eventCountDec.toFixed(1)}</b><span>Varanasi eclipses/dec</span></div><div class="kpi warn"><b>${rows[0].closureDaysDec.toFixed(2)} d</b><span>Varanasi days eq./dec</span></div><div class="kpi bad"><b>${rows[1].totalHrsDec.toFixed(0)} h</b><span>Chennai hrs/dec</span></div><div class="kpi"><b>12 h / 9 h</b><span>Solar / lunar sutak</span></div>`;
+const W = 680, H = 205, sx = scale(0, 185, 165, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ec'));
+rows.forEach((r, i) => { const y = 18 + i*36; text(g, 158, y+17, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:165,y:y+3,width:sx(r.totalHrsDec)-165,height:20,rx:3,fill:COL.indigo},g); text(g, sx(r.totalHrsDec)+6, y+17, `${r.totalHrsDec.toFixed(0)} h (${r.closureDaysDec.toFixed(1)} d)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Solar: ${r.solarHrs.toFixed(0)} h · Lunar: ${r.lunarHrs.toFixed(0)} h`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>City</th><th class="num">Solar/dec</th><th class="num">Lunar/dec</th><th class="num">Hours/dec</th><th class="num">Days eq.</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.solar_vis_dec}</td><td class="num">${r.lunar_vis_dec}</td><td class="num">${r.totalHrsDec.toFixed(1)}</td><td class="num">${r.closureDaysDec.toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

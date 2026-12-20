@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Angkor Baray Drought Budget</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #275 · Deep-Time Hydrology · Derivative (GLOBAL)</div><h1>Could Angkor’s giant barays really carry the city through a mega-drought?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Months of zero-recharge buffer inside West Baray (53 Mm³)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Drought-stress table</h3><a class="small" href="calculator.html">Slide irrigation draw &amp; evap →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Angkor Baray Budget', brandSub: 'Mega-Tank vs Multi-Year Drought', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { barayLife } from './js/model.js';
+const data = await (await fetch('./data/angkor.json')).json();
+const rows=data.cases.map(c=>({...c,...barayLife(data,c.draw_mm3_yr,c.evap_m_yr)}));
+document.getElementById('thesis').innerHTML = `Even a colossal <strong>53 Mm³ tank</strong> spreads thin across <strong>16.8 km²</strong>: normal buffer lasts <strong>${rows[0].monthsOfBuffer.toFixed(1)} mo</strong>, while a mega-drought drains it in <strong>${rows[2].monthsOfBuffer.toFixed(1)} mo</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].monthsOfBuffer.toFixed(1)} mo</b><span>Normal dry season</span></div><div class="kpi warn"><b>${rows[1].monthsOfBuffer.toFixed(1)} mo</b><span>1-yr weak monsoon</span></div><div class="kpi bad"><b>${rows[2].monthsOfBuffer.toFixed(1)} mo</b><span>Mega-drought</span></div><div class="kpi"><b>${rows[2].evapSharePct.toFixed(0)}%</b><span>Evap share of loss</span></div>`;
+const W=680,H=165,sx=scale(0,16,205,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,196,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+4,width:Math.max(3,sx(r.monthsOfBuffer)-205),height:22,rx:3,fill:r.monthsOfBuffer<10?COL.terra:r.monthsOfBuffer<12?COL.ochre:COL.teal},g);text(g,sx(r.monthsOfBuffer)+6,y+19,`${r.monthsOfBuffer.toFixed(1)} mo`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Scenario</th><th class="num">Draw Mm³</th><th class="num">Evap Mm³</th><th class="num">Buffer mo</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.drawMm3Yr}</td><td class="num">${r.evapMm3Yr.toFixed(1)}</td><td class="num">${r.monthsOfBuffer.toFixed(1)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

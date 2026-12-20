@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fit Lab · Kos Minar Spacing</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Candidate Kos Tester</div><h1>Slide a hypothetical kos length (1.5–4.5 km)</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Candidate kos (km) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="1.5" max="4.5" step="0.05" value="3.20"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Interval residuals vs. candidate kos (km)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Kos Minar Spacing', brandSub: 'Mughal metrology audit', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Fit Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/kos.json')).json();
+const rk = document.getElementById('r-k');
+function render() {
+  const k = +rk.value;
+  document.getElementById('l-k').textContent = `${k.toFixed(2)} km`;
+  history.replaceState(null, '', `?${new URLSearchParams({ k: String(k) })}`);
+  const mae = data.spacings_km.reduce((a, v) => a + Math.abs(v - k), 0) / data.spacings_km.length;
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${mae<0.15?'good':'bad'}"><b>${mae.toFixed(3)} km</b><span>Mean abs. error</span></div><div class="kpi"><b>${k.toFixed(2)} km</b><span>Candidate kos</span></div><div class="kpi"><b>3.20 km</b><span>Sample mean</span></div><div class="kpi"><b>10</b><span>Intervals</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 185, sx = scale(0, 9, 45, W-25), sy = scale(-1.8, 1.8, H-25, 15);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 40, x2: W-20, y1: sy(0), y2: sy(0), stroke: '#555', 'stroke-width': 1 }, g);
+  data.spacings_km.forEach((v, i) => { const d = v - k, y0 = sy(0), yd = sy(d); svg('rect',{x:sx(i)-14,y:Math.min(y0,yd),width:28,height:Math.max(2,Math.abs(yd-y0)),rx:2,fill:Math.abs(d)<0.15?COL.sage:COL.terra},g); text(g, sx(i), H-8, `#${i+1}`, {'text-anchor':'middle','font-size':9}); });
+}
+rk.addEventListener('input', render);
+render();
+</script></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ram Setu & Holocene Sea Level</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #180 · Neutral Coastal Geology</div><h1>When could Adam’s Bridge (Ram Setu) last have been walked?</h1><p class="thesis" id="thesis-rs">Computing Holocene sea-level intersection...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Holocene sea-level curve (12 ka BP → present, metres vs. MSL)</h3><div id="chart-rs"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Sill-depth sensitivity window</h3><a class="small" href="calculator.html">Slide sill depth (−0.5 to −8 m) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { crossingWindow } from './js/model.js';
+renderChrome({ brandMain: 'Holocene Sea-Level Window', brandSub: 'Adam’s Bridge bathymetry', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Sill Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Neutral geological reconstruction</span><span>MIT License</span>' });
+const data = await (await fetch('./data/holocene.json')).json();
+const crests = [-1.0, -2.0, -2.5, -3.5, -5.0];
+const rows = crests.map((c) => ({ crestM: c, ...crossingWindow(data.points, c) }));
+document.getElementById('thesis-rs').innerHTML = `Comparing shoal depths against a published Holocene sea-level rise curve places a <strong>−2.5 m crest</strong> above water until roughly <strong>${rows[2].lastExposedKa.toFixed(2)} ka BP (~${rows[2].approxYearBce} BCE)</strong> — spanning <strong>${rows[0].lastExposedKa.toFixed(1)}–${rows[4].lastExposedKa.toFixed(1)} ka BP</strong> across −1 m to −5 m uncertainty.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi"><b>${rows[2].lastExposedKa.toFixed(2)} ka</b><span>−2.5 m sill last dry</span></div><div class="kpi warn"><b>~${rows[2].approxYearBce} BCE</b><span>Approx. calendar date</span></div><div class="kpi good"><b>${rows[0].lastExposedKa.toFixed(1)} ka</b><span>−1.0 m shallow sandbar</span></div><div class="kpi bad"><b>${rows[4].lastExposedKa.toFixed(1)} ka</b><span>−5.0 m deeper channel</span></div>`;
+const W = 680, H = 225, sx = scale(12, 0, 55, W-30), sy = scale(-62, 5, H-32, 16), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-rs'));
+svg('line', { x1: 55, x2: W-30, y1: sy(-2.5), y2: sy(-2.5), stroke: COL.sage, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, 60, sy(-2.5)-6, '−2.5 m shoal crest', { class: 'lbl', fill: COL.sage });
+const dPath = data.points.map((p, i) => `${i===0?'M':'L'}${sx(p.ka_bp).toFixed(1)},${sy(p.sl_m).toFixed(1)}`).join(' ');
+svg('path', { d: dPath, fill: 'none', stroke: COL.indigo, 'stroke-width': 2.5 }, g);
+data.points.forEach((p) => { const c = svg('circle', { cx: sx(p.ka_bp), cy: sy(p.sl_m), r: 4, fill: COL.terra }, g); hover(c, `<b>${p.ka_bp} ka BP</b><br>Sea level: ${p.sl_m} m`); });
+[12, 10, 8, 6, 4, 2, 0].forEach((k) => text(g, sx(k), H-12, `${k} ka`, {'text-anchor':'middle','font-size':10}));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Sill Depth</th><th class="num">Last Exposed</th><th class="num">Approx. BCE</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.crestM.toFixed(1)} m</td><td class="num">${r.lastExposedKa.toFixed(2)} ka BP</td><td class="num">~${r.approxYearBce} BCE</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

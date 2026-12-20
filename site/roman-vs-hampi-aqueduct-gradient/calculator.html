@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Roman vs. Hampi Aqueduct Gradients</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Manning Gravity Lab</div><h1>Adjust channel slope (m/km) &amp; width</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Slope (m/km) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0.2" max="2.5" step="0.1" value="0.6"></div>
+<div class="ctl"><label>Manning roughness n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="0.012" max="0.030" step="0.002" value="0.018"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Flow velocity vs. 0.6 m/s self-cleaning floor</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Ancient Aqueduct Slopes', brandSub: 'Manning Velocity &amp; Silt Floor', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { manningFlow } from './js/model.js';
+const data = await (await fetch('./data/aqueducts.json')).json();
+const rs=document.getElementById('r-s'),rn=document.getElementById('r-n');
+function render(){const sl=+rs.value,n=+rn.value,r=manningFlow(data.channels[1],{n,slopeOverride:sl});document.getElementById('l-s').textContent=`${sl.toFixed(1)} m/km`;document.getElementById('l-n').textContent=n.toFixed(3);
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${r.mld.toFixed(1)} MLD</b><span>Gravity flow</span></div><div class="kpi ${r.selfClean?'good':'warn'}"><b>${r.velMs.toFixed(2)} m/s</b><span>Velocity</span></div><div class="kpi"><b>${r.selfClean?'Self-cleans':'Silts slowly'}</b><span>vs 0.6 m/s</span></div><div class="kpi"><b>${Math.round(r.mld*1e6/135).toLocaleString()}</b><span>People @ 135 LPCD</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,1.5,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(0.6),x2:sx(0.6),y1:10,y2:75,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,122,48,'Velocity',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(Math.min(1.5,r.velMs))-130),height:24,rx:3,fill:r.selfClean?COL.teal:COL.ochre},g);text(g,sx(Math.min(1.5,r.velMs))+6,49,`${r.velMs.toFixed(2)} m/s`,{class:'lbl'});}
+[rs,rn].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

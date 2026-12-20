@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rahu Kaal: Clock Time vs. Sunrise · 25 Indian Cities</title>
+  <meta property="og:title" content="Is Your Rahu Kaal Off Because Apps Use Clock Time?">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #175 · 25 Cities × 365 Days (2026)</div>
+      <h1>Is your Rahu Kaal off because the table uses clock time, not sunrise?</h1>
+      <p class="thesis">Yes—wildly. Traditional Rahu Kaal divides <em>actual sunrise-to-sunset</em> into eight parts. A fixed 06:00–18:00 clock table misses <strong>Dwarka by −54 min</strong>, <strong>Tezu by +55 min</strong>, and <strong>Mumbai by −38 min</strong> (only <strong>57% overlap</strong>).</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>Mean start-time mismatch (west → east)</h3><p class="sub">Negative = clock starts too early (west of 82.5°E). Positive = clock starts too late (east of 82.5°E).</p><div id="chart-err"></div></div>
+      <div class="card panel"><h3>Agreement with fixed 06:00–18:00 clock (%)</h3><p class="sub">Even Varanasi (right on IST’s meridian) agrees only 82% of the time because day length swings seasonally.</p><div id="chart-ov"></div></div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">All 25 Indian cities (ordered west → east)</h3><a class="small" href="calculator.html">Check your city, month &amp; weekday →</a></div>
+      <div class="tbl" style="max-height:460px;overflow-y:auto"><table id="tbl-cities"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Rahu Kaal: Sun vs. Clock', brandSub: '2026 Ephemeris', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'City Comparator'], ['meth', 'methods.html', 'Methods']], active: 'home', footerHtml: '<span>NOAA/Meeus solar equations · 25 Indian cities × 365 days</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/rahu_kaal.json')).json();
+    const dw = data.cities.find((c) => c.name === 'Dwarka');
+    const mu = data.cities.find((c) => c.name === 'Mumbai');
+    const va = data.cities.find((c) => c.name === 'Varanasi');
+    const tz = data.cities.find((c) => c.name === 'Tezu');
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi bad"><b>${dw.mean_signed_err_min.toFixed(0)} min</b><span>Dwarka (68.97°E) · ${(dw.mean_overlap_pct * 100).toFixed(0)}% overlap</span></div>
+      <div class="kpi warn"><b>${mu.mean_signed_err_min.toFixed(0)} min</b><span>Mumbai (72.88°E) · ${(mu.mean_overlap_pct * 100).toFixed(0)}% overlap</span></div>
+      <div class="kpi good"><b>${va.mean_abs_start_err_min.toFixed(0)} min</b><span>Varanasi avg abs drift · ${(va.mean_overlap_pct * 100).toFixed(0)}% overlap</span></div>
+      <div class="kpi bad"><b>+${tz.mean_signed_err_min.toFixed(0)} min</b><span>Tezu (96.16°E) · ${(tz.mean_overlap_pct * 100).toFixed(0)}% overlap</span></div>
+    `;
+    const W = 500, H = 260, m = { l: 42, r: 16, t: 16, b: 28 };
+    const sx = scale(68, 97, m.l, W - m.r);
+    const sy = scale(-65, 65, H - m.b, m.t);
+    const se = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-err'));
+    svg('line', { x1: m.l, x2: W - m.r, y1: sy(0), y2: sy(0), stroke: COL.slate, 'stroke-dasharray': '3,3' }, se);
+    svg('line', { x1: sx(82.5), x2: sx(82.5), y1: m.t, y2: H - m.b, stroke: COL.ochre, 'stroke-dasharray': '4,3' }, se);
+    text(se, sx(82.5) + 4, m.t + 12, 'IST 82.5°E', { class: 'lbl', fill: COL.ochre });
+    [-60, -30, 0, 30, 60].forEach((v) => text(se, m.l - 6, sy(v) + 4, `${v > 0 ? '+' : ''}${v}`, { 'text-anchor': 'end', class: 'lbl' }));
+    data.cities.forEach((c) => {
+      const dot = svg('circle', { cx: sx(c.lon), cy: sy(c.mean_signed_err_min), r: 5.5, fill: c.mean_signed_err_min < 0 ? COL.indigo : COL.terra }, se);
+      hover(dot, `<b>${c.name} (${c.state})</b><br>Avg error: ${c.mean_signed_err_min.toFixed(1)} min<br>Overlap: ${(c.mean_overlap_pct * 100).toFixed(1)}%`);
+    });
+    const so = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ov'));
+    const syo = scale(0, 1, H - m.b, m.t);
+    [0.25, 0.5, 0.75, 1].forEach((v) => { svg('line', { x1: m.l, x2: W - m.r, y1: syo(v), y2: syo(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, so); text(so, m.l - 6, syo(v) + 4, `${Math.round(v * 100)}%`, { 'text-anchor': 'end', class: 'lbl' }); });
+    data.cities.forEach((c) => {
+      const dot = svg('circle', { cx: sx(c.lon), cy: syo(c.mean_overlap_pct), r: 5.5, fill: c.mean_overlap_pct > 0.75 ? COL.sage : c.mean_overlap_pct > 0.55 ? COL.ochre : COL.terra }, so);
+      hover(dot, `<b>${c.name}</b><br>${(c.mean_overlap_pct * 100).toFixed(1)}% overlap with fixed clock`);
+    });
+    [70, 75, 80, 85, 90, 95].forEach((lon) => { text(se, sx(lon), H - 8, `${lon}°E`, { 'text-anchor': 'middle', class: 'lbl' }); text(so, sx(lon), H - 8, `${lon}°E`, { 'text-anchor': 'middle', class: 'lbl' }); });
+    document.getElementById('tbl-cities').innerHTML = `<thead><tr><th>City</th><th class="num">Lon °E</th><th class="num">Signed Err</th><th class="num">Max Err</th><th class="num">Overlap %</th><th class="num">Day Length</th></tr></thead><tbody>` +
+      data.cities.map((c) => `<tr><td><b>${c.name}</b>, ${c.state}</td><td class="num">${c.lon.toFixed(2)}</td><td class="num">${c.mean_signed_err_min >= 0 ? '+' : ''}${c.mean_signed_err_min.toFixed(1)} min</td><td class="num">${c.max_abs_err_min.toFixed(0)} min</td><td class="num">${(c.mean_overlap_pct * 100).toFixed(1)}%</td><td class="num">${c.min_daylen_h.toFixed(1)}–${c.max_daylen_h.toFixed(1)} h</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

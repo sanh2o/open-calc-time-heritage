@@ -1,0 +1,5 @@
+definition,def_km,mean_err_pct,mae_km
+"Short / Ancient Kos (~1.8 km)",1.8,77.8,1.400
+"Akbari / Shahjahani Kos (~3.2 km)",3.22,-0.6,0.082
+"2 Statute Miles (~3.22 km)",3.22,-0.6,0.082
+"Long Regional Kos (~4.0 km)",4,-20.0,0.800

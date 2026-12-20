@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gregorian 10/11-Day Skip Rent Math</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #276 · Calendar Economics · Original (EU/GB/US)</div><h1>What happened to rent, wages, and interest during the 10–11 day calendar skip?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Effective daily-rate spike (%) if charged full month rent</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Statutory reform table</h3><a class="small" href="calculator.html">Slide monthly amount &amp; skip days →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Calendar Skip Rent Math', brandSub: '1582 (EU) &amp; 1752 (GB/US) Billing', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { skipMath } from './js/model.js';
+const data = await (await fetch('./data/gregorian.json')).json();
+const rows=data.reforms.map(r=>skipMath(r,{monthlyAmt:100}));
+document.getElementById('thesis').innerHTML = `Full monthly rent across skipped days spikes effective daily rates by <strong>+${rows[0].overpayPct.toFixed(1)}% (1582)</strong>, <strong>+${rows[1].overpayPct.toFixed(1)}% (1752)</strong>, and <strong>+${rows[2].overpayPct.toFixed(1)}% (1918)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>+${rows[0].overpayPct.toFixed(1)}%</b><span>1582 Oct (21 real d)</span></div><div class="kpi bad"><b>+${rows[1].overpayPct.toFixed(1)}%</b><span>1752 Sep (19 real d)</span></div><div class="kpi bad"><b>+${rows[2].overpayPct.toFixed(1)}%</b><span>1918 Feb (15 real d)</span></div><div class="kpi good"><b>$${rows[1].fairPay.toFixed(2)}</b><span>Fair pay of $100 (1752)</span></div>`;
+const W=680,H=165,sx=scale(0,100,220,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,212,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:220,y:y+4,width:Math.max(3,sx(r.overpayPct)-220),height:22,rx:3,fill:COL.terra},g);text(g,sx(r.overpayPct)+6,y+19,`+${r.overpayPct.toFixed(1)}% (${r.realDays}/${r.cal_days} d)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Reform</th><th class="num">Real Days</th><th class="num">Rate Spike</th><th class="num">Fair / 100</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.realDays} / ${r.cal_days}</td><td class="num">+${r.overpayPct.toFixed(1)}%</td><td class="num">${r.fairPay.toFixed(2)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

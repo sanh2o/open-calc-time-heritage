@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hampi Water Channel Gradient</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #184 · Gravity-Flow Hydraulics</div><h1>How did Hampi’s channels move water without pumps?</h1><p class="thesis" id="thesis-hp">Solving Manning’s open-channel flow equation...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Gravity-fed discharge (MLD) across 1.2 m × 0.65 m stone channels</h3><div id="chart-hp"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Slope vs. velocity &amp; silt limit</h3><a class="small" href="calculator.html">Simulate slope &amp; stone roughness →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeReaches } from './js/model.js';
+renderChrome({ brandMain: 'Hampi Aqueduct Physics', brandSub: 'Manning gravity flow', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Flow Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Manning equation (n=0.022)</span><span>MIT License</span>' });
+const data = await (await fetch('./data/channels.json')).json();
+const rows = summarizeReaches(data);
+document.getElementById('thesis-hp').innerHTML = `Manning’s equation shows that a <strong>0.6 m/km slope</strong> in a 1.2 × 0.65 m stone trough moves <strong>${rows[1].mld.toFixed(1)} MLD (${rows[1].velMs.toFixed(2)} m/s)</strong> — enough for <strong>~${Math.round(rows[1].peopleEq/1000)}k people</strong> without a single pump.`;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${rows[1].mld.toFixed(1)} MLD</b><span>0.6 m/km aqueduct</span></div><div class="kpi warn"><b>${rows[1].velMs.toFixed(2)} m/s</b><span>0.6 m/km velocity</span></div><div class="kpi bad"><b>${rows[0].velMs.toFixed(2)} m/s</b><span>0.2 m/km silts up</span></div><div class="kpi good"><b>${rows[2].velMs.toFixed(2)} m/s</b><span>1.2 m/km self-cleans</span></div>`;
+const W = 680, H = 195, sx = scale(0, 105, 225, W-65), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-hp'));
+rows.forEach((r, i) => { const y = 20 + i*40; text(g, 217, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:225,y:y+4,width:sx(r.mld)-225,height:21,rx:3,fill:r.selfCleaning?COL.sage:COL.terra},g); text(g, sx(r.mld)+6, y+18, `${r.mld.toFixed(1)} MLD (${r.velMs.toFixed(2)} m/s)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>People eq.: ~${Math.round(r.peopleEq/1000)}k`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Reach</th><th class="num">Slope</th><th class="num">Vel.</th><th class="num">Flow</th><th>Silt?</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${(r.slope*1000).toFixed(1)} m/km</td><td class="num">${r.velMs.toFixed(2)} m/s</td><td class="num">${r.mld.toFixed(1)} MLD</td><td>${r.selfCleaning?'Clean':'Risk'}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

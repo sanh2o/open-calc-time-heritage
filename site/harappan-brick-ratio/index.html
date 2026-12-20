@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harappan 1:2:4 Brick Ratio</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #181 · Masonry Combinatorics</div><h1>Why were Harappan bricks standardized to 1:2:4?</h1><p class="thesis">Because <strong><code>2W = L</code></strong> makes every English-bond corner close with <strong>zero brick-cutting</strong>, and <strong><code>2H = W</code></strong> lets brick-on-edge courses match flat courses cleanly—scoring <strong>100/100</strong> on interlock closure.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Masonry bond-closure score (0–100)</h3><div id="chart-b"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Ratio comparison</h3><a class="small" href="calculator.html">Test custom brick dimensions →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { bondMetrics } from './js/model.js';
+renderChrome({ brandMain: 'Harappan 1:2:4 Bricks', brandSub: 'Bond Closure', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Bond Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Archaeological brick geometry · IS 1077</span><span>MIT License</span>' });
+const data = await (await fetch('./data/bricks.json')).json();
+const rows = data.ratios.map((r) => ({ r, m: bondMetrics(r) })).sort((a, b) => b.m.bondScore - a.m.bondScore);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>100 / 100</b><span>Harappan 1:2:4 bond score</span></div><div class="kpi"><b>0 cm</b><span>Plan &amp; elevation mismatch</span></div><div class="kpi warn"><b>+1 cm</b><span>Mortar needed by IS 1077 (9×9×19)</span></div><div class="kpi bad"><b>${rows.filter((x) => !x.m.closesEnglishBond).length} / ${rows.length}</b><span>Test ratios fail English bond</span></div>`;
+const W = 680, H = rows.length * 36 + 18, sx = scale(0, 110, 235, W - 46);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-b'));
+rows.forEach(({ r, m }, i) => {
+  const y = 10 + i * 36;
+  text(s, 227, y+18, r.name, {'text-anchor':'end','font-size':11});
+  const b = svg('rect', { x: 235, y: y+4, width: Math.max(3, sx(m.bondScore)-235), height: 22, rx: 3, fill: m.closesEnglishBond ? COL.sage : COL.terra }, s);
+  text(s, sx(m.bondScore)+6, y+19, `${m.bondScore.toFixed(0)}`, {class:'lbl'});
+  hover(b, `<b>${r.name}</b><br>Plan err: ${(m.planErrPct*100).toFixed(1)}% · Elev err: ${(m.elevErrPct*100).toFixed(1)}%`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Ratio</th><th class="num">Plan Err</th><th class="num">Elev Err</th><th>English Bond</th><th class="num">Score</th></tr></thead><tbody>` + rows.map(({r, m}) => `<tr><td>${r.name}</td><td class="num">${(m.planErrPct*100).toFixed(1)}%</td><td class="num">${(m.elevErrPct*100).toFixed(1)}%</td><td>${m.closesEnglishBond?'Yes':'No'}</td><td class="num"><b>${m.bondScore.toFixed(0)}</b></td></tr>`).join('') + `</tbody>`;
+</script></body></html>

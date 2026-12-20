@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Moray Inca Terrace Microclimate</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Thermal-Mass Lab</div><h1>Adjust stone wall thickness &amp; terrace depth</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Terrace level <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0" max="3" step="1" value="3"></div>
+<div class="ctl"><label>Sun thermal boost (°C) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="-2" max="4" step="0.5" value="0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Effective night temperature vs. 0 °C frost</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Inca Terrace Physics', brandSub: 'Stone Thermal Mass &amp; Frost Buffer', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { terraceStats } from './js/model.js';
+const data = await (await fetch('./data/moray.json')).json();
+const rr=document.getElementById('r-r'),rb=document.getElementById('r-b');
+function render(){const lv=data.levels[+rr.value],b=+rb.value,r=terraceStats(lv,{lapseBoostC:b});document.getElementById('l-r').textContent=lv.id;document.getElementById('l-b').textContent=`${b>=0?'+':''}${b.toFixed(1)} °C`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.frostFree?'good':'bad'}"><b>${r.effNight>=0?'+':''}${r.effNight.toFixed(1)} °C</b><span>Night min</span></div><div class="kpi"><b>${r.effDay.toFixed(1)} °C</b><span>Day high</span></div><div class="kpi warn"><b>+${r.nightBufferC.toFixed(1)} °C</b><span>vs rim night</span></div><div class="kpi"><b>${r.frostFree?'Frost-free':'Freezes'}</b><span>Status</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(-4,6,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:75,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+const x0=Math.min(sx(0),sx(r.effNight)),w=Math.max(3,Math.abs(sx(r.effNight)-sx(0)));text(g,122,48,'Night min',{'text-anchor':'end','font-size':12});svg('rect',{x:x0,y:32,width:w,height:24,rx:3,fill:r.frostFree?COL.teal:COL.terra},g);}
+[rr,rb].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

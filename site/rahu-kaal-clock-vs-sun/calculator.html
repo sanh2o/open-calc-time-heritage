@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>City Comparator · Rahu Kaal</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Solar vs. Clock Comparator</div><h1>Compare sunrise-based vs. fixed-clock Rahu Kaal for any city</h1></section>
+    <div class="calc">
+      <aside class="card side">
+        <div class="ctl"><label for="sel-city">City</label><select id="sel-city"></select></div>
+        <div class="ctl"><label for="sel-wd">Weekday</label><select id="sel-wd"></select></div>
+        <div class="ctl"><label>Month <span class="v" id="lbl-mo"></span></label><input id="rng-mo" type="range" min="1" max="12" step="1" value="6"></div>
+      </aside>
+      <section>
+        <div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div>
+        <div class="card panel"><h3>Fixed clock vs. true solar window (05:00–20:00 IST)</h3><p class="sub">Top bar: fixed 06:00–18:00 table (slate). Bottom bar: sunrise-based astronomical window (teal). Overlap is highlighted in ochre.</p><div id="chart-bar"></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+    import { fmtTimeMin, compareClockVsSun } from './js/model.js';
+    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    renderChrome({ brandMain: 'Rahu Kaal: Sun vs. Clock', brandSub: '2026 Ephemeris', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'City Comparator'], ['meth', 'methods.html', 'Methods']], active: 'calc', footerHtml: '<span>NOAA/Meeus solar model</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/rahu_kaal.json')).json();
+    const selC = document.getElementById('sel-city');
+    const selW = document.getElementById('sel-wd');
+    const rngM = document.getElementById('rng-mo');
+    data.cities.forEach((c) => { const o = document.createElement('option'); o.value = c.name; o.textContent = `${c.name} (${c.lon.toFixed(1)}°E)`; selC.appendChild(o); });
+    selC.value = 'Mumbai';
+    data.weekdays.forEach((w) => { const o = document.createElement('option'); o.value = String(w.wd); o.textContent = `${w.name} (${w.clock_label})`; selW.appendChild(o); });
+    function render() {
+      const city = data.cities.find((c) => c.name === selC.value) || data.cities[0];
+      const wd = data.weekdays.find((w) => w.wd === +selW.value) || data.weekdays[0];
+      const mo = +rngM.value - 1;
+      document.getElementById('lbl-mo').textContent = MONTHS[mo];
+      history.replaceState(null, '', `?${new URLSearchParams({ city: city.name, wd: String(wd.wd), mo: String(mo + 1) })}`);
+      const r = compareClockVsSun(city, mo, wd);
+      document.getElementById('calc-kpis').innerHTML = `
+        <div class="kpi good"><b>${fmtTimeMin(r.sun.start)}–${fmtTimeMin(r.sun.end)}</b><span>True solar Rahu Kaal</span></div>
+        <div class="kpi"><b>${fmtTimeMin(r.clkStart)}–${fmtTimeMin(r.clkEnd)}</b><span>Fixed clock table</span></div>
+        <div class="kpi bad"><b>${r.startErrMin >= 0 ? '+' : ''}${Math.round(r.startErrMin)} min</b><span>Start-time mismatch</span></div>
+        <div class="kpi warn"><b>${(r.overlapPct * 100).toFixed(0)}%</b><span>Window overlap (${Math.round(r.overlapMin)} min)</span></div>
+      `;
+      const host = clear(document.getElementById('chart-bar'));
+      const W = 580, H = 135, sx = scale(300, 1200, 42, W - 20);
+      const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+      for (let h = 6; h <= 18; h += 2) {
+        svg('line', { x1: sx(h * 60), x2: sx(h * 60), y1: 12, y2: 105, stroke: COL.line, 'stroke-dasharray': '2,2' }, s);
+        text(s, sx(h * 60), 124, `${String(h).padStart(2, '0')}:00`, { 'text-anchor': 'middle', class: 'lbl' });
+      }
+      svg('rect', { x: sx(r.sr), y: 18, width: sx(r.ss) - sx(r.sr), height: 6, rx: 3, fill: '#E7D8BC' }, s);
+      const b1 = svg('rect', { x: sx(r.clkStart), y: 34, width: Math.max(4, sx(r.clkEnd) - sx(r.clkStart)), height: 22, rx: 4, fill: COL.slate }, s);
+      const b2 = svg('rect', { x: sx(r.sun.start), y: 66, width: Math.max(4, sx(r.sun.end) - sx(r.sun.start)), height: 22, rx: 4, fill: COL.teal }, s);
+      hover(b1, `<b>Fixed Clock</b><br>${fmtTimeMin(r.clkStart)}–${fmtTimeMin(r.clkEnd)}`);
+      hover(b2, `<b>True Solar</b><br>${fmtTimeMin(r.sun.start)}–${fmtTimeMin(r.sun.end)}<br>Sunrise ${fmtTimeMin(r.sr)}, Sunset ${fmtTimeMin(r.ss)}`);
+      if (r.overlapMin > 0) {
+        const ov0 = Math.max(r.sun.start, r.clkStart);
+        const ov1 = Math.min(r.sun.end, r.clkEnd);
+        svg('rect', { x: sx(ov0), y: 58, width: Math.max(2, sx(ov1) - sx(ov0)), height: 6, rx: 2, fill: COL.ochre }, s);
+      }
+    }
+    [selC, selW, rngM].forEach((el) => el.addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

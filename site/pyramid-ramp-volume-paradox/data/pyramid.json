@@ -1,0 +1,1 @@
+{"schema":"pyramid-ramp-v1","sources":{"basis":"Exact trapezoidal cross-section straight ramp volume to Khufu height (146.6 m, pyramid volume ~2.58M m3)"},"height_m":146.6,"pyr_vol_mm3":2.58,"top_w_m":15.0,"side_slope":1.0,"grades_pct":[5,7,8.5,10,12]}

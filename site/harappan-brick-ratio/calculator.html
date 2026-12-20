@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bond Lab · Harappan Bricks</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Masonry Bond Lab</div><h1>Adjust brick height, width, length, and mortar joint</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-r">Preset ratio</label><select id="sel-r"></select></div>
+<div class="ctl"><label>Height H (cm) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="4" max="15" step="0.5" value="7"></div>
+<div class="ctl"><label>Width W (cm) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="8" max="25" step="0.5" value="14"></div>
+<div class="ctl"><label>Length L (cm) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="15" max="42" step="1" value="28"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>2-Course English bond schematic (stretcher vs. 2 headers)</h3><div id="chart-bond"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, clear, renderChrome } from './js/kit.js';
+import { bondMetrics } from './js/model.js';
+renderChrome({ brandMain: 'Harappan 1:2:4 Bricks', brandSub: 'Bond Closure', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Bond Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM geometry</span>' });
+const data = await (await fetch('./data/bricks.json')).json();
+const sel = document.getElementById('sel-r'), rh = document.getElementById('r-h'), rw = document.getElementById('r-w'), rl = document.getElementById('r-l');
+data.ratios.forEach((r) => { const o = document.createElement('option'); o.value = r.id; o.textContent = r.name; sel.appendChild(o); });
+sel.addEventListener('change', () => { const r = data.ratios.find((x) => x.id === sel.value); rh.value = r.h; rw.value = r.w; rl.value = r.l; render(); });
+function render() {
+  const h = +rh.value, w = +rw.value, l = +rl.value, m = bondMetrics({ h, w, l, joint: 0 });
+  document.getElementById('l-h').textContent = `${h} cm`; document.getElementById('l-w').textContent = `${w} cm`; document.getElementById('l-l').textContent = `${l} cm`;
+  history.replaceState(null, '', `?${new URLSearchParams({ h: String(h), w: String(w), l: String(l) })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${m.closesEnglishBond?'good':'bad'}"><b>${m.bondScore.toFixed(0)} / 100</b><span>Bond closure score</span></div><div class="kpi"><b>${m.planMismatchCm.toFixed(1)} cm</b><span>|L − 2W| mismatch</span></div><div class="kpi warn"><b>${m.elevMismatchCm.toFixed(1)} cm</b><span>|W − 2H| mismatch</span></div><div class="kpi"><b>${m.closesEnglishBond?'Yes':'No'}</b><span>Zero-cut corner?</span></div>`;
+  const host = clear(document.getElementById('chart-bond')), px = 6;
+  const s = svg('svg', { viewBox: '0 0 560 170', class: 'chart' }, host);
+  for (let i=0;i<2;i++) svg('rect', { x: 40 + i*l*px, y: 24, width: l*px - 2, height: h*px, fill: COL.terra, rx: 2, opacity: 0.9 }, s);
+  for (let i=0;i<4;i++) svg('rect', { x: 40 + i*w*px, y: 24 + h*px + 6, width: w*px - 2, height: h*px, fill: COL.ochre, rx: 2, opacity: 0.9 }, s);
+  text(s, 40, 16, `Stretcher course (2 × ${l} cm = ${2*l} cm)`, { class: 'lbl' });
+  text(s, 40, 24 + 2*h*px + 26, `Header course (4 × ${w} cm = ${4*w} cm) · diff = ${Math.abs(2*l - 4*w).toFixed(1)} cm`, { class: 'lbl' });
+}
+[rh, rw, rl].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

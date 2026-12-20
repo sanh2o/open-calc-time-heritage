@@ -1,0 +1,5 @@
+id,height_m,tilt_cm,angle_deg,clearance_m,gap_if_inward_m,torque_ratio_02g
+SW,40,21.6,0.309,47,7.0,37.0
+SE,40,11.4,0.163,47,7.0,70.2
+NE,40,4.6,0.066,47,7.0,173.9
+NW,40,3.5,0.050,47,7.0,228.6

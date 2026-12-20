@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Red Sky at Night Weather Lore</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #280 · Folk Forecasting · Original (GB/US/IN/GLOBAL)</div><h1>Does “red sky at night, sailor’s delight” actually beat base-rate weather?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Skill lift (percentage points above base rate) by wind belt</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Wind-belt table</h3><a class="small" href="calculator.html">Test hit rate vs. base rate →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Red Sky Lore Audit', brandSub: 'Mid-Latitude Skill vs Tropics', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { loreLift } from './js/model.js';
+const data = await (await fetch('./data/redsky.json')).json();
+const rows=data.regions.map(r=>loreLift(r));
+document.getElementById('thesis').innerHTML = `West-to-east steering makes the rhyme work in <strong>mid-latitudes (+${rows[0].liftPp} pp above base rate)</strong> — yet it collapses to <strong>+${rows[2].liftPp} pp in monsoon India</strong> and <strong>${rows[3].liftPp} pp in the tropics</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>+${rows[0].liftPp} pp</b><span>GB / US westerlies</span></div><div class="kpi good"><b>+${rows[1].liftPp} pp</b><span>Continental EU</span></div><div class="kpi warn"><b>+${rows[2].liftPp} pp</b><span>Monsoon India</span></div><div class="kpi bad"><b>${rows[3].liftPp} pp</b><span>Trade-wind tropics</span></div>`;
+const W=680,H=190,sx=scale(-6,18,220,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:H-16,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=16+i*40,x0=Math.min(sx(0),sx(r.liftPp)),w=Math.max(3,Math.abs(sx(r.liftPp)-sx(0)));text(g,212,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:x0,y:y+3,width:w,height:20,rx:3,fill:r.works?COL.teal:COL.terra},g);text(g,sx(r.liftPp)+(r.liftPp<0?-6:6),y+18,`${r.liftPp>=0?'+':''}${r.liftPp} pp`,{'text-anchor':r.liftPp<0?'end':'start',class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Wind Belt</th><th class="num">Lore Hit %</th><th class="num">Base %</th><th class="num">Lift</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.hit_pct}%</td><td class="num">${r.base_pct}%</td><td class="num">${r.liftPp>=0?'+':''}${r.liftPp} pp</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

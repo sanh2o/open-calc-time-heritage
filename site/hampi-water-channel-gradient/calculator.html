@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flow Lab · Hampi Aqueduct</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Manning Open-Channel Lab</div><h1>Tune slope (m/km) and granite roughness (n)</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Slope (m/km) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0.1" max="4.0" step="0.1" value="0.6"></div>
+<div class="ctl"><label>Roughness n <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="0.013" max="0.040" step="0.002" value="0.022"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Velocity vs. 0.6 m/s self-cleaning threshold</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { manningFlow } from './js/model.js';
+renderChrome({ brandMain: 'Hampi Aqueduct Physics', brandSub: 'Manning gravity flow', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Flow Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const rs = document.getElementById('r-s'), rn = document.getElementById('r-n');
+function render() {
+  const sm = +rs.value, n = +rn.value, r = manningFlow({ slope: sm / 1000, n });
+  document.getElementById('l-s').textContent = `${sm.toFixed(1)} m/km`; document.getElementById('l-n').textContent = n.toFixed(3);
+  history.replaceState(null, '', `?${new URLSearchParams({ s: String(sm), n: String(n) })}`);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${r.selfCleaning?'good':'bad'}"><b>${r.velMs.toFixed(2)} m/s</b><span>Flow velocity</span></div><div class="kpi"><b>${r.mld.toFixed(1)} MLD</b><span>Daily discharge</span></div><div class="kpi warn"><b>~${Math.round(r.peopleEq/1000)}k</b><span>People @ 135 LPCD</span></div><div class="kpi ${r.selfCleaning?'good':'bad'}"><b>${r.selfCleaning?'OK':'SILTS'}</b><span>Self-cleaning?</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, Math.max(1.2, r.velMs)*1.2, 145, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Channel vel.', r.velMs, r.selfCleaning?COL.sage:COL.terra], ['0.6 m/s limit', 0.6, COL.indigo]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(g, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(v)-145,height:22,rx:3,fill:col},g); text(g, sx(v)+6, y+19, `${v.toFixed(2)} m/s`, {class:'lbl'}); });
+}
+[rs, rn].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

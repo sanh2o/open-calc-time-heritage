@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torque Lab · Taj Minarets</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Seismic vs. Tilt Torque Lab</div><h1>How much tilt would actually steer a falling minaret?</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-m">Minaret</label><select id="sel-m"></select></div>
+<div class="ctl"><label>Peak ground accel. (PGA) <span class="v" id="l-pga"></span></label><input id="r-pga" type="range" min="0.05" max="0.50" step="0.05" value="0.20"></div>
+<div class="ctl"><label>Hypothetical tilt (cm) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="5" max="500" step="5" value="22"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Tilt vs. seismic torque balance (scale schematic)</h3><div id="chart-sk"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, clear, renderChrome } from './js/kit.js';
+import { minaretAudit } from './js/model.js';
+renderChrome({ brandMain: 'Taj Minaret Lean Audit', brandSub: 'Geometry & Quake', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Torque Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM mechanics</span>' });
+const data = await (await fetch('./data/minarets.json')).json();
+const sel = document.getElementById('sel-m'), rp = document.getElementById('r-pga'), rt = document.getElementById('r-t');
+data.minarets.forEach((m) => { const o = document.createElement('option'); o.value = m.id; o.textContent = `${m.id} (${m.tilt_cm} cm)`; sel.appendChild(o); });
+sel.addEventListener('change', () => { rt.value = Math.round(data.minarets.find((x) => x.id === sel.value).tilt_cm); render(); });
+function render() {
+  const m = data.minarets.find((x) => x.id === sel.value) || data.minarets[0];
+  const pga = +rp.value, tilt = +rt.value;
+  document.getElementById('l-pga').textContent = `${pga.toFixed(2)} g`;
+  document.getElementById('l-t').textContent = `${tilt} cm`;
+  history.replaceState(null, '', `?${new URLSearchParams({ m: m.id, pga: String(pga), tilt: String(tilt) })}`);
+  const r = minaretAudit({ ...m, tilt_cm: tilt }, pga);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${r.angleDeg.toFixed(2)}°</b><span>Lean angle</span></div><div class="kpi ${r.steersCollapse?'good':'bad'}"><b>${r.torqueRatio.toFixed(1)}×</b><span>Seismic / gravity tilt torque</span></div><div class="kpi good"><b>+${r.gapIfInwardM.toFixed(0)} m</b><span>Clearance if falling inward</span></div><div class="kpi warn"><b>${r.steersCollapse?'Yes':'No'}</b><span>Tilt controls fall direction?</span></div>`;
+  const host = clear(document.getElementById('chart-sk'));
+  const W = 560, H = 200, s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 60, x2: 500, y1: 165, y2: 165, stroke: COL.slate, 'stroke-width': 2 }, s);
+  svg('rect', { x: 110, y: 165 - 120, width: 12, height: 120, fill: COL.ochre, transform: `rotate(${-r.angleDeg * 8} 116 165)` }, s);
+  svg('rect', { x: 257, y: 95, width: 95, height: 70, fill: COL.tealS, stroke: COL.teal }, s);
+  text(s, 304, 134, 'Main Tomb (47 m away)', {'text-anchor':'middle', class:'lbl'});
+  text(s, 116, 186, 'Minaret (40 m tall)', {'text-anchor':'middle', class:'lbl'});
+}
+[rp, rt].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

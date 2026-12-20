@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods · Rahu Kaal</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology &amp; Limits</div><h1>Astronomical sunrise vs. fixed 06:00–18:00 wall clock</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Equations</h3><p>Daily 2026 sunrise and sunset use NOAA/Meeus solar position formulas with standard atmospheric refraction (<code>90.833°</code> zenith angle). Traditional Rahu Kaal divides local daylight <code>[sunrise, sunset]</code> into 8 equal parts: Mon=2, Sat=3, Fri=4, Wed=5, Thu=6, Tue=7, Sun=8.</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li>High-altitude mountain horizons (e.g., Leh, Gangtok) delay visible local sunrise beyond the flat-horizon astronomical value.</li><li>Some regional panchang traditions use slightly different sunrise definitions (center of solar disc vs. upper limb).</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Rahu Kaal: Sun vs. Clock', brandSub: '2026 Ephemeris', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'City Comparator'], ['meth', 'methods.html', 'Methods']], active: 'meth', footerHtml: '<span>MIT License</span><span>Zero-LLM solar astronomy</span>' });
+  </script>
+</body>
+</html>

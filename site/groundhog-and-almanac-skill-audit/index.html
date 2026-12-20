@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Groundhog Day Skill Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #279 · Folk Forecasting · Original (US/CA)</div><h1>Do Groundhog Day and Farmers’ Almanac forecasts beat a coin flip?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Historical forecast accuracy (%) vs. 50% coin flip</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Skill comparison</h3><a class="small" href="calculator.html">Test accuracy vs. base rate →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Almanac Skill Audit', brandSub: 'Brier Skill vs Coin Flip &amp; Base Rate', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { skillScore } from './js/model.js';
+const data = await (await fetch('./data/groundhog.json')).json();
+const rows=data.forecasters.map(f=>({...f,...skillScore(f.acc_pct,f.base_rate_pct)}));
+document.getElementById('thesis').innerHTML = `Against a <strong>50% coin flip</strong>, <strong>Phil (${rows[0].acc_pct}%)</strong> and <strong>Willie (${rows[1].acc_pct}%)</strong> trail chance — while the <strong>Farmers’ Almanac (${rows[2].acc_pct}%)</strong> hugs 50%.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].acc_pct}%</b><span>Punxsutawney Phil</span></div><div class="kpi bad"><b>${rows[1].acc_pct}%</b><span>Wiarton Willie</span></div><div class="kpi warn"><b>${rows[2].acc_pct}%</b><span>Farmers’ Almanac</span></div><div class="kpi good"><b>${rows[4].acc_pct}%</b><span>Naive majority guess</span></div>`;
+const W=680,H=205,sx=scale(0,85,205,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(50),x2:sx(50),y1:10,y2:H-16,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=14+i*36;text(g,196,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+3,width:Math.max(3,sx(r.acc_pct)-205),height:20,rx:3,fill:r.acc_pct>55?COL.teal:r.acc_pct>=50?COL.ochre:COL.terra},g);text(g,sx(r.acc_pct)+6,y+18,`${r.acc_pct}%`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Forecaster</th><th class="num">Accuracy</th><th class="num">Base Rate</th><th class="num">vs Coin</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.acc_pct}%</td><td class="num">${r.base_rate_pct}%</td><td class="num">${r.heidkeVsCoin>=0?'+':''}${r.heidkeVsCoin.toFixed(2)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

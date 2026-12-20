@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vastu &amp; Magnetic North Drift (1600–2026)</title>
+  <meta property="og:title" content="Has North in Vastu Moved Since the Texts Were Written?">
+  <meta property="og:image" content="og-card.png">
+  <link rel="stylesheet" href="css/site.css">
+  <style>.split-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}@media(max-width:900px){.split-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Tier 3 Audit · #179 · Geomagnetic Field 1600–2026</div>
+      <h1>Has “north” in Vastu moved since the texts were written?</h1>
+      <p class="thesis"><strong>Magnetic north</strong> moved dramatically—<strong>11°–17° West in 1650</strong> (a 6–9 m wall shift on a 30 m plot) to within <strong>±1.5° today</strong>. But classical Vastu texts used the <strong>solar gnomon (Shanku)</strong>, which finds <strong>true north</strong> and never drifts.</p>
+    </section>
+    <div class="kpis" id="hero-kpis"></div>
+    <div class="split-grid">
+      <div class="card panel"><h3>Declination drift across India (1600–2026)</h3><p class="sub">Selected sites: Srinagar (teal), Delhi (indigo), Jaipur (ochre), Thiruvananthapuram (terra).</p><div id="chart-drift"></div></div>
+      <div class="card panel"><h3>Alignment error by instrument (30 m plot)</h3><p class="sub">A smartphone compass near steel rebar introduces far larger error than Earth’s 2026 declination.</p><div id="chart-meth"></div></div>
+    </div>
+    <div class="card panel" style="margin-top:16px">
+      <div class="sec-h"><h3 style="margin:0">16 Indian cities &amp; classical heritage sites</h3><a class="small" href="calculator.html">Simulate plot width &amp; year →</a></div>
+      <div class="tbl" style="max-height:420px;overflow-y:auto"><table id="tbl-sites"></table></div>
+    </div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+    import { wallOffsetCm } from './js/model.js';
+    renderChrome({ brandMain: 'Vastu & Magnetic North', brandSub: '1600–2026', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Plot Simulator'], ['meth', 'methods.html', 'Methods']], active: 'home', footerHtml: '<span>IGRF-14 / WMM2025 + gufm1 historical benchmarks</span><span>MIT License</span>' });
+    const data = await (await fetch('./data/declination.json')).json();
+    const sri = data.sites.find((s) => s.name === 'Srinagar');
+    const tvm = data.sites.find((s) => s.name === 'Thiruvananthapuram');
+    document.getElementById('hero-kpis').innerHTML = `
+      <div class="kpi bad"><b>${tvm.deg_1650.toFixed(1)}° W</b><span>Thiruvananthapuram in 1650 (${(tvm.offset_30m_1650_cm / 100).toFixed(1)} m / 30 m)</span></div>
+      <div class="kpi good"><b>−0.7° to +1.5°</b><span>2026 declination range across India</span></div>
+      <div class="kpi warn"><b>13.5°–17.3°</b><span>Total secular swing (1600–2026)</span></div>
+      <div class="kpi"><b>~0.25°</b><span>Classical Shanku solar gnomon error</span></div>
+    `;
+    const W = 500, H = 250, m = { l: 46, r: 16, t: 16, b: 30 };
+    const sx = scale(1600, 2026, m.l, W - m.r);
+    const sy = scale(-19, 5, H - m.b, m.t);
+    const sd = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-drift'));
+    [-15, -10, -5, 0, 5].forEach((v) => { svg('line', { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: v === 0 ? COL.slate : COL.line, 'stroke-dasharray': v === 0 ? '4,3' : '2,2' }, sd); text(sd, m.l - 6, sy(v) + 4, `${v}°`, { 'text-anchor': 'end', class: 'lbl' }); });
+    [['Srinagar', COL.teal], ['Delhi', COL.indigo], ['Jaipur', COL.ochre], ['Thiruvananthapuram', COL.terra]].forEach(([nm, col]) => {
+      const site = data.sites.find((s) => s.name === nm);
+      svg('path', { d: site.series.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.year)},${sy(p.deg)}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 2.2 }, sd);
+      const last = site.series[site.series.length - 1];
+      const dot = svg('circle', { cx: sx(last.year), cy: sy(last.deg), r: 4, fill: col }, sd);
+      hover(dot, `<b>${nm} (2026)</b><br>${last.deg >= 0 ? '+' : ''}${last.deg.toFixed(2)}°`);
+    });
+    [1600, 1700, 1800, 1900, 2000].forEach((y) => text(sd, sx(y), H - 10, String(y), { 'text-anchor': 'middle', class: 'lbl' }));
+
+    const sm = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-meth'));
+    const sxb = scale(0, 480, 185, W - 46);
+    data.methods.forEach((mt, i) => {
+      const y = 26 + i * 50;
+      const offCm = wallOffsetCm(mt.typical_err_deg, 30);
+      text(sm, 177, y + 16, mt.method.slice(0, 28), { 'text-anchor': 'end', 'font-size': 10.5 });
+      const b = svg('rect', { x: 185, y: y + 3, width: Math.max(3, sxb(offCm) - 185), height: 22, rx: 3, fill: i < 2 ? COL.sage : i === 2 ? COL.ochre : COL.terra }, sm);
+      text(sm, sxb(offCm) + 6, y + 18, `${offCm.toFixed(0)} cm`, { class: 'lbl' });
+      hover(b, `<b>${mt.method}</b><br>Typical error: ${mt.typical_err_deg}° → ${offCm.toFixed(0)} cm over 30 m`);
+    });
+    document.getElementById('tbl-sites').innerHTML = `<thead><tr><th>Site</th><th>Type</th><th class="num">1650 Decl.</th><th class="num">2026 Decl.</th><th class="num">Swing</th><th class="num">30m (1650)</th><th class="num">30m (2026)</th></tr></thead><tbody>` +
+      data.sites.map((s) => `<tr><td><b>${s.name}</b>, ${s.state}</td><td>${s.kind}</td><td class="num">${s.deg_1650.toFixed(1)}°</td><td class="num">${s.deg_2026 >= 0 ? '+' : ''}${s.deg_2026.toFixed(2)}°</td><td class="num">${s.swing_deg.toFixed(1)}°</td><td class="num">${(s.offset_30m_1650_cm / 100).toFixed(2)} m</td><td class="num">${s.offset_30m_2026_cm.toFixed(0)} cm</td></tr>`).join('') + `</tbody>`;
+  </script>
+</body>
+</html>

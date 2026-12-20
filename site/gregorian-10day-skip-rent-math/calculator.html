@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Gregorian 10/11-Day Skip Rent Math</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Pro-Rata Lab</div><h1>Pick skip days &amp; monthly rent/wage</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Days skipped <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1" max="14" step="1" value="11"></div>
+<div class="ctl"><label>Monthly rent/wage ($) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="100" max="2000" step="100" value="1000"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Fair pro-rata pay vs. disputed gap ($)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Calendar Skip Rent Math', brandSub: '1582 (EU) &amp; 1752 (GB/US) Billing', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { skipMath } from './js/model.js';
+const rs=document.getElementById('r-s'),rm=document.getElementById('r-m');
+function render(){const sk=+rs.value,ma=+rm.value,r=skipMath({cal_days:30,skipped:sk},{monthlyAmt:ma});document.getElementById('l-s').textContent=`${sk} days`;document.getElementById('l-m').textContent=`$${ma}`;
+document.getElementById('ck').innerHTML=`<div class="kpi"><b>${r.realDays} d</b><span>Real days lived</span></div><div class="kpi good"><b>$${r.fairPay.toFixed(0)}</b><span>Fair pro-rata</span></div><div class="kpi bad"><b>$${r.disputeDiff.toFixed(0)}</b><span>Disputed slice</span></div><div class="kpi warn"><b>+${r.overpayPct.toFixed(1)}%</b><span>Rate spike</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=95,sx=scale(0,ma,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,122,48,'Month bill',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(2,sx(r.fairPay)-130),height:24,fill:COL.teal},g);svg('rect',{x:sx(r.fairPay),y:32,width:Math.max(2,sx(ma)-sx(r.fairPay)),height:24,fill:COL.terra},g);text(g,sx(ma/2),75,`Fair $${r.fairPay.toFixed(0)} · Disputed $${r.disputeDiff.toFixed(0)}`,{'text-anchor':'middle','font-size':11.5});}
+[rs,rm].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

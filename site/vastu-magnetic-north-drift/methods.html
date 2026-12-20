@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Methods · Vastu Magnetic North</title><link rel="stylesheet" href="css/site.css"></head>
+<body>
+  <header class="mast"><div class="in"></div></header>
+  <main class="wrap">
+    <section class="hero"><div class="kicker">Methodology &amp; Limits</div><h1>IGRF-14, gufm1 &amp; the Shanku solar gnomon</h1></section>
+    <div class="card panel" style="margin-bottom:16px"><h3>Model &amp; uncertainty</h3><p>Uses smooth epoch-anchored spatial-gradient surfaces calibrated to published NOAA/IGRF-14/WMM2025 charts for India (1900–2026; ±0.08°–0.25°) and gufm1 secular-variation benchmarks (1600–1899; ±0.5°–1.2°). Linear wall offset across plot length <code>L</code> is <code>L × tan(|θ|)</code>.</p></div>
+    <div class="card panel"><h3>What this calculation cannot say</h3><ul><li>Historical pre-1900 reconstructions carry wider uncertainty bands (±0.5°–1.2°) than modern satellite epochs.</li><li>Use NOAA NCEI's online WMM/IGRF calculator for survey-grade plot coordinates.</li></ul></div>
+  </main>
+  <footer><div class="in"></div></footer>
+  <script type="module">
+    import { renderChrome } from './js/kit.js';
+    renderChrome({ brandMain: 'Vastu & Magnetic North', brandSub: '1600–2026', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home', 'index.html', 'Overview'], ['calc', 'calculator.html', 'Plot Simulator'], ['meth', 'methods.html', 'Methods']], active: 'meth', footerHtml: '<span>MIT License</span><span>Zero-LLM geomagnetic audit</span>' });
+  </script>
+</body>
+</html>

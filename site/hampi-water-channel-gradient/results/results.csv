@@ -1,0 +1,5 @@
+reach,slope_m_km,vel_ms,mld,self_cleaning
+"Near-flat silt limit (0.2 m/km)",0.2,0.30,19.9,false
+"Main aqueduct (0.6 m/km)",0.6,0.51,34.5,false
+"Royal feeder (1.2 m/km)",1.2,0.72,48.8,true
+"Steep chute (3.0 m/km)",3.0,1.15,77.2,true

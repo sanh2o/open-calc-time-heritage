@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monsoon Sailing Calendar</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #178 · Historical Navigation Physics</div><h1>How fast could an ancient dhow sail Mumbai–Aden on the monsoon?</h1><p class="thesis" id="thesis-ms">Computing monthly wind-polar passage times...</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Westbound Mumbai → Aden voyage days by departure month</h3><div id="chart-ms"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Monthly monsoon calendar</h3><a class="small" href="calculator.html">Adjust dhow hull-speed limit →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { sailingCalendar } from './js/model.js';
+renderChrome({ brandMain: 'Monsoon Sailing Calendar', brandSub: 'Mumbai ↔ Aden · 1,593 nm', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Hull Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative Arabian Sea wind polar</span><span>MIT License</span>' });
+const data = await (await fetch('./data/monsoon.json')).json();
+const rows = sailingCalendar(data);
+const bestW = rows.reduce((a, b) => a.daysWest < b.daysWest ? a : b);
+const bestE = rows.filter((r) => r.eastOpen).reduce((a, b) => a.daysEast < b.daysEast ? a : b);
+document.getElementById('thesis-ms').innerHTML = `Driven by reversing monsoon winds, the **1,593 nm** crossing ran in just <strong>${bestW.daysWest.toFixed(1)} days westbound in ${bestW.m}</strong> — but shut completely in June–August (<strong>&gt;${rows[6].daysWest.toFixed(0)} days</strong>). Return sailings reopened in <strong>${bestE.m} (${bestE.daysEast.toFixed(1)} days)</strong>.`.replace('**1,593 nm**','<strong>1,593 nm</strong>');
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${bestW.daysWest.toFixed(1)} d</b><span>Best westbound (${bestW.m})</span></div><div class="kpi good"><b>${bestE.daysEast.toFixed(1)} d</b><span>Best safe return (${bestE.m})</span></div><div class="kpi bad"><b>${rows[6].daysWest.toFixed(0)} d</b><span>July headwind stall</span></div><div class="kpi"><b>1,593 nm</b><span>Mumbai–Aden track</span></div>`;
+const W = 680, H = 220, sx = scale(0, 11, 45, W-25), sy = scale(0, 100, H-32, 16), g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ms'));
+rows.forEach((r, i) => { const x = sx(i), y = sy(Math.min(100, r.daysWest)); const b = svg('rect',{x:x-18,y,width:36,height:H-32-y,rx:2,fill:r.westOpen?COL.sage:(r.eastOpen?COL.indigo:COL.terra)},g); text(g, x, H-12, r.m, {'text-anchor':'middle','font-size':10}); hover(b, `<b>${r.m}</b><br>West: ${r.daysWest.toFixed(1)} d · East: ${r.daysEast.toFixed(1)} d`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Month</th><th class="num">Wind (kt)</th><th class="num">West (d)</th><th class="num">East (d)</th><th>Window</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.m}</td><td class="num">${r.wind_kt}</td><td class="num">${r.daysWest.toFixed(1)}</td><td class="num">${r.daysEast.toFixed(1)}</td><td>${r.westOpen?'West Open':(r.eastOpen?'East Open':'Shut')}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

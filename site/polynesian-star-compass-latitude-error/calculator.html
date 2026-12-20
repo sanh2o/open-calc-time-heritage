@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Polynesian Star-Compass Drift</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Wayfinding Geometry Lab</div><h1>Adjust voyage distance &amp; bearing error (°)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Voyage distance (km) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="500" max="5000" step="250" value="3000"></div>
+<div class="ctl"><label>Bearing error (°) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0.5" max="6.0" step="0.5" value="1.5"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Cross-track error vs. 55 km island screen</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Star-Compass Error', brandSub: 'Cross-Track Drift Over 3,000 km', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { driftKm } from './js/model.js';
+const rd=document.getElementById('r-d'),re=document.getElementById('r-e');
+function render(){const dk=+rd.value,ed=+re.value,r=driftKm(dk,ed,{screenKm:55});document.getElementById('l-d').textContent=`${dk.toLocaleString()} km`;document.getElementById('l-e').textContent=`${ed.toFixed(1)}°`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.hitScreen?'good':'bad'}"><b>${r.crossKm.toFixed(1)} km</b><span>Cross-track drift</span></div><div class="kpi"><b>${r.hitScreen?'Caught':'Missed'}</b><span>vs 55 km screen</span></div><div class="kpi"><b>${dk.toLocaleString()} km</b><span>Voyage</span></div><div class="kpi"><b>${ed.toFixed(1)}°</b><span>Angle slip</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,Math.max(120,r.crossKm)*1.15,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(55),x2:sx(55),y1:10,y2:75,stroke:COL.teal,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,122,48,'Drift km',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(r.crossKm)-130),height:24,rx:3,fill:r.hitScreen?COL.teal:COL.terra},g);text(g,sx(r.crossKm)+6,49,`${r.crossKm.toFixed(1)} km`,{class:'lbl'});}
+[rd,re].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

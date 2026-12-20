@@ -1,0 +1,1 @@
+{"schema":"star-compass-v1","sources":{"basis":"Spherical cross-track trig d*sin(theta) on 3,000 km Tahiti-Hawaii class voyaging vs ~55 km island screen radius (birds/swells)"},"dist_km":3000,"screen_km":55,"errors_deg":[0.5,1.0,2.0,4.0]}

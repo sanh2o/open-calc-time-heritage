@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Moray Inca Terrace Microclimate</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #273 · Thermal Heritage · Derivative (PE)</div><h1>How much warmer are Moray’s stone Inca terraces than the open Andes?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Nighttime minimum temperature (°C): stone terraces vs. 0 °C frost line</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Terrace profile</h3><a class="small" href="calculator.html">Inspect any ring &amp; boost →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Inca Terrace Physics', brandSub: 'Stone Thermal Mass &amp; Frost Buffer', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { terraceStats } from './js/model.js';
+const data = await (await fetch('./data/moray.json')).json();
+const rows=data.levels.map(l=>terraceStats(l));
+document.getElementById('thesis').innerHTML = `Moray’s 30 m stone bowl lifts daytime warmth by <strong>+${(rows[3].effDay-rows[0].effDay).toFixed(1)} °C</strong> (~<strong>${Math.round(rows[3].equivAltDropM).toLocaleString()} m elevation drop</strong>) and buys <strong>+${rows[3].nightBufferC.toFixed(1)} °C frost protection at night</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>−2.0 °C</b><span>Open rim night</span></div><div class="kpi good"><b>+${rows[3].effNight.toFixed(1)} °C</b><span>Base ring night</span></div><div class="kpi warn"><b>+${rows[3].nightBufferC.toFixed(1)} °C</b><span>Frost buffer</span></div><div class="kpi"><b>~${Math.round(rows[3].equivAltDropM).toLocaleString()} m</b><span>Day alt. equiv.</span></div>`;
+const W=680,H=190,sx=scale(-3,4.5,195,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:H-16,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=16+i*40,x0=Math.min(sx(0),sx(r.effNight)),w=Math.max(3,Math.abs(sx(r.effNight)-sx(0)));text(g,186,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:x0,y:y+3,width:w,height:20,rx:3,fill:r.frostFree?COL.teal:COL.terra},g);text(g,sx(r.effNight)+(r.effNight<0?-6:6),y+18,`${r.effNight>=0?'+':''}${r.effNight.toFixed(1)} °C`,{'text-anchor':r.effNight<0?'end':'start',class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Ring</th><th class="num">Depth</th><th class="num">Day °C</th><th class="num">Night °C</th><th class="num">Alt Equiv.</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.depth_m} m</td><td class="num">${r.effDay.toFixed(1)}</td><td class="num">${r.effNight>=0?'+':''}${r.effNight.toFixed(1)}</td><td class="num">−${Math.round(r.equivAltDropM)} m</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Great Pyramid Ramp Volume Paradox</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Ramp Geometry Lab</div><h1>Adjust ramp grade (%) &amp; top roadway width</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Ramp grade (%) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="4" max="15" step="0.5" value="8"></div>
+<div class="ctl"><label>Roadway width (m) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="5" max="25" step="2" value="15"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Straight ramp volume vs. Khufu (2.58M m³)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Pyramid Ramp Paradox', brandSub: 'Ramp Rubble vs Khufu Stone', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { rampVolume } from './js/model.js';
+const data = await (await fetch('./data/pyramid.json')).json();
+const rg=document.getElementById('r-g'),rw=document.getElementById('r-w');
+function render(){const gr=+rg.value,tw=+rw.value,r=rampVolume(data,gr,{topW:tw});document.getElementById('l-g').textContent=`${gr.toFixed(1)}%`;document.getElementById('l-w').textContent=`${tw} m`;
+document.getElementById('ck').innerHTML=`<div class="kpi bad"><b>${r.volMm3.toFixed(1)}M m³</b><span>Ramp volume</span></div><div class="kpi bad"><b>${r.ratioVsPyr.toFixed(1)}×</b><span>vs Pyramid</span></div><div class="kpi"><b>${r.lengthKm.toFixed(2)} km</b><span>Ramp length</span></div><div class="kpi good"><b>2.58M m³</b><span>Khufu itself</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(15,r.volMm3)*1.15,135,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Straight ramp',r.volMm3,COL.terra],['Khufu pyramid',2.58,COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,127,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:y+4,width:Math.max(3,sx(v)-135),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)}M m³`,{class:'lbl'});});}
+[rg,rw].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

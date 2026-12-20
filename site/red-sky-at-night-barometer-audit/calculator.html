@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Red Sky at Night Weather Lore</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Lore Skill Lab</div><h1>Adjust westerly steering &amp; base-rate rain %</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Observed accuracy (%) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="35" max="85" step="1" value="65"></div>
+<div class="ctl"><label>Base persistence (%) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="45" max="75" step="1" value="54"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Lore accuracy vs. base persistence</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Red Sky Lore Audit', brandSub: 'Mid-Latitude Skill vs Tropics', repo: 'https://github.com/sanh2o/open-calc-time-heritage', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { loreLift } from './js/model.js';
+const rh=document.getElementById('r-h'),rb=document.getElementById('r-b');
+function render(){const h=+rh.value,b=+rb.value,r=loreLift({hit_pct:h,base_pct:b});document.getElementById('l-h').textContent=`${h}%`;document.getElementById('l-b').textContent=`${b}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.works?'good':'bad'}"><b>${r.liftPp>=0?'+':''}${r.liftPp} pp</b><span>Lift vs base rate</span></div><div class="kpi"><b>${r.skill.toFixed(2)}</b><span>Normalized skill</span></div><div class="kpi"><b>${h}%</b><span>Observed hit</span></div><div class="kpi"><b>${b}%</b><span>Base rate</span></div>`;
+const ho=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,100,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},ho);
+[['Lore hit',h,r.works?COL.teal:COL.terra],['Base rate',b,COL.indigo]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v}%`,{class:'lbl'});});}
+[rh,rb].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

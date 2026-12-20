@@ -1,0 +1,508 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-time-heritage",
+  "theme": "Time, calendars & lore",
+  "title": "Time, Calendars & Heritage Studies (20)",
+  "count": 20,
+  "studies": [
+    {
+      "num": 175,
+      "slug": "rahu-kaal-clock-vs-sun",
+      "chunk": 1,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Rahu Kaal: Clock Time vs. Sunrise",
+      "question": "Is your Rahu Kaal off because the app uses clock time, not sunrise?",
+      "hook": "Dwarka −54 min, Tezu +55 min, Mumbai 57% overlap",
+      "key_stat": "25 cities × 365 days (2026): Dwarka −54.1 min, Tezu +54.7 min, Mumbai 56.9% overlap",
+      "blurb": "Exact 2026 NOAA/Meeus sunrise-to-sunset 8-part Rahu Kaal vs fixed 06:00–18:00 wall-clock tables across India.",
+      "parent": "ANS",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "City Comparator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 176,
+      "slug": "taj-minaret-outward-lean",
+      "chunk": 2,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Taj Minarets Outward-Lean Audit",
+      "question": "Were the Taj Mahal’s minarets designed to lean outward?",
+      "hook": "37×–229× too weak to steer a quake",
+      "key_stat": "40 m towers sit ~47 m away (+7 m gap inward); 0.05°–0.31° tilts are 37×–229× weaker than 0.2g seismic torque",
+      "blurb": "Published Survey of India/ASI minaret tilts tested against collapse clearance geometry and rigid-body seismic torque.",
+      "parent": "RetroEngineering",
+      "places": [
+        "IN-UP"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Torque Lab",
+        "Methods"
+      ]
+    },
+    {
+      "num": 177,
+      "slug": "kumbh-crowd-arithmetic",
+      "chunk": 8,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Kumbh Crowd Arithmetic",
+      "question": "Can the Kumbh Mela really host tens of crores of visitors?",
+      "hook": "Across the full 4,000 ha mela footprint (35% usable = 14M m²), even comfortable 1",
+      "key_stat": "Across the full 4,000 ha mela footprint (35% usable = 14M m²), even comfortable 1.0 p/m² accommodates 35.0M daily visits at 2.5 turnovers. The true bottleneck is the riverfront ghat zone: if only 8% (320 ha) acts as the active Sangam bathing belt, 30M peak-day visits require 9.4 full turnovers in 24 hours at 1.0 p/m².",
+      "blurb": "Area × safe density × turnover per day × days · Sources: Mela area maps, crowd-density science.",
+      "parent": "ANS",
+      "places": [
+        "IN-UP"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 178,
+      "slug": "monsoon-sailing-calendar",
+      "chunk": 8,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Monsoon Sailing Calendar",
+      "question": "How fast could an ancient dhow sail Mumbai–Aden on the monsoon?",
+      "hook": "On the 1,593 nm Mumbai–Aden track, the NE monsoon opens a ~11",
+      "key_stat": "On the 1,593 nm Mumbai–Aden track, the NE monsoon opens a ~11.0-day westbound sprint (Dec), while peak SW monsoon winds (Jul) shut westbound passage entirely (>83 d + high storm risk). Safe eastbound return peaks in Sep (11.9 d).",
+      "blurb": "Wind climatology × hull speed polar → days per month of departure · Sources: ERA5 winds, historical sailing accounts.",
+      "parent": "RetroEngineering",
+      "places": [
+        "IN",
+        "YE",
+        "OM"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 179,
+      "slug": "vastu-magnetic-north-drift",
+      "chunk": 1,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Vastu & Magnetic North Drift",
+      "question": "Has “north” in Vastu moved since the texts were written?",
+      "hook": "11°–17° W in 1650 vs ±1.5° today",
+      "key_stat": "1650 compass: 11°–17° W (6–9 m/30 m plot) vs 2026 (−0.7° to +1.5°); Shanku true north ≈ 0.25°",
+      "blurb": "Historical geomagnetic declination (IGRF-14/WMM2025 + gufm1, 1600–2026) across 16 Indian sites vs classical solar gnomon.",
+      "parent": "ANS",
+      "places": [
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Plot Simulator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 180,
+      "slug": "ram-setu-walkable-sea-level",
+      "chunk": 8,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Ram Setu & Holocene Sea Level",
+      "question": "When could Adam's Bridge last have been walked?",
+      "hook": "Against a neutral Holocene sea-level curve, a −2",
+      "key_stat": "Against a neutral Holocene sea-level curve, a −2.5 m shoal crest was last continuously exposed around ~6.55 ka BP (~4600 BCE) — with a 1–5 m sill uncertainty spanning ~6.1–7.0 ka BP.",
+      "blurb": "Bathymetry vs sea-level curves for the Holocene · Sources: GEBCO, published sea-level reconstructions.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "IN-TN",
+        "LK"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 181,
+      "slug": "harappan-brick-ratio",
+      "chunk": 2,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Harappan 1:2:4 Brick Ratio",
+      "question": "Why were Harappan bricks 1:2:4?",
+      "hook": "Unique 100/100 zero-cut English bond",
+      "key_stat": "1:2:4 scores 100/100 (0.0% plan & elev mismatch) vs 1:2:3 (40/100) and Roman flat (0/100)",
+      "blurb": "Masonry bond-closure combinatorics proving why 2W=L and 2H=W minimizes cutting and locks corners cleanly.",
+      "parent": "RetroEngineering",
+      "places": [
+        "IN",
+        "PK"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Bond Lab",
+        "Methods"
+      ]
+    },
+    {
+      "num": 182,
+      "slug": "eclipse-temple-closures",
+      "chunk": 8,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Eclipse Temple Closures",
+      "question": "How many days do eclipses close temples in your city?",
+      "hook": "Combining sutak lead time (12 h solar / 9 h lunar) + ~3 h eclipse window across ~12 locally visi",
+      "key_stat": "Combining sutak lead time (12 h solar / 9 h lunar) + ~3 h eclipse window across ~12 locally visible eclipses per decade, temples following strict sutak observance close roughly 6.4–6.6 days-equivalent per decade (about 154–160 hours).",
+      "blurb": "Eclipse visibility by location × sutak rules · Sources: NASA eclipse canon, panchang rules.",
+      "parent": "PanchangAudit",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 183,
+      "slug": "kos-minar-spacing",
+      "chunk": 8,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Mughal Kos Minar Spacing",
+      "question": "Do the Mughal kos minars match any one kos?",
+      "hook": "Mean spacing across 10 illustrative GT-Road intervals is 3",
+      "key_stat": "Mean spacing across 10 illustrative GT-Road intervals is 3.20 ± 0.10 km (CV 3.0%) — matching the Akbari kos (3.22 km / 2 miles) within 0.6%, while rejecting short (1.8 km) and long (4.0 km) definitions.",
+      "blurb": "Distances between surviving minars vs kos definitions · Sources: ASI list, OSM coordinates.",
+      "parent": "RetroEngineering",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 184,
+      "slug": "hampi-water-channel-gradient",
+      "chunk": 8,
+      "section": "G",
+      "section_name": "Time, calendars & lore",
+      "title": "Hampi Water Channel Gradient",
+      "question": "How did Hampi's channels move water without pumps?",
+      "hook": "A 1",
+      "key_stat": "A 1.2 m × 0.65 m stone channel on a gentle 0.6 m/km slope moves 34.5 MLD (0.51 m/s) — enough for ~256k people @ 135 LPCD with zero pumps. Below ~0.5 m/km, speed drops below 0.6 m/s and silt settles.",
+      "blurb": "DEM gradient vs channel flow (Manning) · Sources: Copernicus DEM, survey literature.",
+      "parent": "RetroEngineering",
+      "places": [
+        "IN-KA"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 271,
+      "slug": "roman-vs-hampi-aqueduct-gradient",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Roman vs. Hampi Aqueduct Gradients",
+      "question": "How do Roman stone aqueducts stack up against Hampi's gravity channels?",
+      "hook": "Separated by 1,500 years and 7,000 km, Roman and Vijayanagara hydraulic engineers converged on s",
+      "key_stat": "Separated by 1,500 years and 7,000 km, Roman and Vijayanagara hydraulic engineers converged on sub-1 m/km grades: Pont du Gard (0.34 m/km, 55.2 MLD), Hampi (0.6 m/km, 42.2 MLD), and Segovia (1 m/km, 23.3 MLD).",
+      "blurb": "[Derivative] Manning velocity, flow (MLD), slope (m/km) & self-cleaning threshold across Pont du Gard, Segovia, Hampi · Sources: Published archaeological channel dimensions & slopes.",
+      "parent": "RetroEngineering",
+      "places": [
+        "FR",
+        "ES",
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 272,
+      "slug": "qanat-vs-open-canal-evaporation",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Qanat vs. Open Desert Canal",
+      "question": "How much water does an underground qanat save over an open desert canal?",
+      "hook": "Across 40 km of desert sun (10 mm/day pan evaporation), a 2",
+      "key_stat": "Across 40 km of desert sun (10 mm/day pan evaporation), a 2.5 m wide open canal loses 1.00 MLD (25% of a 4 MLD flow) before reaching the first field. Burying it as a qanat slashes evaporation 98%, losing just 0.5%.",
+      "blurb": "[Derivative] Pan evaporation ($E_p \\cdot A$) × transit length/days vs zero-sun underground qanat + shaft excavation cost · Sources: FAO ET₀ desert rates, Oman aflaj published dims.",
+      "parent": "RetroEngineering",
+      "places": [
+        "OM",
+        "AE",
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 273,
+      "slug": "inca-terrace-frost-microclimate",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Moray Inca Terrace Microclimate",
+      "question": "How much warmer are Moray's stone Inca terraces than the open Andes?",
+      "hook": "Inside Moray’s 30 m terraced stone bowl, daytime highs rise +11",
+      "key_stat": "Inside Moray’s 30 m terraced stone bowl, daytime highs rise +11.5 °C (equivalent to dropping 1,769 m downslope), while stone thermal mass & wind shelter add +4.9 °C at night — keeping lower rings frost-free (+2.9 °C vs −2 °C rim).",
+      "blurb": "[Derivative] Thermal mass release + cold-air drainage shielding + slope insolation across terrace depth levels · Sources: Published Moray temperature gradient studies.",
+      "parent": "RetroEngineering",
+      "places": [
+        "PE"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 274,
+      "slug": "islamic-gregorian-season-drift",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Ramadan Daylight Swing (33-Yr Cycle)",
+      "question": "How many daylight hours does Ramadan fasting swing across latitudes over 33 years?",
+      "hook": "Because the 354",
+      "key_stat": "Because the 354.37-day Hijri year drifts −10.87 days/yr through all four seasons over ~33.6 years, pure solar geometry swings Fajr-to-Maghrib length by 2.6 hrs in Mecca (21.4°N), 3.6 hrs in Delhi, 8.8 hrs in London (8.9–17.7 h), and 22.7 hrs in Tromsø (69.6°N). Pure astronomy; neutral framing.",
+      "blurb": "[Derivative] 354.37-day lunar year drift (−10.87 d/yr) × solar declination → Fajr-to-Maghrib hours (Mecca, London, Tromsø) · Sources: Pure astronomical sunrise/twilight geometry.",
+      "parent": "ANS",
+      "places": [
+        "SA",
+        "IN",
+        "GB",
+        "NO",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 275,
+      "slug": "angkor-wat-baray-hydraulic-budget",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Angkor Baray Drought Budget",
+      "question": "Could Angkor's giant barays really carry the city through a mega-drought?",
+      "hook": "At 53 Mm³ full capacity spread across 16",
+      "key_stat": "At 53 Mm³ full capacity spread across 16.8 km², evaporation alone takes 40%–35% of annual outflow. The West Baray bridges a normal dry season (13.7 mo buffer), yet a zero-recharge mega-drought empties it in 8.9 months.",
+      "blurb": "[Derivative] Reservoir volume (West/East Baray) vs monsoon inflow, seepage, evap & dry-season paddy irrigation · Sources: Published archaeological baray dimensions, climate proxies.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 276,
+      "slug": "gregorian-10day-skip-rent-math",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Gregorian 10/11-Day Skip Rent Math",
+      "question": "What happened to rent, wages, and interest during the 10–11 day calendar skip?",
+      "hook": "Charging full monthly rent during a skipped calendar month creates a massive effective rate spik",
+      "key_stat": "Charging full monthly rent during a skipped calendar month creates a massive effective rate spike: +47.6% in Oct 1582 (21 real days), +57.9% in Sep 1752 (19 real days), and +86.7% in Feb 1918 (15 real days) — which is why Britain’s Calendar Act 1750 explicitly shifted tax/rent due dates forward by 11 days.",
+      "blurb": "[Original] Exact 1582 (EU) and 1752 (GB/US) pro-rata pay vs full-month rent discrepancy (% error per household) · Sources: Historical calendar-act statutes (1582/1752).",
+      "parent": "ANS",
+      "places": [
+        "EU",
+        "GB",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 277,
+      "slug": "polynesian-star-compass-latitude-error",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Polynesian Star-Compass Drift",
+      "question": "How many kilometres off course does a 1° star-angle error put a Pacific canoe?",
+      "hook": "Over a 3,000 km open-ocean passage, a 1",
+      "key_stat": "Over a 3,000 km open-ocean passage, a 1.0° bearing error shifts arrival 52.4 km sideways — still inside a 55 km expanded island screen (birds, cloud caps, reflected swells). 2.0° (105 km) and 4.0° (209 km) miss single islands unless aiming at wide archipelagos.",
+      "blurb": "[Original] Great-circle drift $d \\cdot \\sin(\\Delta\\theta)$ & latitude error ($111\\text{ km/deg}$) over 3,000 km voyages · Sources: Spherical trigonometry & canoe polar speeds.",
+      "parent": "ANS",
+      "places": [
+        "NZ",
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 278,
+      "slug": "pyramid-ramp-volume-paradox",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Great Pyramid Ramp Volume Paradox",
+      "question": "How big would a straight ramp to build the Great Pyramid have to be?",
+      "hook": "A straight 5% earthen ramp to Khufu’s 146",
+      "key_stat": "A straight 5% earthen ramp to Khufu’s 146.6 m summit stretches 2.93 km and demands 24.2M m³ of rubble — 9.4× the entire pyramid (2.58M m³)! Even a steep 10% ramp consumes 12.1M m³ (4.7×) — explaining why builders likely used short/wrap-around or internal ramps.",
+      "blurb": "[Original] Ramp mass vs pyramid mass (2.3M m³) as a function of grade (5%–10%) & straight vs wrap-around geometry · Sources: Published Khufu dimensions (230 m × 146.6 m).",
+      "parent": "RetroEngineering",
+      "places": [
+        "EG"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 279,
+      "slug": "groundhog-and-almanac-skill-audit",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Groundhog Day Skill Audit",
+      "question": "Do Groundhog Day and Farmers' Almanac forecasts beat a coin flip?",
+      "hook": "Against a 50% coin flip, Punxsutawney Phil (39%) and Wiarton Willie (35%) score below random — l",
+      "key_stat": "Against a 50% coin flip, Punxsutawney Phil (39%) and Wiarton Willie (35%) score below random — largely because they predict “long winter” heavily while always guessing the majority base rate hits ~75%. Even the Farmers’ Almanac (51%) sits within noise of chance.",
+      "blurb": "[Original] Accuracy, Brier score & base-rate comparison against climatology/persistence (US/CA winter) · Sources: Published Punxsutawney/Wiarton records, NOAA/ECCC temps.",
+      "parent": "ANS",
+      "places": [
+        "US",
+        "CA"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 280,
+      "slug": "red-sky-at-night-barometer-audit",
+      "chunk": 18,
+      "section": "H",
+      "section_name": "Time, calendars & lore",
+      "title": "Red Sky at Night Weather Lore",
+      "question": "Does \"red sky at night, sailor's delight\" actually beat base-rate weather?",
+      "hook": "Physics explains why the proverb is regional: in mid-latitude westerlies (GB/US), west-to-east s",
+      "key_stat": "Physics explains why the proverb is regional: in mid-latitude westerlies (GB/US), west-to-east storm tracks give +14 pp real skill above base rate (68% vs 54%). In monsoon India (+1 pp) and east-to-west trade-wind tropics (-3 pp), the rhyme loses its steering physics.",
+      "blurb": "[Original] Conditional rain probability following evening vs morning pressure/cloud-clearance proxy across mid-latitudes · Sources: Published meteorological lore checks, Rayleigh scattering physics.",
+      "parent": "ANS",
+      "places": [
+        "GB",
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}
