@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Twin Paradox: Lorentz Time Dilation</title>
+<meta name="description" content="Dial cruise speed (% of lightspeed) and round-trip distance (ly)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #577 · Weird space, orbits, moons &amp; relativity what-ifs</div>
+  <h1>Dial cruise speed (% of lightspeed) and round-trip distance (ly)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Speed β = v/c <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0.1" max="0.99" step="0.01" value="0.90"></div>
+<div class="ctl"><label>Round-trip (ly) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="4" max="50" step="2" value="8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Earth twin vs rocket twin age elapsed (years)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tripAges } from './js/model.js';
+renderChrome({"brandMain": "γ = 1/√(1−β²)", "brandSub": "Twin Paradox Lab", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb = document.getElementById('r-b'), rd = document.getElementById('r-d');
+function render() {
+  const b = +rb.value, d = +rd.value;
+  const st = tripAges(d, b);
+  document.getElementById('l-b').textContent = `${b.toFixed(2)}c`;
+  document.getElementById('l-d').textContent = `${d} ly`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${fmt.n(st.gamma, 2)}×</b><span>Lorentz γ</span></div><div class="kpi bad"><b>${fmt.n(st.tEarth, 1)} yr</b><span>Earth ages</span></div><div class="kpi good"><b>${fmt.n(st.tShip, 1)} yr</b><span>Traveler ages</span></div><div class="kpi"><b>+${fmt.n(st.diff, 1)} yr</b><span>Twin gap</span></div>`;
+  document.getElementById('cc-note').textContent = `Time dilation explodes steeply past 0.90c!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 155, sx = scale(0, st.tEarth * 1.15, 110, W - 40);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Rocket twin', st.tShip, COL.sage], ['Earth twin', st.tEarth, COL.terra]].forEach(([lbl, v, col], i) => {
+    const y = 34 + i * 48;
+    text(g, 102, y + 18, lbl, { 'text-anchor': 'end', 'font-size': 10.5 });
+    svg('rect', { x: 110, y, width: sx(v) - 110, height: 26, rx: 4, fill: col }, g);
+    text(g, sx(v) + 6, y + 18, `${fmt.n(v, 1)} yr`, { 'font-size': 10, fill: COL.ink });
+  });
+}
+[rb, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

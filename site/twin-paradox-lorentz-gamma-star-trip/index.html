@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Twin Paradox: Lorentz Time Dilation</title>
+<meta name="description" content="Fly to Alpha Centauri and back at 90% lightspeed — how many years older is your twin waiting on Earth?">
+<meta property="og:title" content="Twin Paradox: Lorentz Time Dilation">
+<meta property="og:description" content="Fly to Alpha Centauri and back at 90% lightspeed — how many years older is your twin waiting on Earth?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #577 · Weird space, orbits, moons &amp; relativity what-ifs · ScienceLedger · GLOBAL</div>
+  <h1>Fly to Alpha Centauri and back at 90% lightspeed — how many years older is your twin waiting on Earth?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Lorentz factor γ = t_Earth / t_ship across speeds (0.1c → 0.99c)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Round-trip to Alpha Centauri = 8.74 light-years (ignoring acceleration phases for clean SR benchmark).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Alpha Centauri round-trip aging (8.74 ly)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Time dilation isn&#x27;t sci-fi — muons created by cosmic rays live long enough to hit Earth only because their clocks run ~20× slow at 0.999c!</p><p>Notice how flat γ stays below 0.5c (barely 1.15×!) before shooting straight up like a cliff past 0.90c.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>To cross our 100,000-ly galaxy inside a single human lifetime, you don&#x27;t need faster-than-light warp — just γ ≈ 2,500× (~0.9999999c)!</li><li>Same γ formula powers GPS −7.2 µs/day SR clock offsets (#488).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gamma, tripAges } from './js/model.js';
+renderChrome({"brandMain": "γ = 1/√(1−β²)", "brandSub": "Twin Paradox Lab", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.betas.map(b => ({ b, ...tripAges(data.dist_ly, b) }));
+document.getElementById('thesis').innerHTML = `Round-trip to <strong>Alpha Centauri (8.74 ly)</strong> at <strong>0.90c</strong>: your Earth twin ages <strong>${fmt.n(rows[3].tEarth, 2)} yr</strong> while you age just <strong>${fmt.n(rows[3].tShip, 2)} yr</strong> — returning <strong>${fmt.n(rows[3].diff, 2)} years younger!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.15×</b><span>γ @ 0.50c</span></div><div class="kpi"><b>1.67×</b><span>γ @ 0.80c</span></div><div class="kpi warn"><b>2.29×</b><span>γ @ 0.90c</span></div><div class="kpi bad"><b>7.09×</b><span>γ @ 0.99c</span></div>`;
+const W = 680, H = 215, sx = scale(0, 1.0, 56, W - 26), sy = scale(0, 7.6, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const pts = []; for (let b = 0; b <= 0.99; b += 0.03) pts.push(`${b === 0 ? 'M' : 'L'}${sx(b)},${sy(gamma(b))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.b), cy: sy(r.gamma), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Speed (β=v/c)</th><th class="n">γ Factor</th><th class="n">Earth (yr)</th><th class="n">Ship (yr)</th><th class="n">Age Gap</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.b.toFixed(2)}c</td><td class="n">${fmt.n(r.gamma, 2)}×</td><td class="n">${fmt.n(r.tEarth, 2)}</td><td class="n">${fmt.n(r.tShip, 2)}</td><td class="n">+${fmt.n(r.diff, 2)} yr</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

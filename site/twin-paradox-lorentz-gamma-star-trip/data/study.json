@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 577,
+    "slug": "twin-paradox-lorentz-gamma-star-trip",
+    "title": "Twin Paradox: Lorentz Time Dilation",
+    "question": "Fly to Alpha Centauri and back at 90% lightspeed — how many years older is your twin waiting on Earth?",
+    "parent": "ScienceLedger",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "dist_ly": 8.74,
+  "betas": [
+    0.1,
+    0.5,
+    0.8,
+    0.9,
+    0.95,
+    0.99
+  ]
+}

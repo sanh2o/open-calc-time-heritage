@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Roman Concrete 2,000-Year Lifespan Audit</title>
+<meta name="description" content="Why does Rome’s Pantheon dome stand uncracked after 1,900 years while modern piers crumble in 60?">
+<meta property="og:title" content="Roman Concrete 2,000-Year Lifespan Audit">
+<meta property="og:description" content="Why does Rome’s Pantheon dome stand uncracked after 1,900 years while modern piers crumble in 60?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #519 · Bizarre ancient engineering, monuments &amp; history math · ExecutableStandards · EU · GLOBAL</div>
+  <h1>Why does Rome’s Pantheon dome stand uncracked after 1,900 years while modern piers crumble in 60?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Illustrative intact strength index over 200 years</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative service-life curves; Roman Pantheon dome spans 43.3 m unreinforced since ~125 CE.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Material lifespan comparison (illustrative)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Modern concrete is stronger in compression on Day 28 and far faster to pour with rebar for tension — which is why we build skyscrapers Rome never could. Yet in salty seawater, rebar acts like a ticking rust bomb.</p><p>MIT researchers (2023) found ancient hot-mixed quicklime left tiny white lime clasts inside the concrete; whenever water enters a hairline crack, lime dissolves and recrystallizes as solid calcite — sealing itself!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Modern marine piers beat rust with epoxy-coated/stainless/basalt rebar plus denser low-permeability mixes.</li><li>Match concrete design to tension vs marine longevity — Rome&#x27;s secret was zero steel + mineral self-healing.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { durabilityIdx, halfLifeYr } from './js/model.js';
+renderChrome({"brandMain": "Rebar Rust = 6×", "brandSub": "Concrete Age", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `In this illustrative 200-year longevity curve, marine steel-rebar concrete collapses to <strong>${fmt.n(durabilityIdx(200, 85), 0)}%</strong> while unreinforced Roman pozzolanic lime holds <strong>${fmt.n(durabilityIdx(200, 3000), 0)}%</strong> — a <strong>35× longer scale constant</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(halfLifeYr(85), 0)} yr</b><span>Marine rebar t½</span></div><div class="kpi warn"><b>${fmt.n(halfLifeYr(160), 0)} yr</b><span>Standard slab t½</span></div><div class="kpi"><b>${fmt.n(halfLifeYr(350), 0)} yr</b><span>Modern low-perm t½</span></div><div class="kpi good"><b>${fmt.n(halfLifeYr(3000), 0)} yr</b><span>Roman lime t½</span></div>`;
+const W = 680, H = 220, sx = scale(0, 200, 56, W - 26), sy = scale(0, 105, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+[[COL.terra, 85], [COL.ochre, 160], [COL.teal, 350], [COL.sage, 3000]].forEach(([col, tau]) => {
+  const pts = []; for (let y = 0; y <= 200; y += 10) pts.push(`${y === 0 ? 'M' : 'L'}${sx(y)},${sy(durabilityIdx(y, tau))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5 }, g);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Concrete Mix</th><th class="n">Half-life (yr)</th><th class="n">@ 50 yr</th><th class="n">@ 200 yr</th></tr></thead><tbody>` + data.mixes.map(m => `<tr><td>${m.label}</td><td class="n">${fmt.n(halfLifeYr(m.tau), 0)}</td><td class="n">${fmt.n(durabilityIdx(50, m.tau), 0)}%</td><td class="n">${fmt.n(durabilityIdx(200, m.tau), 0)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

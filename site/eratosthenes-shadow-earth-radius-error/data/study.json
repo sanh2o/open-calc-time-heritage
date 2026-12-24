@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "num": 514,
+    "slug": "eratosthenes-shadow-earth-radius-error",
+    "title": "Eratosthenes Shadow Earth-Size Audit",
+    "question": "How did one librarian with a wooden stick in 240 BCE nail Earth's circumference within ~2%?",
+    "parent": "SamratYantraAudit",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "true_circ_km": 40008,
+  "stadia_opts": [
+    {
+      "label": "Egyptian (157.5 m)",
+      "m": 157.5
+    },
+    {
+      "label": "Metric ideal (160 m)",
+      "m": 160.0
+    },
+    {
+      "label": "Roman/Greek (176 m)",
+      "m": 176.0
+    },
+    {
+      "label": "Attic (185 m)",
+      "m": 185.0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 718,
+    "slug": "jupiter-gravity-assist-slingshot-speed-boost",
+    "title": "Gravity Assist Math: Stealing Jupiter’s Speed",
+    "question": "How did Voyager accelerate past solar escape speed using zero rocket fuel — just whipping behind moving Jupiter?",
+    "parent": "ScienceLedger",
+    "section": "AZ",
+    "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "planets": [
+    {
+      "name": "Mercury",
+      "u_kms": 47.36
+    },
+    {
+      "name": "Venus",
+      "u_kms": 35.02
+    },
+    {
+      "name": "Earth",
+      "u_kms": 29.78
+    },
+    {
+      "name": "Mars",
+      "u_kms": 24.07
+    },
+    {
+      "name": "Jupiter",
+      "u_kms": 13.07
+    },
+    {
+      "name": "Saturn",
+      "u_kms": 9.68
+    }
+  ]
+}

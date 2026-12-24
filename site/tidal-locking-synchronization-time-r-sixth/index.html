@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tidal Locking: Why Orbit Radius Scales to the 6th Power</title>
+<meta name="description" content="Why does our Moon always show one face — and why do almost all habitable planets around red dwarfs freeze one side forever?">
+<meta property="og:title" content="Tidal Locking: Why Orbit Radius Scales to the 6th Power">
+<meta property="og:description" content="Why does our Moon always show one face — and why do almost all habitable planets around red dwarfs freeze one side forever?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #716 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space · ScienceLedger · GLOBAL</div>
+  <h1>Why does our Moon always show one face — and why do almost all habitable planets around red dwarfs freeze one side forever?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative locking timescale (log10 years) vs orbital distance (0.05–1.0 AU)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative rocky-world scaling calibrated near ~100 Gyr for an Earth-like ocean/mantle world at 1.0 AU around the Sun.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">How orbital distance shrinks tidal-lock time (1.0 M☉ star)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>An r⁶ power law is one of the steepest cliffs in astrophysics: moving from 1.0 AU → 0.5 AU cuts locking time from 100 Gyr → 1.56 Gyr! Move to 0.05 AU around a red dwarf and it locks in ~15,000 years!</p><p>Our Moon sits close enough to Earth that it locked cleanly within its first ~100 million years.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Astrobiologists hunt the &#x27;terminator ring&#x27; (eternal sunset twilight band) on tidally locked red-dwarf exoplanets.</li><li>Double check any habitability claim around M-dwarfs: closer orbits trigger BOTH fierce solar flares AND instant tidal locking.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lockTimeGyr } from './js/model.js';
+renderChrome({"brandMain": "t_lock ∝ a⁶ / M★²", "brandSub": "Tidal Lock 6th", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.aus.map(a => ({ a, gyr: lockTimeGyr(a, 1.0), m01: lockTimeGyr(a, 0.1) }));
+document.getElementById('thesis').innerHTML = `Because tides fall as <strong>a⁶</strong>, moving Earth from <strong>1.0 AU → 0.5 AU</strong> slashes lock time <strong>64× (100 → ${fmt.n(rows[4].gyr, 2)} Gyr)</strong> — at <strong>0.1 AU</strong> it locks in just <strong>${fmt.n(rows[1].gyr * 1e6, 0)} kyr</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].gyr * 1e6, 1)} kyr</b><span>0.05 AU lock</span></div><div class="kpi bad"><b>${fmt.n(rows[2].gyr * 1e3, 1)} Myr</b><span>0.20 AU lock</span></div><div class="kpi warn"><b>${fmt.n(rows[4].gyr, 2)} Gyr</b><span>0.50 AU lock</span></div><div class="kpi good"><b>100 Gyr</b><span>Earth 1.0 AU</span></div>`;
+const W = 680, H = 205, sx = scale(0, 1.05, 56, W - 26), sy = scale(-6.5, 2.5, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(Math.log10(13.8)), x2: W - 26, y2: sy(Math.log10(13.8)), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.6 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.a)},${sy(Math.log10(r.gyr))}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.a), cy: sy(Math.log10(r.gyr)), r: 5, fill: r.gyr < 13.8 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Orbit (AU)</th><th class="n">Sun (Gyr)</th><th class="n">vs Universe 13.8 Gyr</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.a.toFixed(2)}</td><td class="n">${r.gyr < 0.01 ? fmt.n(r.gyr * 1e6, 0) + ' kyr' : fmt.n(r.gyr, 2) + ' Gyr'}</td><td class="n">${r.gyr < 13.8 ? 'LOCKED!' : 'Free spin'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

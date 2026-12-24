@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 712,
+    "slug": "oberth-effect-burn-at-periapsis-energy-gain",
+    "title": "The Oberth Effect: Why Fast Rockets Burn Better",
+    "question": "Same engine, same fuel burn Δv = 1 km/s — why does firing deep inside Earth’s gravity well yield 10× more kinetic energy than firing in deep space?",
+    "parent": "ScienceLedger",
+    "section": "AZ",
+    "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "speeds_kms": [
+    0,
+    1,
+    3,
+    5,
+    7.8,
+    11.0,
+    15.0
+  ]
+}

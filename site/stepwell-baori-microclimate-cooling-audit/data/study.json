@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "num": 517,
+    "slug": "stepwell-baori-microclimate-cooling-audit",
+    "title": "Stepwell (Baori) Passive Cooling Audit",
+    "question": "How does walking 25 meters down an Indian stepwell drop scorching 42 °C summer air by ~6 °C with zero electricity?",
+    "parent": "NagaraAtlas",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "surface_c": 42,
+  "grad_c_m": 0.25,
+  "sites": [
+    {
+      "label": "Shaded courtyard (3 m)",
+      "depth_m": 3
+    },
+    {
+      "label": "Urban baori (12 m)",
+      "depth_m": 12
+    },
+    {
+      "label": "Rani ki Vav (~22 m)",
+      "depth_m": 22
+    },
+    {
+      "label": "Chand Baori (~30 m)",
+      "depth_m": 30
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Sundial Equation of Time: ±16 Min Drift</title>
+<meta name="description" content="Scrub day of year (1–365) to see sundial lead/lag">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #520 · Bizarre ancient engineering, monuments &amp; history math</div>
+  <h1>Scrub day of year (1–365) to see sundial lead/lag</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Day of year (1–365) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1" max="365" step="1" value="307"></div>
+<div class="ctl"><label>Longitude offset (deg) <span class="v" id="l-o"></span></label><input id="r-o" type="range" min="-15" max="15" step="1" value="0"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Annual Equation of Time curve (minutes)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { eotMinutes } from './js/model.js';
+renderChrome({"brandMain": "EoT ±16 min", "brandSub": "Analemma Clock", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), ro = document.getElementById('r-o');
+function render() {
+  const d = +rd.value, offDeg = +ro.value;
+  const e = eotMinutes(d), tot = e + offDeg * 4;
+  document.getElementById('l-d').textContent = `Day ${d}`;
+  document.getElementById('l-o').textContent = `${offDeg}° (${offDeg * 4 >= 0 ? '+' : ''}${offDeg * 4}m)`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${Math.abs(e) > 10 ? 'warn' : 'good'}"><b>${e >= 0 ? '+' : ''}${fmt.n(e, 1)} min</b><span>Equation of Time</span></div><div class="kpi"><b>${tot >= 0 ? '+' : ''}${fmt.n(tot, 1)} min</b><span>Total vs zone clock</span></div><div class="kpi"><b>${e >= 0 ? 'Ahead' : 'Behind'}</b><span>Sundial state</span></div><div class="kpi"><b>${fmt.n(Math.abs(e) * 0.25, 2)}°</b><span>Hour-angle shift</span></div>`;
+  document.getElementById('cc-note').textContent = e >= 0 ? `Sun crosses noon ${fmt.n(e, 1)} min EARLY relative to mean solar time.` : `Sun crosses noon ${fmt.n(-e, 1)} min LATE relative to mean solar time.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(1, 365, 48, W - 24), sy = scale(-18, 19, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, x2: W - 24, y1: sy(0), y2: sy(0), stroke: COL.ink, 'stroke-dasharray': '3,3' }, g);
+  const pts = []; for (let j = 1; j <= 365; j += 5) pts.push(`${j === 1 ? 'M' : 'L'}${sx(j)},${sy(eotMinutes(j))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.ochre, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(d), cy: sy(e), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rd, ro].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

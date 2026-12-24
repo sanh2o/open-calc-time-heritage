@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Earth-to-Mars Hohmann Clock: The 26-Month Gate</title>
+<meta name="description" content="Why can’t rockets fly to Mars whenever they want — and why does the cheapest trip always take ~259 days?">
+<meta property="og:title" content="Earth-to-Mars Hohmann Clock: The 26-Month Gate">
+<meta property="og:description" content="Why can’t rockets fly to Mars whenever they want — and why does the cheapest trip always take ~259 days?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #711 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space · ScienceLedger · GLOBAL</div>
+  <h1>Why can’t rockets fly to Mars whenever they want — and why does the cheapest trip always take ~259 days?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>One-way Hohmann cruise time (days) &amp; total Δv (km/s) from Earth (1.0 AU)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Coplanar circular-orbit heliocentric approximation (μ_Sun = 1.32712e11 km³/s²); excludes planetary capture burns.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Earth Hohmann transfers to inner &amp; outer planets</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Spaceflight isn&#x27;t pointing straight at Mars — you shoot into an ellipse tangent to Earth&#x27;s orbit and Mars&#x27;s future position 259 days ahead!</p><p>Notice how Uranus &amp; Neptune take decades on pure Hohmann ellipses — that&#x27;s why Voyager used Jupiter/Saturn gravity assists instead.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Synodic period T_syn = 1 / |1/T_1 − 1/T_2| explains why Mars missions cluster every ~2.14 years (2024, 2026, 2028…).</li><li>Spending extra Δv cuts Mars cruise from 259 → 180 days at steep propellant cost.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hohmann } from './js/model.js';
+renderChrome({"brandMain": "T = π·√(a³/μ)", "brandSub": "Hohmann Clock", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.targets.map(t => ({ ...t, ...hohmann(1.0, t.au) }));
+document.getElementById('thesis').innerHTML = `From Earth (1.0 AU) to <strong>Mars (1.52 AU)</strong>: minimum Hohmann ellipse takes <strong>${fmt.n(rows[1].days, 0)} days</strong>, exact <strong>${fmt.n(rows[1].dvTotal, 2)} km/s Δv</strong>, and repeats every <strong>${fmt.n(rows[1].synDays, 0)} days (~26 mo)</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[1].days, 0)} d</b><span>Mars cruise</span></div><div class="kpi warn"><b>${fmt.n(rows[1].synDays, 0)} d</b><span>Launch window</span></div><div class="kpi"><b>${fmt.n(rows[1].dvTotal, 2)} km/s</b><span>Mars total Δv</span></div><div class="kpi bad"><b>${fmt.n(rows[5].days / 365.25, 1)} yr</b><span>Uranus cruise</span></div>`;
+const W = 680, H = 225, sx = scale(0, 17, 100, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 92, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 100, y, width: Math.max(5, sx(r.dvTotal) - 100), height: 22, rx: 3, fill: r.dvTotal < 8 ? COL.sage : r.dvTotal < 15 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.dvTotal) + 6, y + 15, `${fmt.n(r.dvTotal, 2)} km/s (${fmt.n(r.days, 0)} d)`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Target</th><th class="n">AU</th><th class="n">Cruise (d)</th><th class="n">Δv (km/s)</th><th class="n">Synodic (d)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.au}</td><td class="n">${fmt.n(r.days, 0)}</td><td class="n">${fmt.n(r.dvTotal, 2)}</td><td class="n">${fmt.n(r.synDays, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

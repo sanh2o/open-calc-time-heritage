@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 512,
+    "slug": "roman-aqueduct-gradient-manning-flow",
+    "title": "Roman Aqueduct Slope: Manning Flow Math",
+    "question": "How did Roman engineers move river-sized water 50 km across hills with a slope gentler than a modern driveway?",
+    "parent": "HydroAuditSeries",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "EU",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "width_m": 1.2,
+  "depth_m": 1.0,
+  "n_manning": 0.014,
+  "slopes": [
+    {
+      "label": "Ultra-flat (0.02%)",
+      "s": 0.0002
+    },
+    {
+      "label": "Pont du Gard (0.034%)",
+      "s": 0.00034
+    },
+    {
+      "label": "Gentle ideal (0.10%)",
+      "s": 0.001
+    },
+    {
+      "label": "Aqua Marcia (0.20%)",
+      "s": 0.002
+    },
+    {
+      "label": "Steep chute (0.50%)",
+      "s": 0.005
+    }
+  ]
+}

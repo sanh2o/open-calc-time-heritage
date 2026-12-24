@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Black Hole Crush Radius (r_s = 2GM/c²)</title>
+<meta name="description" content="If you squeezed the ENTIRE Earth into a black hole, would it fit in the palm of your hand?">
+<meta property="og:title" content="Black Hole Crush Radius (r_s = 2GM/c²)">
+<meta property="og:description" content="If you squeezed the ENTIRE Earth into a black hole, would it fit in the palm of your hand?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #578 · Weird space, orbits, moons &amp; relativity what-ifs · ANS · GLOBAL</div>
+  <h1>If you squeezed the ENTIRE Earth into a black hole, would it fit in the palm of your hand?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ Schwarzschild radius (m): Earth marble to Sagittarius A*</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact constants: G = 6.6743×10⁻¹¹ m³/(kg·s²), c = 299,792,458 m/s (r_s ≈ 2,953 m per solar mass).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Event horizon radius across cosmic masses</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every mass has a tiny hidden event-horizon radius proportional to mass — zero threshold cutoff! Crush the entire 6-sextillion-tonne Earth down past 8.87 millimeters (smaller than a grape!) and light itself can never climb out.</p><p>Flip side: giant supermassive black holes like Sgr A* have surprisingly <em>low</em> average density — billion-solar-mass black holes are less dense than air!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Rule of thumb: 1 solar mass = 2.95 km horizon radius; 1 Earth mass = 8.87 mm.</li><li>Because volume scales as r_s³ ∝ M³, horizon density actually drops as 1/M²!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { schwarzschildM } from './js/model.js';
+renderChrome({"brandMain": "r_s = 2GM / c²", "brandSub": "Event Horizon Lab", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.bodies.map(b => ({ ...b, r: schwarzschildM(b.kg) }));
+const fmtR = r => r < 0.01 ? fmt.n(r * 1000, 2) + ' mm' : r < 1000 ? fmt.n(r, 2) + ' m' : r < 1e6 ? fmt.n(r / 1000, 2) + ' km' : fmt.n(r / 1e9, 2) + 'M km';
+document.getElementById('thesis').innerHTML = `Compress all of <strong>Earth</strong> past <strong>${fmtR(rows[1].r)}</strong> and it vanishes behind an event horizon smaller than a marble! The <strong>Sun</strong> collapses to <strong>${fmtR(rows[3].r)}</strong>; <strong>Sgr A*</strong> spans <strong>${fmtR(rows[4].r)}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmtR(rows[0].r)}</b><span>Moon horizon</span></div><div class="kpi warn"><b>${fmtR(rows[1].r)}</b><span>Earth (marble!)</span></div><div class="kpi"><b>${fmtR(rows[3].r)}</b><span>Sun (1 M☉)</span></div><div class="kpi bad"><b>${fmtR(rows[4].r)}</b><span>Sgr A* horizon</span></div>`;
+const W = 680, H = 215, sx = scale(-4.5, 11, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 35, lr = Math.log10(r.r);
+  text(g, 168, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: Math.max(4, sx(lr) - 175), height: 22, rx: 3, fill: COL.teal }, g);
+  text(g, sx(lr) + 6, y + 15, fmtR(r.r), { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Object</th><th class="n">Mass (kg)</th><th class="n">Event Horizon r_s</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.kg.toExponential(2)}</td><td class="n">${fmtR(r.r)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

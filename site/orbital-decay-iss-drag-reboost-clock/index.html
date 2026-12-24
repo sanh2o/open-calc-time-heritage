@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ISS Orbital Decay: Reboost or Fall!</title>
+<meta name="description" content="If the ISS stopped firing reboost thrusters today, how long until &#x27;space&#x27; drags it back to Earth?">
+<meta property="og:title" content="ISS Orbital Decay: Reboost or Fall!">
+<meta property="og:description" content="If the ISS stopped firing reboost thrusters today, how long until &#x27;space&#x27; drags it back to Earth?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #580 · Weird space, orbits, moons &amp; relativity what-ifs · ANS · GLOBAL · US</div>
+  <h1>If the ISS stopped firing reboost thrusters today, how long until &#x27;space&#x27; drags it back to Earth?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ approximate passive orbital lifetime (days) vs altitude</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative exponential-atmosphere rule-of-thumb (scale height H ≈ 58 km); solar storms sharply shrink LEO lifetimes!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Illustrative uncontrolled LEO orbital lifetime</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wait — isn&#x27;t 408 km &#x27;outer space&#x27;? Mostly, yes! Yet racing through even trace oxygen atoms at 7.66 km/s (~27,600 km/h) sands off ~2 km of altitude every month.</p><p>Every time the Sun flares up, Earth&#x27;s upper atmosphere puffs outward like a warm blanket — doubling drag and forcing extra reboost propellant.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Low constellations (350–500 km) self-clean debris inside ~1–5 years; 1,000+ km satellites linger for centuries!</li><li>New FCC/ESA de-orbit guidelines push 5-year post-mission disposal deadlines.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lifetimeDays, fmtLife } from './js/model.js';
+renderChrome({"brandMain": "−2 km / month", "brandSub": "LEO Drag Clock", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.altitudes_km.map(h => ({ h, d: lifetimeDays(h) }));
+document.getElementById('thesis').innerHTML = `At <strong>408 km</strong>, trace air still drags the ISS down ~2 km/month — leaving ~<strong>${fmtLife(rows[2].d)}</strong> without reboost! Drop to <strong>250 km</strong> and drag wins in <strong>${fmtLife(rows[0].d)}</strong>; climb to <strong>600 km</strong> and debris lingers <strong>${fmtLife(rows[4].d)}!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmtLife(rows[0].d)}</b><span>250 km orbit</span></div><div class="kpi warn"><b>${fmtLife(rows[2].d)}</b><span>408 km (ISS)</span></div><div class="kpi"><b>${fmtLife(rows[3].d)}</b><span>500 km Starlink</span></div><div class="kpi good"><b>${fmtLife(rows[4].d)}</b><span>600 km (decades)</span></div>`;
+const W = 680, H = 220, sx = scale(1, 5.5, 115, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 24 + i * 31, ld = Math.log10(r.d);
+  text(g, 108, y + 14, `${r.h} km`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 115, y, width: sx(ld) - 115, height: 20, rx: 3, fill: r.h < 360 ? COL.terra : r.h < 520 ? COL.ochre : COL.sage }, g);
+  text(g, sx(ld) + 6, y + 14, fmtLife(r.d), { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Altitude</th><th class="n">Est. Lifetime</th><th class="n">Debris Class</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.h} km</td><td class="n">${fmtLife(r.d)}</td><td class="n">${r.d < 1825 ? 'Self-clearing (<5 yr)' : 'Long-lived!'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

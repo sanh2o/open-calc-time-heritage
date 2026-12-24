@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Roman Concrete 2,000-Year Lifespan Audit</title>
+<meta name="description" content="Compare age (years) and mix durability constant τ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #519 · Bizarre ancient engineering, monuments &amp; history math</div>
+  <h1>Compare age (years) and mix durability constant τ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Structure age (yr) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="10" max="500" step="10" value="100"></div>
+<div class="ctl"><label>Modern mix τ (yr) <span class="v" id="l-t"></span></label><select id="r-t"><option value="85" selected>Marine rebar (τ=85)</option><option value="160">Standard bridge (τ=160)</option><option value="350">Low-perm basalt (τ=350)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Roman vs modern durability retention (%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { durabilityIdx, halfLifeYr } from './js/model.js';
+renderChrome({"brandMain": "Rebar Rust = 6×", "brandSub": "Concrete Age", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ry = document.getElementById('r-y'), rt = document.getElementById('r-t');
+function render() {
+  const y = +ry.value, tau = +rt.value;
+  const mod = durabilityIdx(y, tau), rom = durabilityIdx(y, 3000);
+  document.getElementById('l-y').textContent = `${y} yr`;
+  document.getElementById('l-t').textContent = `τ=${tau}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(rom, 1)}%</b><span>Roman lime @ ${y} yr</span></div><div class="kpi ${mod < 50 ? 'bad' : 'warn'}"><b>${fmt.n(mod, 1)}%</b><span>Modern @ ${y} yr</span></div><div class="kpi"><b>${fmt.n(halfLifeYr(tau), 0)} yr</b><span>Modern half-life</span></div><div class="kpi"><b>${fmt.n(rom - mod, 1)} pt</b><span>Retention gap</span></div>`;
+  document.getElementById('cc-note').textContent = `Illustrative contrast: steel-free lime concrete avoids rust-expansion spalling.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0, 500, 48, W - 24), sy = scale(0, 105, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [[COL.sage, 3000], [COL.terra, tau]].forEach(([col, tv]) => {
+    const pts = []; for (let yr = 0; yr <= 500; yr += 25) pts.push(`${yr === 0 ? 'M' : 'L'}${sx(yr)},${sy(durabilityIdx(yr, tv))}`);
+    svg('path', { d: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5 }, g);
+  });
+  svg('circle', { cx: sx(y), cy: sy(mod), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[ry, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

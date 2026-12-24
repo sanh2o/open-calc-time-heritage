@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "num": 573,
+    "slug": "mars-light-delay-live-call-impossible",
+    "title": "Why You Can’t Phone Call Mars",
+    "question": "If you say 'hello' to an astronaut on Mars, how long do you sit staring silently at your screen?",
+    "parent": "SamratYantraAudit",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "targets": [
+    {
+      "label": "Moon (384k km)",
+      "km": 384400
+    },
+    {
+      "label": "Mars closest (54.6M km)",
+      "km": 54600000
+    },
+    {
+      "label": "Sun (1 AU, 149.6M km)",
+      "km": 149600000
+    },
+    {
+      "label": "Mars avg (225M km)",
+      "km": 225000000
+    },
+    {
+      "label": "Mars farthest (401M km)",
+      "km": 401000000
+    }
+  ]
+}

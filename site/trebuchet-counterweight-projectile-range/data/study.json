@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 513,
+    "slug": "trebuchet-counterweight-projectile-range",
+    "title": "Trebuchet Energy Range Calculator",
+    "question": "How can a falling pile of rocks toss a 100 kg boulder straight over a medieval castle wall 250 m away?",
+    "parent": "RetroEngineering",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cw_kg": 10000,
+  "drop_m": 4.0,
+  "eff": 0.35,
+  "masses_kg": [
+    40,
+    60,
+    100,
+    150,
+    200,
+    300
+  ]
+}

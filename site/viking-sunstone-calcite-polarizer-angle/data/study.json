@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 518,
+    "slug": "viking-sunstone-calcite-polarizer-angle",
+    "title": "Viking Sunstone Polarization Math",
+    "question": "How can a cloudy-sky crystal tell Viking navigators where the hidden Sun sits?",
+    "parent": "SamratYantraAudit",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "EU",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "angles": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90
+  ]
+}

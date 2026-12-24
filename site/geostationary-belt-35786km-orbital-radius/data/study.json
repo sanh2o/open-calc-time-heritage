@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 714,
+    "slug": "geostationary-belt-35786km-orbital-radius",
+    "title": "Geostationary Belt: Why TV Dishes Freeze at 35,786 km",
+    "question": "Every satellite TV dish on Earth points unwaveringly at one invisible ring in the sky — what exact math pins satellites there?",
+    "parent": "ScienceLedger",
+    "section": "AZ",
+    "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "alts_km": [
+    400,
+    550,
+    1200,
+    20200,
+    35786,
+    42000
+  ]
+}

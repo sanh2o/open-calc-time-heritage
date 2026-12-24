@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Goldilocks Zone: Why Faint Stars Hug Tiny Orbits</title>
+<meta name="description" content="Slide host star mass M★ (solar masses)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #720 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space</div>
+  <h1>Slide host star mass M★ (solar masses)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Star mass (M☉) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.1" max="2" step="0.05" value="1"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Habitable-zone ring distance (AU)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { starLum, hzInnerAU, hzOuterAU, hzYearDays } from './js/model.js';
+renderChrome({"brandMain": "r_HZ = √(L★ / S)", "brandSub": "Habitable Zone", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m');
+function render() {
+  const m = +rm.value, l = starLum(m), ri = hzInnerAU(l), ro = hzOuterAU(l), yd = hzYearDays(m);
+  document.getElementById('l-m').textContent = `${m.toFixed(2)} M☉`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(ri, 3)}–${fmt.n(ro, 3)}</b><span>HZ AU band</span></div><div class="kpi"><b>${l < 0.01 ? l.toFixed(4) : fmt.n(l, 2)} L☉</b><span>Luminosity</span></div><div class="kpi warn"><b>${yd > 700 ? fmt.n(yd / 365.25, 1) + ' yr' : fmt.n(yd, 0) + ' d'}</b><span>HZ year</span></div><div class="kpi"><b>${m < 0.45 ? 'M-dwarf' : m < 0.8 ? 'K-dwarf' : m < 1.15 ? 'G-star' : 'F-star'}</b><span>Class</span></div>`;
+  document.getElementById('cc-note').textContent = m < 0.45 ? `Red-dwarf zone! High risk of tidal locking & stellar flares.` : `Comfortable wide band with multi-month or multi-year seasons.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 140, sx = scale(0, Math.max(2, ro * 1.15), 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('circle', { cx: sx(0), cy: 70, r: 9, fill: COL.ochre }, g);
+  svg('rect', { x: sx(ri), y: 46, width: Math.max(6, sx(ro) - sx(ri)), height: 48, rx: 4, fill: COL.sage, 'fill-opacity': 0.8 }, g);
+}
+[rm].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

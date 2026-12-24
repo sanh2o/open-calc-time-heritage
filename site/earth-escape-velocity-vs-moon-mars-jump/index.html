@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Escape Velocity: Could You Jump Off Deimos?</title>
+<meta name="description" content="Which solar-system moon is tiny enough that a decent human vertical jump launches you into orbit forever?">
+<meta property="og:title" content="Escape Velocity: Could You Jump Off Deimos?">
+<meta property="og:description" content="Which solar-system moon is tiny enough that a decent human vertical jump launches you into orbit forever?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #572 · Weird space, orbits, moons &amp; relativity what-ifs · ANS · GLOBAL</div>
+  <h1>Which solar-system moon is tiny enough that a decent human vertical jump launches you into orbit forever?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ escape velocity (m/s): Deimos to Jupiter</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard JPL/NASA planetary parameters; human standing vertical jump v₀ ≈ 3.0 m/s (~0.46 m on Earth).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Escape speed &amp; human vertical jump height</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>On Earth, jump your hardest (~3.0 m/s launch) and gravity slams you down in 0.6 seconds after 46 cm. On Phobos (v_esc = 11.4 m/s), that same hop floats you 800 meters skyward!</p><p>Drop onto Deimos (5.6 m/s) or a small asteroid and you literally have to tether your boots down so a sneeze doesn&#x27;t put you in heliocentric orbit.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Surface gravity scales as M/R², while escape velocity scales as √(M/R) — small dense moons still hold loose boulders weakly.</li><li>Remember orbital circular speed is always exact v_esc / √2!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { jumpHeightM, pctOfEscape } from './js/model.js';
+renderChrome({"brandMain": "vₑ = √(2GM/R)", "brandSub": "Escape Speed Lab", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.bodies.map(b => ({ ...b, h: jumpHeightM(data.jump_ms, b.g), pct: pctOfEscape(data.jump_ms, b.vesc_ms) }));
+document.getElementById('thesis').innerHTML = `A <strong>3.0 m/s standing jump</strong> lifts you <strong>0.46 m on Earth</strong> (0.03% of escape speed) — yet on tiny <strong>Deimos</strong> it hits <strong>${fmt.n(rows[0].pct, 0)}% of full escape velocity!</strong> Throw a baseball fast enough and it never comes back!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>5.56 m/s</b><span>Deimos escape</span></div><div class="kpi good"><b>11.4 m/s</b><span>Phobos escape</span></div><div class="kpi warn"><b>2.38 km/s</b><span>Moon escape</span></div><div class="kpi bad"><b>11.2 km/s</b><span>Earth escape</span></div>`;
+const W = 680, H = 225, sx = scale(0, 4.3, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 31, lv = Math.log10(r.vesc_ms);
+  text(g, 168, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: sx(lv) - 175, height: 20, rx: 3, fill: r.vesc_ms < 20 ? COL.sage : r.vesc_ms < 3000 ? COL.ochre : COL.terra }, g);
+  text(g, sx(lv) + 6, y + 14, `${r.vesc_ms.toLocaleString()} m/s`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>World</th><th class="n">v_esc (m/s)</th><th class="n">g (m/s²)</th><th class="n">3 m/s Hop %</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.vesc_ms.toLocaleString()}</td><td class="n">${r.g}</td><td class="n">${fmt.n(r.pct, 2)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

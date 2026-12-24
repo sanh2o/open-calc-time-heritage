@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Oberth Effect: Why Fast Rockets Burn Better</title>
+<meta name="description" content="Same engine, same fuel burn Δv = 1 km/s — why does firing deep inside Earth’s gravity well yield 10× more kinetic energy than firing in deep space?">
+<meta property="og:title" content="The Oberth Effect: Why Fast Rockets Burn Better">
+<meta property="og:description" content="Same engine, same fuel burn Δv = 1 km/s — why does firing deep inside Earth’s gravity well yield 10× more kinetic energy than firing in deep space?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #712 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space · ScienceLedger · GLOBAL</div>
+  <h1>Same engine, same fuel burn Δv = 1 km/s — why does firing deep inside Earth’s gravity well yield 10× more kinetic energy than firing in deep space?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Specific energy gained (MJ/kg) from a fixed Δv = 1.0 km/s burn vs current speed</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">No thermodynamics violated: extra energy comes from leaving propellant deep in the gravity well with less leftover KE!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Energy yield &amp; escape v_∞ from a fixed 1.0 km/s burn</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Wait — doesn&#x27;t that break conservation of energy? Not at all: fuel left behind moving slowly inside the gravity well loses kinetic energy and transfers it straight to the rocket!</p><p>That&#x27;s why NASA fires trans-Mars injection burns screaming at ~10.9 km/s in low Earth orbit rather than gently climbing out first.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Always execute your big interplanetary Δv burns at the lowest, fastest safe periapsis.</li><li>Oberth works identically on bicycles &amp; cars: braking or accelerating efficiently is velocity-dependent via P = F · v.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { oberthMJkg, oberthMultiplier } from './js/model.js';
+renderChrome({"brandMain": "Δε = v·Δv + ½Δv²", "brandSub": "Oberth Effect", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.speeds_kms.map(v => ({ v, e: oberthMJkg(v, 1.0), m: oberthMultiplier(v, 1.0) }));
+document.getElementById('thesis').innerHTML = `Exact same <strong>Δv = 1.0 km/s</strong> burn: from rest in deep space yields <strong>0.5 MJ/kg</strong> — at <strong>11 km/s periapsis</strong> it delivers <strong>${fmt.n(rows[5].e, 1)} MJ/kg (${fmt.n(rows[5].m, 0)}×!)</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>0.5 MJ/kg</b><span>From rest (1×)</span></div><div class="kpi good"><b>${fmt.n(rows[4].e, 1)} MJ/kg</b><span>LEO 7.8 km/s</span></div><div class="kpi good"><b>${fmt.n(rows[5].e, 1)} MJ/kg</b><span>Escape 11 km/s</span></div><div class="kpi warn"><b>${fmt.n(rows[6].m, 0)}×</b><span>Gain @ 15 km/s</span></div>`;
+const W = 680, H = 205, sx = scale(0, 16, 56, W - 26), sy = scale(0, 17, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.e)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.v), cy: sy(r.e), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Initial Speed (km/s)</th><th class="n">Δε (MJ/kg)</th><th class="n">Multiplier</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.v}</td><td class="n">${fmt.n(r.e, 1)}</td><td class="n">${fmt.n(r.m, 0)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 571,
+    "slug": "rocket-equation-tyranny-payload-fraction",
+    "title": "Tyranny of the Rocket Equation",
+    "question": "Why is a launch rocket ~90% fuel just to carry a tiny capsule into low Earth orbit?",
+    "parent": "ManufacturingAtlas",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "leo_dv": 9400,
+  "engines": [
+    {
+      "label": "Solid booster (250 s)",
+      "isp": 250
+    },
+    {
+      "label": "Kerosene RP-1 (300 s)",
+      "isp": 300
+    },
+    {
+      "label": "Methalox (350 s)",
+      "isp": 350
+    },
+    {
+      "label": "Hydrolox (450 s)",
+      "isp": 450
+    },
+    {
+      "label": "Xenon Ion (3,000 s)",
+      "isp": 3000
+    }
+  ]
+}

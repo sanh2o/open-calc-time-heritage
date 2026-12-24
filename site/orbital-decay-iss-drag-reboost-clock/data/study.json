@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 580,
+    "slug": "orbital-decay-iss-drag-reboost-clock",
+    "title": "ISS Orbital Decay: Reboost or Fall!",
+    "question": "If the ISS stopped firing reboost thrusters today, how long until 'space' drags it back to Earth?",
+    "parent": "ANS",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "altitudes_km": [
+    250,
+    350,
+    408,
+    500,
+    600,
+    750
+  ]
+}

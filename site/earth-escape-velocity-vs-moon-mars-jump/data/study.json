@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 572,
+    "slug": "earth-escape-velocity-vs-moon-mars-jump",
+    "title": "Escape Velocity: Could You Jump Off Deimos?",
+    "question": "Which solar-system moon is tiny enough that a decent human vertical jump launches you into orbit forever?",
+    "parent": "ANS",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "jump_ms": 3.0,
+  "bodies": [
+    {
+      "label": "Deimos (Mars moon)",
+      "vesc_ms": 5.56,
+      "g": 0.003
+    },
+    {
+      "label": "Phobos (Mars moon)",
+      "vesc_ms": 11.39,
+      "g": 0.0057
+    },
+    {
+      "label": "Ceres (dwarf planet)",
+      "vesc_ms": 510,
+      "g": 0.27
+    },
+    {
+      "label": "Moon",
+      "vesc_ms": 2380,
+      "g": 1.62
+    },
+    {
+      "label": "Mars",
+      "vesc_ms": 5027,
+      "g": 3.72
+    },
+    {
+      "label": "Earth",
+      "vesc_ms": 11186,
+      "g": 9.81
+    }
+  ]
+}

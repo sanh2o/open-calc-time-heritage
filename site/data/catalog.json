@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (20)",
-  "count": 20,
+  "title": "Time, Calendars & Heritage Studies (50)",
+  "count": 50,
   "studies": [
     {
       "num": 175,
@@ -498,6 +498,744 @@
       "tone": "terra",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 511,
+      "slug": "great-pyramid-giza-block-rate-clock",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Great Pyramid Block-Placement Clock",
+      "question": "If workers built the Great Pyramid in 20 years, how many minutes did they get to place EACH 2.5-tonne stone?",
+      "hook": "Placing 2.3 million blocks over 20 years of 10-hour workdays averages 31.5 blocks/hour — literally",
+      "key_stat": "Placing 2.3 million blocks over 20 years of 10-hour workdays averages 31.5 blocks/hour — literally ONE 2.5-tonne limestone block every 1.9 minutes without pause!",
+      "blurb": "Operations takt-time clock for the Great Pyramid of Giza across build durations (10–30 years) and daily shift lengths.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 512,
+      "slug": "roman-aqueduct-gradient-manning-flow",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Roman Aqueduct Slope: Manning Flow Math",
+      "question": "How did Roman engineers move river-sized water 50 km across hills with a slope gentler than a modern driveway?",
+      "hook": "Pont du Gard drops only ~34 cm per kilometer (S = 0.00034). Using Manning’s equation (n = 0.014",
+      "key_stat": "Pont du Gard drops only ~34 cm per kilometer (S = 0.00034). Using Manning’s equation (n = 0.014 lime mortar), a 1.2 m × 1.0 m specus still delivers ~1.0 m³/s — 87 MILLION liters every single day!",
+      "blurb": "Open-channel Manning hydraulics computing velocity and daily megaliters across Roman aqueduct slopes from Pont du Gard (0.034%) to Aqua Marcia.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 513,
+      "slug": "trebuchet-counterweight-projectile-range",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Trebuchet Energy Range Calculator",
+      "question": "How can a falling pile of rocks toss a 100 kg boulder straight over a medieval castle wall 250 m away?",
+      "hook": "Pure potential-to-range conservation R_max = 2η·(M/m)·H shows a 10-tonne counterweight dropping 4 m",
+      "key_stat": "Pure potential-to-range conservation R_max = 2η·(M/m)·H shows a 10-tonne counterweight dropping 4 m (η = 35%) flings a 100 kg boulder ~280 meters — matching Warwolf siege lore!",
+      "blurb": "Ideal gravity-to-ballistic range ceiling R = 2·η·(M/m)·H showing counterweight mass leverage and sling efficiency.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 514,
+      "slug": "eratosthenes-shadow-earth-radius-error",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Eratosthenes Shadow Earth-Size Audit",
+      "question": "How did one librarian with a wooden stick in 240 BCE nail Earth's circumference within ~2%?",
+      "hook": "Measuring a 7.2° shadow (1/50th of a circle) over ~800 km between Alexandria and Syene multiplies",
+      "key_stat": "Measuring a 7.2° shadow (1/50th of a circle) over ~800 km between Alexandria and Syene multiplies directly to 40,000 km — landing within 0.2% of modern WGS84 (40,075 km eq. / 40,008 km polar)!",
+      "blurb": "Exact circle-arc geometry C = d · (360 / θ) testing sensitivity to Eratosthenes’ stadion length and shadow-angle error.",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 515,
+      "slug": "library-alexandria-scroll-megabyte-audit",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Library of Alexandria in Gigabytes",
+      "question": "If the ENTIRE Library of Alexandria survived untouched, would it even fill a cheap USB thumb drive?",
+      "hook": "At ~100 KB of plain Greek text per papyrus scroll, 400,000 scrolls equal ~40 GB — easily fitting on",
+      "key_stat": "At ~100 KB of plain Greek text per papyrus scroll, 400,000 scrolls equal ~40 GB — easily fitting on one budget microSD card (and ~10 GB after gzip compression)!",
+      "blurb": "Compares ancient papyrus scroll counts (40k–700k historical range) in plain ASCII/UTF-8 bytes against modern smartphones and SD cards.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 516,
+      "slug": "archimedes-death-ray-mirror-focus-myth",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Archimedes Death-Ray Mirror Math",
+      "question": "How many polished bronze shields would it take to set a wooden Roman warship ablaze from 50 meters?",
+      "hook": "Dry oak needs ~12–15 kW/m² sustained to ignite. With bronze reflectance ρ ≈ 0.55 and 700 W/m²",
+      "key_stat": "Dry oak needs ~12–15 kW/m² sustained to ignite. With bronze reflectance ρ ≈ 0.55 and 700 W/m² sunlight, it takes ~39 perfectly aimed shields — zero wind and a parked hull!",
+      "blurb": "Concentrated solar flux calculator comparing polished bronze vs modern silver mirrors against oak piloted ignition (~12 kW/m²).",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 517,
+      "slug": "stepwell-baori-microclimate-cooling-audit",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Stepwell (Baori) Passive Cooling Audit",
+      "question": "How does walking 25 meters down an Indian stepwell drop scorching 42 °C summer air by ~6 °C with zero electricity?",
+      "hook": "Combining shaded stone thermal mass, cold-air pooling, and evaporative water cooling drops deep",
+      "key_stat": "Combining shaded stone thermal mass, cold-air pooling, and evaporative water cooling drops deep baoris ~0.20–0.28 °C per meter of depth — roughly −6 °C cooler at 25 m (Chand Baori class)!",
+      "blurb": "Stylized vertical temperature-drop model comparing shallow tanks, 15 m urban baoris, and 25–30 m desert stepwells like Chand Baori & Rani ki Vav.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 518,
+      "slug": "viking-sunstone-calcite-polarizer-angle",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Viking Sunstone Polarization Math",
+      "question": "How can a cloudy-sky crystal tell Viking navigators where the hidden Sun sits?",
+      "hook": "Rayleigh sky polarization peaks at exact 90° from the Sun. Rotating an Iceland-spar calcite crystal",
+      "key_stat": "Rayleigh sky polarization peaks at exact 90° from the Sun. Rotating an Iceland-spar calcite crystal sweeps Malus’s Law I = I₀·cos²θ until both twin spots equalize at 45° — pinpointing the solar bearing!",
+      "blurb": "Malus’s Law calcite-birefringence intensity balance showing twin-image contrast across rotation angle and overcast degree of polarization.",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 519,
+      "slug": "roman-concrete-self-healing-lifespan-math",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Roman Concrete 2,000-Year Lifespan Audit",
+      "question": "Why does Rome’s Pantheon dome stand uncracked after 1,900 years while modern piers crumble in 60?",
+      "hook": "Iron rebar expands ~2–6× when rusting, bursting modern Portland concrete from the inside. Hot-mixed",
+      "key_stat": "Iron rebar expands ~2–6× when rusting, bursting modern Portland concrete from the inside. Hot-mixed Roman lime-clast concrete has zero steel AND heals micro-cracks via CaCO₃ crystallization!",
+      "blurb": "Compares steel-reinforced marine concrete spalling timelines against unreinforced Roman pozzolanic concrete across crack-healing cycles.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 520,
+      "slug": "sundial-equation-of-time-16min-drift",
+      "chunk": 42,
+      "section": "AF",
+      "section_name": "Bizarre ancient engineering, monuments & history math",
+      "title": "Sundial Equation of Time: ±16 Min Drift",
+      "question": "Even on your exact longitude meridian, why does a perfect sundial run 14 minutes slow in February and 16 minutes fast in November?",
+      "hook": "Two orbital quirks — Earth’s 23.4° axial tilt and elliptical orbit (e = 0.0167) — add up to a −14.2",
+      "key_stat": "Two orbital quirks — Earth’s 23.4° axial tilt and elliptical orbit (e = 0.0167) — add up to a −14.2 min lag around Feb 11 and a +16.4 min lead around Nov 3, tracing the figure-8 solar analemma!",
+      "blurb": "Standard astronomical Equation-of-Time Fourier approximation EoT(d) = 9.87 sin(2B) − 7.53 cos(B) − 1.5 sin(B) across the full 365-day year.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 571,
+      "slug": "rocket-equation-tyranny-payload-fraction",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Tyranny of the Rocket Equation",
+      "question": "Why is a launch rocket ~90% fuel just to carry a tiny capsule into low Earth orbit?",
+      "hook": "Exact Tsiolkovsky math m₀/m_f = exp(Δv / (I_sp·g₀)) says reaching LEO (9,400 m/s Δv) on kerosene",
+      "key_stat": "Exact Tsiolkovsky math m₀/m_f = exp(Δv / (I_sp·g₀)) says reaching LEO (9,400 m/s Δv) on kerosene (I_sp = 300 s) demands a 24.4× mass ratio — meaning 95.9% of the rocket is propellant + tank!",
+      "blurb": "Exact exponential rocket mass-ratio calculator comparing kerosene, methalox, hydrolox, and ion drives across LEO, Moon, and Mars Δv.",
+      "parent": "ManufacturingAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 572,
+      "slug": "earth-escape-velocity-vs-moon-mars-jump",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Escape Velocity: Could You Jump Off Deimos?",
+      "question": "Which solar-system moon is tiny enough that a decent human vertical jump launches you into orbit forever?",
+      "hook": "Earth demands 11.19 km/s to escape, Mars 5.03 km/s, Moon 2.38 km/s — yet tiny Mars moon Deimos",
+      "key_stat": "Earth demands 11.19 km/s to escape, Mars 5.03 km/s, Moon 2.38 km/s — yet tiny Mars moon Deimos (v_esc ≈ 5.6 m/s!) is barely faster than a bicycle sprint (a strong volleyball jump clears ~3 m/s)!",
+      "blurb": "Exact Newtonian escape speed √(2GM/R) and human-jump apex height h = v²/(2g) across Earth, Mars, Moon, Ceres, Phobos, and Deimos.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 573,
+      "slug": "mars-light-delay-live-call-impossible",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Why You Can’t Phone Call Mars",
+      "question": "If you say 'hello' to an astronaut on Mars, how long do you sit staring silently at your screen?",
+      "hook": "At light speed (299,792 km/s), Earth–Mars spans 55 million km (closest) to 401 million km",
+      "key_stat": "At light speed (299,792 km/s), Earth–Mars spans 55 million km (closest) to 401 million km (farthest) — meaning one-way lag runs 3.0 to 22.3 minutes (6.1 to 44.6 min round-trip!).",
+      "blurb": "Exact light-travel delay clock d/c across Earth–Moon, Sun, Mars closest/farthest, Jupiter, and Voyager 1.",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 574,
+      "slug": "lagrange-point-l2-jwst-halo-distance",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Lagrange L2 Distance: Why JWST Sits 1.5M km Out",
+      "question": "How far past Earth do two competing gravities freeze a telescope permanently in Earth’s shadow?",
+      "hook": "Hill-sphere approximation r_L2 ≈ R·(m / 3M)^(1/3) puts Sun–Earth L2 at ~1.50 million km (~4× past",
+      "key_stat": "Hill-sphere approximation r_L2 ≈ R·(m / 3M)^(1/3) puts Sun–Earth L2 at ~1.50 million km (~4× past the Moon!) — letting JWST orbit the Sun in exact 365.25-day lockstep with Earth!",
+      "blurb": "Exact Hill-radius L1/L2 distance estimator across Sun–Earth, Sun–Mars, Sun–Jupiter, and Earth–Moon three-body systems.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 575,
+      "slug": "roche-limit-moon-shatters-into-rings",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Roche Limit: When a Moon Turns to Rings",
+      "question": "How close would our Moon have to drift before Earth's gravity literally shreds it into Saturn-style rings?",
+      "hook": "Fluid Roche limit d = 2.44·R_E·(ρ_E / ρ_m)^(1/3) puts the shred line at ~18,260 km (rigid rock",
+      "key_stat": "Fluid Roche limit d = 2.44·R_E·(ρ_E / ρ_m)^(1/3) puts the shred line at ~18,260 km (rigid rock: ~9,492 km) — just 4.8% of the Moon's actual 384,400 km orbit!",
+      "blurb": "Exact fluid (2.44) and rigid (1.26) Roche limit radii comparing Earth–Moon and Saturn icy rings.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 576,
+      "slug": "olbers-paradox-why-night-sky-is-dark",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Olbers’ Paradox: Why Night Isn’t Blinding",
+      "question": "If the universe holds trillions of stars, why isn’t every inch of the midnight sky blazing bright as the Sun?",
+      "hook": "Even with 10²² stars, finite cosmic age (13.8B yr) sets an optical-depth horizon! Along any random",
+      "key_stat": "Even with 10²² stars, finite cosmic age (13.8B yr) sets an optical-depth horizon! Along any random sightline, the probability of hitting a star surface inside the observable universe is ~10⁻¹⁴ — leaving 99.999999999999% pure dark!",
+      "blurb": "Beer-Lambert stellar sky-covering fraction f = 1 − exp(−n·σ·R) showing the astronomical mean free path needed to light up the sky.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 577,
+      "slug": "twin-paradox-lorentz-gamma-star-trip",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Twin Paradox: Lorentz Time Dilation",
+      "question": "Fly to Alpha Centauri and back at 90% lightspeed — how many years older is your twin waiting on Earth?",
+      "hook": "Exact Lorentz factor γ = 1/√(1 − β²) hits 2.29× at 0.90c and 7.09× at 0.99c! A round-trip to Alpha",
+      "key_stat": "Exact Lorentz factor γ = 1/√(1 − β²) hits 2.29× at 0.90c and 7.09× at 0.99c! A round-trip to Alpha Centauri (8.74 ly) at 0.90c ages Earth +9.71 years while the traveler ages just +4.23 years!",
+      "blurb": "Exact Special Relativity Lorentz dilation calculator comparing Earth-twin vs rocket-twin aging across velocities 0.1c to 0.995c.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 578,
+      "slug": "schwarzschild-black-hole-crush-radius",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Black Hole Crush Radius (r_s = 2GM/c²)",
+      "question": "If you squeezed the ENTIRE Earth into a black hole, would it fit in the palm of your hand?",
+      "hook": "Exact Schwarzschild radius r_s = 2GM/c² shrinks Earth (5.97×10²⁴ kg) to exact 8.87 millimeters (a",
+      "key_stat": "Exact Schwarzschild radius r_s = 2GM/c² shrinks Earth (5.97×10²⁴ kg) to exact 8.87 millimeters (a marble!), the Sun to 2.95 km, and a 70 kg human to 10⁻²⁵ meters!",
+      "blurb": "Exact general-relativity event horizon calculator comparing human, Moon, Earth, Jupiter, Sun, and Sagittarius A* black-hole radii.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 579,
+      "slug": "solar-sail-radiation-pressure-accel-math",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "Solar Sail Radiation Pressure Math",
+      "question": "If photons have zero mass, how hard does sunlight push a 1 km² silver mirror sail in orbit?",
+      "hook": "Perfectly reflected 1 AU sunlight (1,361 W/m²) exerts exact 9.08 µN/m² — giving a 1 km² mirror a",
+      "key_stat": "Perfectly reflected 1 AU sunlight (1,361 W/m²) exerts exact 9.08 µN/m² — giving a 1 km² mirror a tiny 9.08 N shove (~0.9 kg weight!), yet continuous zero-fuel push reaches 29 km/s in 1 year for a 10 t craft!",
+      "blurb": "Exact photon momentum thrust F = (2·I/c)·A computing acceleration (mm/s²) and 1-year fuel-free Δv across sail sizes.",
+      "parent": "ManufacturingEnergy",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 580,
+      "slug": "orbital-decay-iss-drag-reboost-clock",
+      "chunk": 48,
+      "section": "AL",
+      "section_name": "Weird space, orbits, moons & relativity what-ifs",
+      "title": "ISS Orbital Decay: Reboost or Fall!",
+      "question": "If the ISS stopped firing reboost thrusters today, how long until 'space' drags it back to Earth?",
+      "hook": "Even at 408 km altitude, wisps of upper atmosphere knock the ISS down ~2 km every month (~65",
+      "key_stat": "Even at 408 km altitude, wisps of upper atmosphere knock the ISS down ~2 km every month (~65 m/day)! Without regular reboosts, exponential air density spirals it down to fiery re-entry inside ~1–2 years!",
+      "blurb": "Exponential atmosphere drag decay model comparing passive orbital lifetimes from 250 km (days) to 408 km (ISS) and 600 km (decades).",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 711,
+      "slug": "hohmann-transfer-earth-to-mars-delta-v-clock",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Earth-to-Mars Hohmann Clock: The 26-Month Gate",
+      "question": "Why can’t rockets fly to Mars whenever they want — and why does the cheapest trip always take ~259 days?",
+      "hook": "A minimum-energy Hohmann ellipse from 1.00 AU → 1.524 AU takes exact 258.9 days (total heliocentric",
+      "key_stat": "A minimum-energy Hohmann ellipse from 1.00 AU → 1.524 AU takes exact 258.9 days (total heliocentric Δv = 5.59 km/s), and planets only line up once every synodic window of 779.9 days (~26 months)!",
+      "blurb": "Exact heliocentric vis-viva Hohmann transfer Δv, flight time, and synodic launch-window calculator across solar-system planets.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 712,
+      "slug": "oberth-effect-burn-at-periapsis-energy-gain",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "The Oberth Effect: Why Fast Rockets Burn Better",
+      "question": "Same engine, same fuel burn Δv = 1 km/s — why does firing deep inside Earth’s gravity well yield 10× more kinetic energy than firing in deep space?",
+      "hook": "Work equals Force × Distance! Firing a Δv = 1 km/s burn while screaming at v = 11 km/s periapsis",
+      "key_stat": "Work equals Force × Distance! Firing a Δv = 1 km/s burn while screaming at v = 11 km/s periapsis delivers Δε = 11.5 MJ/kg — vs just 0.5 MJ/kg from rest in empty space (a 23× energy multiplier!)",
+      "blurb": "Exact Oberth specific kinetic energy Δε = v·Δv + ½·Δv² and hyperbolic excess speed v_∞ across burn velocities.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 713,
+      "slug": "kepler-third-law-exoplanet-transit-period",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Exoplanet Math: Kepler’s 3rd Law & Transit Dip",
+      "question": "How do space telescopes spot an Earth-sized dot hiding inside a blazing star trillions of kilometers away?",
+      "hook": "When Earth transits the Sun, starlight dips by exact (R_E / R_Sun)² = 0.0084% (84 parts per",
+      "key_stat": "When Earth transits the Sun, starlight dips by exact (R_E / R_Sun)² = 0.0084% (84 parts per million!) — whereas a Hot Jupiter blocks 1.05% (125× louder!), orbiting in days via Kepler’s a = (M★ · P²)^(1/3)!",
+      "blurb": "Exact Kepler's 3rd law semi-major axis calculator plus geometric transit depth (ppm / %) comparing Earth, Neptune, Jupiter, and TRAPPIST-1e.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 714,
+      "slug": "geostationary-belt-35786km-orbital-radius",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Geostationary Belt: Why TV Dishes Freeze at 35,786 km",
+      "question": "Every satellite TV dish on Earth points unwaveringly at one invisible ring in the sky — what exact math pins satellites there?",
+      "hook": "Matching Earth’s exact sidereal rotation (23h 56m 4s = 86,164 s) forces a single orbital altitude",
+      "key_stat": "Matching Earth’s exact sidereal rotation (23h 56m 4s = 86,164 s) forces a single orbital altitude: h = 35,786 km (speed 3.075 km/s) — imposing a hard 238.7 ms one-way-and-back radio delay (477 ms round trip!)",
+      "blurb": "Exact Keplerian synchronous-orbit altitude, orbital velocity, and speed-of-light RTT across Earth orbits from LEO (400 km) to GEO (35,786 km).",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 715,
+      "slug": "rotating-space-station-coriolis-nausea-rpm",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Spinning Space Stations: The 447-Meter Anti-Barf Wheel",
+      "question": "To simulate 1 g Earth gravity in orbit without turning astronauts’ inner ears into a blender, how gigantic must the wheel be?",
+      "hook": "Centripetal gravity requires r = g / ω². Keep spin at a comfortable ≤ 2 rpm (inner-ear nausea",
+      "key_stat": "Centripetal gravity requires r = g / ω². Keep spin at a comfortable ≤ 2 rpm (inner-ear nausea threshold) and a full 1.0 g station explodes to r = 223.6 m — a staggering 447-meter-wide megastructure!",
+      "blurb": "Exact artificial-gravity radius r = a / (2π·rpm/60)² and head-to-foot gravity gradient (1.8 m / r) across spin rates 1–10 rpm.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 716,
+      "slug": "tidal-locking-synchronization-time-r-sixth",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Tidal Locking: Why Orbit Radius Scales to the 6th Power",
+      "question": "Why does our Moon always show one face — and why do almost all habitable planets around red dwarfs freeze one side forever?",
+      "hook": "Gravity tidal torque falls as 1/r³ and raises a bulge of 1/r³ — multiplying to an insane r⁶ cliff!",
+      "key_stat": "Gravity tidal torque falls as 1/r³ and raises a bulge of 1/r³ — multiplying to an insane r⁶ cliff! Halving a planet’s orbital distance slashes locking time by 2⁶ = 64×, trapping close-in worlds in permanent day/night!",
+      "blurb": "Scaled tidal-synchronization law t_lock = t_ref · (a / 1 AU)⁶ / (M★ / M☉)² showing why red-dwarf worlds lock in millions of years.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 717,
+      "slug": "atmospheric-reentry-stagnation-heat-v-cubed",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Re-Entry Fireball Math: Why Capsules Are Blunt",
+      "question": "Intuition screams a needle-sharp nose cone slips smoothly through air — so why are Apollo, Dragon, and Orion shaped like fat blunt soup bowls?",
+      "hook": "Sutton–Graves stagnation heating scales as v³ / √R_n! Coming back from the Moon at 11.0 km/s vs LEO",
+      "key_stat": "Sutton–Graves stagnation heating scales as v³ / √R_n! Coming back from the Moon at 11.0 km/s vs LEO 7.8 km/s blasts peak heat 2.81× hotter — and rounding a 0.05 m needle into a 2.0 m blunt shield slashes peak flux by 6.32×!",
+      "blurb": "Sutton–Graves convective stagnation-point heat flux (MW/m²) across re-entry speeds and heat-shield nose radius R_n.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 718,
+      "slug": "jupiter-gravity-assist-slingshot-speed-boost",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Gravity Assist Math: Stealing Jupiter’s Speed",
+      "question": "How did Voyager accelerate past solar escape speed using zero rocket fuel — just whipping behind moving Jupiter?",
+      "hook": "In Jupiter’s frame, the spacecraft leaves at the EXACT same speed it entered — yet because Jupiter",
+      "key_stat": "In Jupiter’s frame, the spacecraft leaves at the EXACT same speed it entered — yet because Jupiter orbits at U = 13.07 km/s, swinging 180° around its trailing flank kicks the probe by up to +2·U = +26.1 km/s in the Sun’s frame!",
+      "blurb": "Exact elastic moving-frame gravity-assist reflection across planetary orbital velocity U and deflection angle δ.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 719,
+      "slug": "roche-limit-why-saturn-shredded-its-moons",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Roche Limit: Why Saturn Shredded Its Moons Into Rings",
+      "question": "Drift too close to Saturn or Earth and a moon gets ripped apart into glitter — what exact line decides survival vs rings?",
+      "hook": "Inside the fluid Roche limit d = 2.44·R_p·(ρ_p / ρ_m)^(1/3), tidal gravity overpowers self-gravity!",
+      "key_stat": "Inside the fluid Roche limit d = 2.44·R_p·(ρ_p / ρ_m)^(1/3), tidal gravity overpowers self-gravity! For an icy moon (ρ = 0.95 g/cm³) orbiting Saturn (R = 58,232 km, ρ = 0.687), d = 127,400 km — Saturn’s iconic main A/B/C rings sit smack inside it!",
+      "blurb": "Exact rigid (1.26×) vs fluid (2.44×) Roche limit calculator across Earth, Mars, Jupiter, and Saturn.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 720,
+      "slug": "goldilocks-habitable-zone-stellar-luminosity",
+      "chunk": 62,
+      "section": "AZ",
+      "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+      "title": "Goldilocks Zone: Why Faint Stars Hug Tiny Orbits",
+      "question": "If you replace our Sun with a dim red dwarf or a blazing blue star, where does liquid water move — and how fast does the year fly by?",
+      "hook": "Luminosity climbs steeply as L ∝ M^3.5! A dim 0.25 M☉ red dwarf shines at 0.008× Sun — collapsing",
+      "key_stat": "Luminosity climbs steeply as L ∝ M^3.5! A dim 0.25 M☉ red dwarf shines at 0.008× Sun — collapsing its habitable zone inward to 0.085–0.12 AU where one full year zips by in just ~18 Earth days!",
+      "blurb": "Inverse-square habitable-zone inner/outer radii (0.95–1.37 AU solar baseline) and Keplerian year length across star masses 0.1–2.0 M☉.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

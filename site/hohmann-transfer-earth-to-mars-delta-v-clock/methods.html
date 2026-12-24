@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Earth-to-Mars Hohmann Clock: The 26-Month Gate</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #711</div>
+  <h1>How Earth-to-Mars Hohmann Clock: The 26-Month Gate is computed</h1>
+  <p class="thesis">a = (r1 + r2)/2; t_flight = π·√(a³/μ); Δv₁ = |√(μ(2/r1 − 1/a)) − √(μ/r1)|; Δv₂ symmetric; T_syn = 1/|1/T1 − 1/T2|.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">t_transfer = π · √(a³ / μ_Sun)   |   a = (r₁ + r₂) / 2<br>T_syn = 1 / |1/T₁ − 1/T₂|</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Hohmann, W. (1925); Bate, Mueller &amp; White (1971), Fundamentals of Astrodynamics:</strong> Exact two-impulse elliptical transfer equations.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Circular coplanar heliocentric orbits; excludes launch drag, orbit eccentricity (Mars e = 0.093), and inclination.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "T = π·√(a³/μ)", "brandSub": "Hohmann Clock", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

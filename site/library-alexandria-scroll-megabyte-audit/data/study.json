@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "num": 515,
+    "slug": "library-alexandria-scroll-megabyte-audit",
+    "title": "Library of Alexandria in Gigabytes",
+    "question": "If the ENTIRE Library of Alexandria survived untouched, would it even fill a cheap USB thumb drive?",
+    "parent": "KnowledgeAtlas",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "kb_per_scroll": 100,
+  "estimates": [
+    {
+      "label": "Conservative (40k scrolls)",
+      "scrolls": 40000
+    },
+    {
+      "label": "Mid scholar (100k scrolls)",
+      "scrolls": 100000
+    },
+    {
+      "label": "Classic (400k scrolls)",
+      "scrolls": 400000
+    },
+    {
+      "label": "Peak legend (700k scrolls)",
+      "scrolls": 700000
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "num": 713,
+    "slug": "kepler-third-law-exoplanet-transit-period",
+    "title": "Exoplanet Math: Kepler’s 3rd Law & Transit Dip",
+    "question": "How do space telescopes spot an Earth-sized dot hiding inside a blazing star trillions of kilometers away?",
+    "parent": "ScienceLedger",
+    "section": "AZ",
+    "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "worlds": [
+    {
+      "name": "Earth / Sun",
+      "r_e": 1.0,
+      "r_star": 1.0,
+      "p_d": 365.25,
+      "m_s": 1.0
+    },
+    {
+      "name": "TRAPPIST-1e",
+      "r_e": 0.92,
+      "r_star": 0.119,
+      "p_d": 6.1,
+      "m_s": 0.09
+    },
+    {
+      "name": "Super-Earth / Sun",
+      "r_e": 2.0,
+      "r_star": 1.0,
+      "p_d": 20,
+      "m_s": 1.0
+    },
+    {
+      "name": "Neptune / Sun",
+      "r_e": 3.88,
+      "r_star": 1.0,
+      "p_d": 60190,
+      "m_s": 1.0
+    },
+    {
+      "name": "Jupiter / Sun",
+      "r_e": 11.2,
+      "r_star": 1.0,
+      "p_d": 4333,
+      "m_s": 1.0
+    }
+  ]
+}

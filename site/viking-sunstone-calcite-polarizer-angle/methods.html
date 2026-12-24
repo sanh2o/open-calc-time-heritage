@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Viking Sunstone Polarization Math</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #518</div>
+  <h1>How Viking Sunstone Polarization Math is computed</h1>
+  <p class="thesis">Partially polarized beam split I₁ = 0.5·[1 + DOP·cos(2θ)], I₂ = 0.5·[1 − DOP·cos(2θ)]; contrast = |I₁ − I₂| = DOP·|cos(2θ)|.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">I₁(θ) = ½ (1 + p · cos 2θ),   I₂(θ) = ½ (1 − p · cos 2θ)<br>Equality null occurs at θ = 45°, 135°  ⇒  |I₁ − I₂| = 0</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Ropars, G. et al. (2012), A depolarizer as a possible precise sunstone for Viking navigation (Proc. R. Soc. A):</strong> Demonstrated ~1° solar precision using Iceland spar depolarizer.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Heavy low overcast destroys sky polarization completely; calcite requires at least a sliver of Rayleigh-scattered twilight.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "I = I₀ cos²θ", "brandSub": "Sunstone Polarizer", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

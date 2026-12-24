@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 578,
+    "slug": "schwarzschild-black-hole-crush-radius",
+    "title": "Black Hole Crush Radius (r_s = 2GM/c²)",
+    "question": "If you squeezed the ENTIRE Earth into a black hole, would it fit in the palm of your hand?",
+    "parent": "ANS",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bodies": [
+    {
+      "label": "Moon",
+      "kg": 7.342e+22
+    },
+    {
+      "label": "Earth",
+      "kg": 5.972e+24
+    },
+    {
+      "label": "Jupiter",
+      "kg": 1.898e+27
+    },
+    {
+      "label": "Sun (1 M☉)",
+      "kg": 1.9885e+30
+    },
+    {
+      "label": "Sgr A* (~4.3M M☉)",
+      "kg": 8.55e+36
+    }
+  ]
+}

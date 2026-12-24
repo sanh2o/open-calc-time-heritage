@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Olbers’ Paradox: Why Night Isn’t Blinding</title>
+<meta name="description" content="Scale hypothetical cosmic horizon (log₁₀ light-years)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #576 · Weird space, orbits, moons &amp; relativity what-ifs</div>
+  <h1>Scale hypothetical cosmic horizon (log₁₀ light-years)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Horizon log₁₀(ly) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="5" max="25" step="1" value="11"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Sightline star-surface hit fraction (log₁₀)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { skyFractionLog10 } from './js/model.js';
+renderChrome({"brandMain": "τ = 1 − e^(−nσR)", "brandSub": "Dark Sky Audit", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h');
+function render() {
+  const lh = +rh.value, ly = Math.pow(10, lh), lf = skyFractionLog10(ly);
+  document.getElementById('l-h').textContent = `10^${lh} ly`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${lf > -1 ? 'bad' : 'good'}"><b>10^${fmt.n(lf, 1)}</b><span>Fraction covered</span></div><div class="kpi"><b>${lf > -0.3 ? 'BLINDING' : 'Pitch dark'}</b><span>Midnight sky</span></div><div class="kpi warn"><b>10^${Math.max(0, 23 - lh)}×</b><span>Gap to λ_MFP</span></div><div class="kpi"><b>13.8B yr</b><span>Actual cosmos age</span></div>`;
+  document.getElementById('cc-note').textContent = lh >= 23 ? 'Past mean free path — every line of sight hits a glowing star!' : 'Vast dark space between stars dominates every direction.';
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(5, 25, 48, W - 24), sy = scale(-19, 1, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 5; x <= 25; x++) pts.push(`${x === 5 ? 'M' : 'L'}${sx(x)},${sy(skyFractionLog10(Math.pow(10, x)))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(lh), cy: sy(lf), r: 6, fill: lf > -1 ? COL.terra : COL.sage }, g);
+}
+[rh].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

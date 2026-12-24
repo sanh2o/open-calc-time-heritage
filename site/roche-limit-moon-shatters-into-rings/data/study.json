@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 575,
+    "slug": "roche-limit-moon-shatters-into-rings",
+    "title": "Roche Limit: When a Moon Turns to Rings",
+    "question": "How close would our Moon have to drift before Earth's gravity literally shreds it into Saturn-style rings?",
+    "parent": "ANS",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "label": "Earth–Moon (rock)",
+      "r_km": 6371,
+      "rho_p": 5514,
+      "rho_m": 3344
+    },
+    {
+      "label": "Earth–Comet (ice)",
+      "r_km": 6371,
+      "rho_p": 5514,
+      "rho_m": 600
+    },
+    {
+      "label": "Saturn–Icy moon",
+      "r_km": 58232,
+      "rho_p": 687,
+      "rho_m": 920
+    },
+    {
+      "label": "Jupiter–Europa (rock/ice)",
+      "r_km": 69911,
+      "rho_p": 1326,
+      "rho_m": 3013
+    }
+  ]
+}

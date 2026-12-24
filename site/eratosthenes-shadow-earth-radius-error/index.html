@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Eratosthenes Shadow Earth-Size Audit</title>
+<meta name="description" content="How did one librarian with a wooden stick in 240 BCE nail Earth&#x27;s circumference within ~2%?">
+<meta property="og:title" content="Eratosthenes Shadow Earth-Size Audit">
+<meta property="og:description" content="How did one librarian with a wooden stick in 240 BCE nail Earth&#x27;s circumference within ~2%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #514 · Bizarre ancient engineering, monuments &amp; history math · SamratYantraAudit · GLOBAL · IN</div>
+  <h1>How did one librarian with a wooden stick in 240 BCE nail Earth&#x27;s circumference within ~2%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Estimated circumference (km) across possible stadion lengths</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">True polar meridian circumference = 40,008 km; historical stadion debates span 157.5 m (Egyptian) to 185 m (Attic).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Historical stadion interpretations (5,000 stadia, 7.2°)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>No satellite, no laser, no telescope — just noticing that sunlight hits the bottom of a well in Syene while casting a 7.2° shadow in Alexandria on the same summer solstice noon.</p><p>Even if scholars argue whether his stadion was 157.5 m or 185 m, the <em>geometry itself</em> nailed a planetary radius using one stick and a camel-pacing survey.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Multiplicative leverage cuts both ways: 50× amplification means a 0.2° angle slip swings Earth&#x27;s size by ~1,100 km!</li><li>Always publish measurement uncertainty alongside ancient brilliance.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { circumferenceKm, errorPct } from './js/model.js';
+renderChrome({"brandMain": "C = d · 360° / θ", "brandSub": "Shadow Audit", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.stadia_opts.map(s => { const c = circumferenceKm(5000 * s.m / 1000, 7.2); return { ...s, c, err: errorPct(c, data.true_circ_km) }; });
+document.getElementById('thesis').innerHTML = `Eratosthenes multiplied a <strong>7.2° solstice shadow</strong> (1/50th of a circle) by 5,000 stadia. Using the Egyptian stadion (157.5 m), his answer is <strong>${fmt.n(rows[0].c, 0)} km</strong> — just <strong>${fmt.n(Math.abs(rows[0].err), 1)}%</strong> off modern satellites!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>7.2°</b><span>Shadow (1/50 circle)</span></div><div class="kpi good"><b>${fmt.n(rows[0].c, 0)} km</b><span>Egyptian (157.5 m)</span></div><div class="kpi"><b>40,008 km</b><span>WGS84 polar true</span></div><div class="kpi warn"><b>${fmt.n(rows[3].c, 0)} km</b><span>Attic (185 m)</span></div>`;
+const W = 680, H = 205, sx = scale(34000, 48000, 175, W - 45), z = sx(40008);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: z, x2: z, y1: 16, y2: 185, stroke: COL.sage, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, z, 12, 'True 40,008 km', { 'text-anchor': 'middle', fill: COL.sage, 'font-size': 9.8 });
+rows.forEach((r, i) => {
+  const y = 30 + i * 38;
+  text(g, 168, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: sx(r.c) - 175, height: 22, rx: 3, fill: Math.abs(r.err) < 3 ? COL.sage : COL.ochre }, g);
+  text(g, sx(r.c) + 6, y + 15, `${fmt.n(r.c, 0)} km (${r.err >= 0 ? '+' : ''}${fmt.n(r.err, 1)}%)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Stadion Definition</th><th class="n">Length (m)</th><th class="n">Est. C (km)</th><th class="n">Error</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.m.toFixed(1)}</td><td class="n">${fmt.n(r.c, 0)}</td><td class="n">${r.err >= 0 ? '+' : ''}${fmt.n(r.err, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

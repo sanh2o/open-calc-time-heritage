@@ -1,0 +1,7 @@
+label,vesc_ms,g
+"Deimos (Mars moon)",5.56,0.003
+"Phobos (Mars moon)",11.39,0.0057
+"Ceres (dwarf planet)",510,0.27
+"Moon",2380,1.62
+"Mars",5027,3.72
+"Earth",11186,9.81

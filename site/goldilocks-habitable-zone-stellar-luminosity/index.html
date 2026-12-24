@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Goldilocks Zone: Why Faint Stars Hug Tiny Orbits</title>
+<meta name="description" content="If you replace our Sun with a dim red dwarf or a blazing blue star, where does liquid water move — and how fast does the year fly by?">
+<meta property="og:title" content="Goldilocks Zone: Why Faint Stars Hug Tiny Orbits">
+<meta property="og:description" content="If you replace our Sun with a dim red dwarf or a blazing blue star, where does liquid water move — and how fast does the year fly by?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #720 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space · ScienceLedger · GLOBAL</div>
+  <h1>If you replace our Sun with a dim red dwarf or a blazing blue star, where does liquid water move — and how fast does the year fly by?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Conservative Goldilocks zone inner &amp; outer edge (AU) vs star mass (M☉)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard solar conservative bounds S_in = 1.10, S_out = 0.53 (Kopparapu et al. 2013 conservative midpoint approximation).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Habitable-zone edges &amp; year duration by main-sequence star mass</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Because L ∝ M^3.5 and r ∝ √L ∝ M^1.75, even a modest 2× heavier star pushes the habitable ring over 3× farther out!</p><p>Dim red dwarfs stay alive for TRILLIONS of years — yet cram planets so close they suffer instant tidal locking and brutal X-ray flares!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Watch news headlines about &#x27;Earth-like planets with a 12-day year&#x27;: they aren&#x27;t scorched — they just hug tiny M-dwarf embers!</li><li>Use r_mid = √(L★ / 0.78) to estimate any star&#x27;s liquid-water midpoint in 2 seconds.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { starLum, hzInnerAU, hzOuterAU, hzYearDays } from './js/model.js';
+renderChrome({"brandMain": "r_HZ = √(L★ / S)", "brandSub": "Habitable Zone", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.masses.map(m => { const l = starLum(m); return { m, l, ri: hzInnerAU(l), ro: hzOuterAU(l), yd: hzYearDays(m) }; });
+document.getElementById('thesis').innerHTML = `Drop star mass from <strong>1.0 M☉ (Sun)</strong> to <strong>0.25 M☉ (red dwarf)</strong>: luminosity plummets to <strong>${fmt.n(rows[1].l, 4)}×</strong>, pulling the habitable zone down to <strong>${fmt.n(rows[1].ri, 3)}–${fmt.n(rows[1].ro, 3)} AU</strong> with a <strong>${fmt.n(rows[1].yd, 0)}-day year</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${fmt.n(rows[1].yd, 0)} d</b><span>0.25 M☉ year</span></div><div class="kpi good"><b>0.95–1.37 AU</b><span>Solar HZ</span></div><div class="kpi"><b>${fmt.n(rows[6].l, 1)}×</b><span>1.8 M☉ brightness</span></div><div class="kpi bad"><b>${fmt.n(rows[6].yd / 365.25, 1)} yr</b><span>1.8 M☉ year</span></div>`;
+const W = 680, H = 225, sx = scale(0, 4.2, 100, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 18 + i * 29;
+  text(g, 92, y + 14, `${r.m.toFixed(2)} M☉`, { 'text-anchor': 'end', 'font-size': 10 });
+  svg('rect', { x: sx(r.ri), y, width: Math.max(4, sx(r.ro) - sx(r.ri)), height: 19, rx: 3, fill: r.m === 1 ? COL.sage : COL.teal }, g);
+  text(g, sx(r.ro) + 6, y + 13, `${fmt.n(r.ri, 2)}–${fmt.n(r.ro, 2)} AU`, { 'font-size': 9.2, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Mass (M☉)</th><th class="n">Lum (L☉)</th><th class="n">HZ Band (AU)</th><th class="n">Year Length</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.m.toFixed(2)}</td><td class="n">${r.l < 0.01 ? r.l.toFixed(4) : r.l.toFixed(2)}</td><td class="n">${fmt.n(r.ri, 2)}–${fmt.n(r.ro, 2)}</td><td class="n">${r.yd > 700 ? fmt.n(r.yd / 365.25, 1) + ' yr' : fmt.n(r.yd, 0) + ' d'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

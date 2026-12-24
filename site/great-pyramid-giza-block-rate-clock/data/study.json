@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 511,
+    "slug": "great-pyramid-giza-block-rate-clock",
+    "title": "Great Pyramid Block-Placement Clock",
+    "question": "If workers built the Great Pyramid in 20 years, how many minutes did they get to place EACH 2.5-tonne stone?",
+    "parent": "RetroEngineering",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "blocks": 2300000,
+  "avg_tonnes": 2.5,
+  "years_opts": [
+    10,
+    15,
+    20,
+    25,
+    30
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Black Hole Crush Radius (r_s = 2GM/c²)</title>
+<meta name="description" content="Sweep mass in log₁₀ kg (human to supermassive black hole)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #578 · Weird space, orbits, moons &amp; relativity what-ifs</div>
+  <h1>Sweep mass in log₁₀ kg (human to supermassive black hole)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Mass log₁₀(kg) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="20" max="36" step="0.5" value="25"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Event horizon radius r_s (log₁₀ m) vs mass</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { schwarzschildM } from './js/model.js';
+renderChrome({"brandMain": "r_s = 2GM / c²", "brandSub": "Event Horizon Lab", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m');
+function render() {
+  const lm = +rm.value, m = Math.pow(10, lm), r = schwarzschildM(m);
+  document.getElementById('l-m').textContent = `10^${lm} kg`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${r < 0.01 ? (r * 1000).toFixed(2) + ' mm' : r < 1000 ? r.toFixed(1) + ' m' : (r / 1000).toExponential(1) + ' km'}</b><span>Horizon r_s</span></div><div class="kpi"><b>10^${fmt.n(Math.log10(r), 1)} m</b><span>log₁₀ radius</span></div><div class="kpi"><b>${fmt.n(m / 5.972e24, 1)}×</b><span>Earth masses</span></div><div class="kpi good"><b>Exact GR</b><span>2GM/c²</span></div>`;
+  document.getElementById('cc-note').textContent = `Linear scaling: 10× more mass = 10× wider event horizon.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(20, 36, 48, W - 24), sy = scale(-8, 11, 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(20)},${sy(Math.log10(schwarzschildM(1e20)))} L${sx(36)},${sy(Math.log10(schwarzschildM(1e36)))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(lm), cy: sy(Math.log10(r)), r: 6, fill: COL.terra }, g);
+}
+[rm].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

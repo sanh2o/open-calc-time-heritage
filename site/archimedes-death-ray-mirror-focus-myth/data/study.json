@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "num": 516,
+    "slug": "archimedes-death-ray-mirror-focus-myth",
+    "title": "Archimedes Death-Ray Mirror Math",
+    "question": "How many polished bronze shields would it take to set a wooden Roman warship ablaze from 50 meters?",
+    "parent": "SamratYantraAudit",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "GLOBAL",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sun_wm2": 700,
+  "ignition_wm2": 15000,
+  "surfaces": [
+    {
+      "label": "Tarnished bronze",
+      "rho": 0.35
+    },
+    {
+      "label": "Polished bronze",
+      "rho": 0.55
+    },
+    {
+      "label": "Modern aluminum",
+      "rho": 0.85
+    },
+    {
+      "label": "Silvered glass",
+      "rho": 0.94
+    }
+  ]
+}

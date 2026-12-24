@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 519,
+    "slug": "roman-concrete-self-healing-lifespan-math",
+    "title": "Roman Concrete 2,000-Year Lifespan Audit",
+    "question": "Why does Rome’s Pantheon dome stand uncracked after 1,900 years while modern piers crumble in 60?",
+    "parent": "ExecutableStandards",
+    "section": "AF",
+    "section_name": "Bizarre ancient engineering, monuments & history math",
+    "places": [
+      "EU",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ages_yr": [
+    0,
+    25,
+    50,
+    100,
+    200
+  ],
+  "mixes": [
+    {
+      "label": "Marine Portland w/ steel",
+      "tau": 85
+    },
+    {
+      "label": "Standard bridge slab",
+      "tau": 160
+    },
+    {
+      "label": "Low-perm modern marine",
+      "tau": 350
+    },
+    {
+      "label": "Roman pozzolanic lime",
+      "tau": 3000
+    }
+  ]
+}

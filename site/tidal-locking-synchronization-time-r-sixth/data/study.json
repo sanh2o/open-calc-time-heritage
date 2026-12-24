@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 716,
+    "slug": "tidal-locking-synchronization-time-r-sixth",
+    "title": "Tidal Locking: Why Orbit Radius Scales to the 6th Power",
+    "question": "Why does our Moon always show one face — and why do almost all habitable planets around red dwarfs freeze one side forever?",
+    "parent": "ScienceLedger",
+    "section": "AZ",
+    "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "aus": [
+    0.05,
+    0.1,
+    0.2,
+    0.35,
+    0.5,
+    0.72,
+    1.0
+  ]
+}

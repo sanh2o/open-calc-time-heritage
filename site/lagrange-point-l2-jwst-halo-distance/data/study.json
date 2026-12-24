@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 574,
+    "slug": "lagrange-point-l2-jwst-halo-distance",
+    "title": "Lagrange L2 Distance: Why JWST Sits 1.5M km Out",
+    "question": "How far past Earth do two competing gravities freeze a telescope permanently in Earth’s shadow?",
+    "parent": "ANS",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "systems": [
+    {
+      "label": "Earth–Moon (km)",
+      "a_km": 384400,
+      "mass_ratio": 0.0123
+    },
+    {
+      "label": "Sun–Mars",
+      "a_km": 227900000,
+      "mass_ratio": 3.227e-07
+    },
+    {
+      "label": "Sun–Earth (JWST!)",
+      "a_km": 149600000,
+      "mass_ratio": 3.003e-06
+    },
+    {
+      "label": "Sun–Jupiter",
+      "a_km": 778500000,
+      "mass_ratio": 0.0009546
+    }
+  ]
+}

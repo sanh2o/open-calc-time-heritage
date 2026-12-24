@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sundial Equation of Time: ±16 Min Drift</title>
+<meta name="description" content="Even on your exact longitude meridian, why does a perfect sundial run 14 minutes slow in February and 16 minutes fast in November?">
+<meta property="og:title" content="Sundial Equation of Time: ±16 Min Drift">
+<meta property="og:description" content="Even on your exact longitude meridian, why does a perfect sundial run 14 minutes slow in February and 16 minutes fast in November?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #520 · Bizarre ancient engineering, monuments &amp; history math · PanchangAudit · GLOBAL · IN</div>
+  <h1>Even on your exact longitude meridian, why does a perfect sundial run 14 minutes slow in February and 16 minutes fast in November?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Apparent solar time minus mean clock time (minutes)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Zero crossings occur ~Apr 15, Jun 14, Sep 1, and Dec 25 (ignoring longitude/timezone offsets).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Key Equation-of-Time milestones through the year</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>We pretend every solar day lasts exactly 24 hours. Nature disagrees: Earth speeds up near January perihelion and slows down near July aphelion, while axial tilt stretches equinox vs solstice projections.</p><p>Ancient Indian siddhantas and Jaipur&#x27;s Samrat Yantra accounted for this wobble centuries before mechanical pendulums forced humanity onto &#x27;mean time&#x27;.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use EoT(d) + 4×(meridian − longitude) minutes to predict exact local solar noon for PV panel tilt or shadow photography.</li><li>That&#x27;s why the earliest sunset happens in early December — weeks BEFORE the December 21 winter solstice!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { eotMinutes, eotSwingMinutes } from './js/model.js';
+renderChrome({"brandMain": "EoT ±16 min", "brandSub": "Analemma Clock", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const sw = eotSwingMinutes();
+const rows = data.milestones.map(m => ({ ...m, e: eotMinutes(m.day) }));
+document.getElementById('thesis').innerHTML = `Even with a laser-true meridian sundial, orbital tilt and eccentricity make the Sun lag <strong>${fmt.n(sw.lo, 1)} min</strong> behind your watch in February and race <strong>+${fmt.n(sw.hi, 1)} min</strong> ahead in November — a <strong>${fmt.n(sw.span, 1)}-minute annual swing!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(sw.lo, 1)} min</b><span>Feb slowest lag</span></div><div class="kpi good"><b>+${fmt.n(sw.hi, 1)} min</b><span>Nov fastest lead</span></div><div class="kpi warn"><b>${fmt.n(sw.span, 1)} min</b><span>Peak-to-peak swing</span></div><div class="kpi"><b>4× / yr</b><span>Zero crossings</span></div>`;
+const W = 680, H = 220, sx = scale(1, 365, 56, W - 26), sy = scale(-18, 19, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, x2: W - 26, y1: sy(0), y2: sy(0), stroke: COL.ink, 'stroke-dasharray': '3,3', 'stroke-width': 1.2 }, g);
+const pts = []; for (let d = 1; d <= 365; d += 3) pts.push(`${d === 1 ? 'M' : 'L'}${sx(d)},${sy(eotMinutes(d))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.ochre, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.day), cy: sy(r.e), r: 4.5, fill: r.e < -5 ? COL.terra : r.e > 5 ? COL.sage : COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Milestone</th><th class="n">Day #</th><th class="n">Sundial − Watch</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.day}</td><td class="n">${r.e >= 0 ? '+' : ''}${fmt.n(r.e, 1)} min</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

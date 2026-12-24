@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 579,
+    "slug": "solar-sail-radiation-pressure-accel-math",
+    "title": "Solar Sail Radiation Pressure Math",
+    "question": "If photons have zero mass, how hard does sunlight push a 1 km² silver mirror sail in orbit?",
+    "parent": "ManufacturingEnergy",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "craft_kg": 1000,
+  "widths_m": [
+    10,
+    32,
+    100,
+    316,
+    1000
+  ]
+}

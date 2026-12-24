@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Great Pyramid Block-Placement Clock</title>
+<meta name="description" content="If workers built the Great Pyramid in 20 years, how many minutes did they get to place EACH 2.5-tonne stone?">
+<meta property="og:title" content="Great Pyramid Block-Placement Clock">
+<meta property="og:description" content="If workers built the Great Pyramid in 20 years, how many minutes did they get to place EACH 2.5-tonne stone?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #511 · Bizarre ancient engineering, monuments &amp; history math · RetroEngineering · GLOBAL</div>
+  <h1>If workers built the Great Pyramid in 20 years, how many minutes did they get to place EACH 2.5-tonne stone?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Minutes per block (takt time) across build durations (10 h/day)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard textbook count: ~2.3 million blocks averaging ~2.5 tonnes over ~20 years.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Giza takt time &amp; haul tonnage per hour (10 h/day, 365 d/yr)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Mystics whisper aliens; operations engineers see the greatest logistics takt-time triumph of the Bronze Age. One block every ~1.9 minutes means dozens of parallel ramp crews feeding one relentless assembly schedule.</p><p>Double the crew shift or extend to 27 years and the pace eases to ~2.6 minutes/block — still staggering without a single crane or diesel engine.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Convert giant civil megaprojects into takt time (minutes per unit) to expose real scheduling feasibility immediately.</li><li>Same math audits modern highway decks, tunnel boring rings, and solar GW installations.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { taktMinutes, blocksPerHour } from './js/model.js';
+renderChrome({"brandMain": "2.3M / 20 yr", "brandSub": "Giza Ops Clock", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.years_opts.map(y => ({ y, takt: taktMinutes(data.blocks, y, 10), bph: blocksPerHour(data.blocks, y, 10) }));
+document.getElementById('thesis').innerHTML = `Stack <strong>2.3 million blocks</strong> (5.75 million tonnes!) in 20 years of 10-hour days and crews averaged <strong>1 block every ${fmt.n(rows[2].takt, 2)} minutes</strong> — <strong>${fmt.n(rows[2].bph, 1)} stones every single hour</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].takt, 2)} min</b><span>10-year sprint</span></div><div class="kpi warn"><b>${fmt.n(rows[2].takt, 2)} min</b><span>20-year classic</span></div><div class="kpi good"><b>${fmt.n(rows[4].takt, 2)} min</b><span>30-year build</span></div><div class="kpi"><b>5.75 Mt</b><span>Total stone mass</span></div>`;
+const W = 680, H = 205, sx = scale(0, 3.2, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 33;
+  text(g, 122, y + 14, `${r.y} years`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 130, y, width: sx(r.takt) - 130, height: 22, rx: 3, fill: r.takt < 1.5 ? COL.terra : r.takt < 2.2 ? COL.ochre : COL.sage }, g);
+  text(g, sx(r.takt) + 6, y + 15, `${fmt.n(r.takt, 2)} min/block (${fmt.n(r.bph, 0)}/hr)`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Build Window</th><th class="n">Min / Block</th><th class="n">Blocks / hr</th><th class="n">Tonnes / hr</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.y} yr</td><td class="n">${fmt.n(r.takt, 2)}</td><td class="n">${fmt.n(r.bph, 1)}</td><td class="n">${fmt.n(r.bph * 2.5, 0)} t</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

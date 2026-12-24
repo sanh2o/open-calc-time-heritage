@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 719,
+    "slug": "roche-limit-why-saturn-shredded-its-moons",
+    "title": "Roche Limit: Why Saturn Shredded Its Moons Into Rings",
+    "question": "Drift too close to Saturn or Earth and a moon gets ripped apart into glitter — what exact line decides survival vs rings?",
+    "parent": "ScienceLedger",
+    "section": "AZ",
+    "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "Earth / Moon",
+      "r_km": 6371,
+      "rho_p": 5.51,
+      "rho_m": 3.34
+    },
+    {
+      "name": "Mars / Phobos",
+      "r_km": 3390,
+      "rho_p": 3.93,
+      "rho_m": 1.88
+    },
+    {
+      "name": "Jupiter / icy comet",
+      "r_km": 69911,
+      "rho_p": 1.33,
+      "rho_m": 0.6
+    },
+    {
+      "name": "Saturn / icy moon",
+      "r_km": 58232,
+      "rho_p": 0.687,
+      "rho_m": 0.95
+    },
+    {
+      "name": "Earth / icy comet",
+      "r_km": 6371,
+      "rho_p": 5.51,
+      "rho_m": 0.9
+    }
+  ]
+}

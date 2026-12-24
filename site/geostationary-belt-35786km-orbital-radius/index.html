@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Geostationary Belt: Why TV Dishes Freeze at 35,786 km</title>
+<meta name="description" content="Every satellite TV dish on Earth points unwaveringly at one invisible ring in the sky — what exact math pins satellites there?">
+<meta property="og:title" content="Geostationary Belt: Why TV Dishes Freeze at 35,786 km">
+<meta property="og:description" content="Every satellite TV dish on Earth points unwaveringly at one invisible ring in the sky — what exact math pins satellites there?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #714 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space · ScienceLedger · GLOBAL</div>
+  <h1>Every satellite TV dish on Earth points unwaveringly at one invisible ring in the sky — what exact math pins satellites there?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Orbital period (hours) vs altitude (km) — crossing Earth’s 23.93 h sidereal day</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Earth μ = 398,600.44 km³/s², R_E = 6,371 km, sidereal day = 86,164.1 s.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Orbit ladder: altitude, period, orbital speed &amp; light-speed RTT</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice GEO uses the <em>sidereal</em> day (23 h 56 m 04 s) relative to fixed stars — NOT the 24-hour solar day!</p><p>Why did Starlink drop down to 550 km? Because bouncing internet packets off 35,786 km adds nearly half a second (~480 ms RTT) of irreducible speed-of-light lag!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Minimum two-way satellite voice latency (ground→sat→ground→sat→ground) is ~477 ms on GEO vs ~7 ms on 550 km LEO.</li><li>Every GEO bird must stay parked inside a thin equatorial graveyard slot — dead satellites boost +300 km out.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { orbitPeriodH, orbitSpeedKms, zenithRttMs } from './js/model.js';
+renderChrome({"brandMain": "h = 35,786 km", "brandSub": "GEO Belt", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.alts_km.map(h => ({ h, p: orbitPeriodH(h), v: orbitSpeedKms(h), rtt: zenithRttMs(h) }));
+document.getElementById('thesis').innerHTML = `Park at <strong>35,786 km</strong> and period hits exact <strong>${fmt.n(rows[4].p, 2)} h</strong> (sidereal day!) at <strong>${fmt.n(rows[4].v, 2)} km/s</strong> — vs <strong>${fmt.n(rows[1].rtt, 1)} ms</strong> light lag at Starlink 550 km!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].p * 60, 0)} min</b><span>ISS (400 km)</span></div><div class="kpi good"><b>${fmt.n(rows[1].rtt, 1)} ms</b><span>LEO 550 km RTT</span></div><div class="kpi warn"><b>${fmt.n(rows[3].p, 1)} h</b><span>GPS (20,200 km)</span></div><div class="kpi bad"><b>${fmt.n(rows[4].rtt, 0)} ms</b><span>GEO 35,786 RTT</span></div>`;
+const W = 680, H = 205, sx = scale(0, 44000, 56, W - 26), sy = scale(0, 32, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(23.934), x2: W - 26, y2: sy(23.934), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.6 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.h)},${sy(r.p)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.h), cy: sy(r.p), r: 5, fill: r.h === 35786 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Alt (km)</th><th class="n">Period (h)</th><th class="n">Speed (km/s)</th><th class="n">Zenith RTT</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.h.toLocaleString()}</td><td class="n">${fmt.n(r.p, 2)}</td><td class="n">${fmt.n(r.v, 2)}</td><td class="n">${fmt.n(r.rtt, 1)} ms</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

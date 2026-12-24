@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Roman Aqueduct Slope: Manning Flow Math</title>
+<meta name="description" content="Dial slope (cm/km), water depth (m), and mortar roughness">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #512 · Bizarre ancient engineering, monuments &amp; history math</div>
+  <h1>Dial slope (cm/km), water depth (m), and mortar roughness</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Slope (cm drop / km) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="15" max="500" step="5" value="34"></div>
+<div class="ctl"><label>Water depth (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.2" max="1.6" step="0.1" value="1.0"></div>
+<div class="ctl"><label>Wall condition (n) <span class="v" id="l-n"></span></label><select id="r-n"><option value="0.014" selected>Smooth lime (0.014)</option><option value="0.022">Scaled sinter (0.022)</option><option value="0.030">Rough stone (0.030)</option></select></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Daily flow (ML/d) across slopes at chosen depth</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { manningFlowM3s, mld } from './js/model.js';
+renderChrome({"brandMain": "Q = A·R⅔S½/n", "brandSub": "Aqueduct Flow", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s'), rd = document.getElementById('r-d'), rn = document.getElementById('r-n');
+function render() {
+  const s = +rs.value / 100000, d = +rd.value, n = +rn.value;
+  const q = manningFlowM3s(s, 1.2, d, n), ml = mld(s, 1.2, d, n);
+  document.getElementById('l-s').textContent = `${rs.value} cm/km`;
+  document.getElementById('l-d').textContent = `${d.toFixed(1)} m`;
+  document.getElementById('l-n').textContent = `n=${n}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(ml, 1)} ML/d</b><span>Daily delivery</span></div><div class="kpi"><b>${fmt.n(q, 2)} m³/s</b><span>Discharge Q</span></div><div class="kpi"><b>${fmt.n(q / (1.2 * d), 2)} m/s</b><span>Velocity</span></div><div class="kpi warn"><b>${fmt.n(ml * 1e6 / 150 / 1000, 0)}k</b><span>People @ 150 L/d</span></div>`;
+  document.getElementById('cc-note').textContent = `At ${rs.value} cm/km, this aqueduct alone serves ~${fmt.n(ml * 1e6 / 150 / 1000, 0)},000 residents!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 190, sx = scale(15, 500, 48, W - 24), sy = scale(0, Math.max(200, mld(0.005, 1.2, d, n) * 1.05), 158, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let cm = 15; cm <= 500; cm += 20) pts.push(`${cm === 15 ? 'M' : 'L'}${sx(cm)},${sy(mld(cm / 100000, 1.2, d, n))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(+rs.value), cy: sy(ml), r: 6, fill: COL.ochre, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rs, rd, rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

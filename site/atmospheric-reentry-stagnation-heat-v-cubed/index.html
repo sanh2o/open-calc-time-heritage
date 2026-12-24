@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Re-Entry Fireball Math: Why Capsules Are Blunt</title>
+<meta name="description" content="Intuition screams a needle-sharp nose cone slips smoothly through air — so why are Apollo, Dragon, and Orion shaped like fat blunt soup bowls?">
+<meta property="og:title" content="Re-Entry Fireball Math: Why Capsules Are Blunt">
+<meta property="og:description" content="Intuition screams a needle-sharp nose cone slips smoothly through air — so why are Apollo, Dragon, and Orion shaped like fat blunt soup bowls?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #717 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space · ScienceLedger · GLOBAL</div>
+  <h1>Intuition screams a needle-sharp nose cone slips smoothly through air — so why are Apollo, Dragon, and Orion shaped like fat blunt soup bowls?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Stagnation heat flux (MW/m²) vs entry speed (km/s) at R_n = 2.0 m, ρ = 0.001 kg/m³</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Earth Sutton–Graves constant k = 1.7415e-4 W·m^(−2)·(kg/m³)^(−0.5)·(m/s)^(−3)·m^(0.5).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Convective stagnation flux by speed &amp; nose bluntness (ρ = 0.001 kg/m³)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>A sharp needle hugs the glowing plasma bow shock directly against its nose — melting steel instantly! A blunt soup bowl pushes the shock wave off in front so most kinetic energy radiates safely out sideways!</p><p>Notice the cruel cubic cliff: moving just 41% faster (7.8 → 11.0 km/s) nearly TRIPLES convective heating power!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Skip-reentry trajectories bleed speed gradually at ultra-thin altitudes (low ρ) before diving into thick air.</li><li>Mars capsules still need fat blunt aeroshells even though Mars air is 100× thinner — heat flux only drops as √ρ, NOT linearly!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { reentryMWm2 } from './js/model.js';
+renderChrome({"brandMain": "q ∝ √(ρ/R_n)·v³", "brandSub": "Re-Entry Flux", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.speeds.map(v => ({ v, blunt: reentryMWm2(v, 2.0), sharp: reentryMWm2(v, 0.2) }));
+document.getElementById('thesis').innerHTML = `From LEO (<strong>7.8 km/s</strong>) to lunar return (<strong>11.0 km/s</strong>), heat flux leaps <strong>${fmt.n(rows[4].blunt / rows[2].blunt, 2)}× (${fmt.n(rows[2].blunt, 2)} → ${fmt.n(rows[4].blunt, 2)} MW/m²)</strong> — and blunting R_n 10× cuts heating <strong>3.16×</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[2].blunt, 2)}</b><span>MW/m² LEO (2m)</span></div><div class="kpi bad"><b>${fmt.n(rows[4].blunt, 2)}</b><span>MW/m² Lunar (2m)</span></div><div class="kpi bad"><b>${fmt.n(rows[4].sharp, 1)}</b><span>MW/m² sharp (0.2m)</span></div><div class="kpi"><b>v³</b><span>Speed exponent</span></div>`;
+const W = 680, H = 205, sx = scale(2.5, 13, 56, W - 26), sy = scale(0, 26, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.sharp)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.3, 'stroke-dasharray': '5 3' }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.v)},${sy(r.blunt)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Speed (km/s)</th><th class="n">Blunt 2.0m</th><th class="n">Sharp 0.2m</th><th class="n">vs LEO</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.v}</td><td class="n">${fmt.n(r.blunt, 2)} MW/m²</td><td class="n">${fmt.n(r.sharp, 2)} MW/m²</td><td class="n">${fmt.n(r.blunt / rows[2].blunt, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Roman Aqueduct Slope: Manning Flow Math</title>
+<meta name="description" content="How did Roman engineers move river-sized water 50 km across hills with a slope gentler than a modern driveway?">
+<meta property="og:title" content="Roman Aqueduct Slope: Manning Flow Math">
+<meta property="og:description" content="How did Roman engineers move river-sized water 50 km across hills with a slope gentler than a modern driveway?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #512 · Bizarre ancient engineering, monuments &amp; history math · HydroAuditSeries · EU · GLOBAL</div>
+  <h1>How did Roman engineers move river-sized water 50 km across hills with a slope gentler than a modern driveway?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Daily delivery (million L/day) vs channel slope (%)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard rectangular channel 1.2 m wide × 1.0 m deep, smooth lime mortar n = 0.014.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Flow across aqueduct slopes (1.2 m × 1.0 m channel)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Too flat and silt clogs the mortar; too steep and rushing water rips stone linings apart. Roman surveyors nailed 0.03%–0.2% gradients across 50+ km using nothing more than water-filled wooden chorobates levels!</p><p>That&#x27;s a vertical drop of barely 34 cm per kilometer — tighter tolerance than many suburban storm drains today.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Same Manning formula governs modern irrigation canals, rainwater gutters, and municipal sewers.</li><li>Remember hydraulic radius R = Area / Wetted Perimeter rewards deep-square channels over wide-shallow ones.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { manningFlowM3s, mld } from './js/model.js';
+renderChrome({"brandMain": "Q = A·R⅔S½/n", "brandSub": "Aqueduct Flow", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.slopes.map(x => ({ ...x, q: manningFlowM3s(x.s, data.width_m, data.depth_m, data.n_manning), ml: mld(x.s, data.width_m, data.depth_m, data.n_manning) }));
+document.getElementById('thesis').innerHTML = `At <strong>Pont du Gard’s gentle 34 cm/km drop</strong> (0.034%), gravity alone pushes <strong>${fmt.n(rows[1].q, 2)} m³/s</strong> — roughly <strong>${fmt.n(rows[1].ml, 0)} million liters per day</strong> with zero pumps!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${fmt.n(rows[0].ml, 0)} ML/d</b><span>0.02% ultra-flat</span></div><div class="kpi good"><b>${fmt.n(rows[1].ml, 0)} ML/d</b><span>Pont du Gard</span></div><div class="kpi warn"><b>${fmt.n(rows[3].ml, 0)} ML/d</b><span>Aqua Marcia 0.2%</span></div><div class="kpi bad"><b>${fmt.n(rows[4].ml, 0)} ML/d</b><span>0.5% steep chute</span></div>`;
+const W = 680, H = 215, sx = scale(0, 340, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 35;
+  text(g, 168, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: sx(r.ml) - 175, height: 22, rx: 3, fill: COL.teal }, g);
+  text(g, sx(r.ml) + 6, y + 15, `${fmt.n(r.ml, 0)} ML/d`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Slope</th><th class="n">Drop / km</th><th class="n">Flow (m³/s)</th><th class="n">ML / day</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${fmt.n(r.s * 1000, 2)} m</td><td class="n">${fmt.n(r.q, 2)}</td><td class="n">${fmt.n(r.ml, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

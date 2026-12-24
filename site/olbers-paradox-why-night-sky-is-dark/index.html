@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Olbers’ Paradox: Why Night Isn’t Blinding</title>
+<meta name="description" content="If the universe holds trillions of stars, why isn’t every inch of the midnight sky blazing bright as the Sun?">
+<meta property="og:title" content="Olbers’ Paradox: Why Night Isn’t Blinding">
+<meta property="og:description" content="If the universe holds trillions of stars, why isn’t every inch of the midnight sky blazing bright as the Sun?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #576 · Weird space, orbits, moons &amp; relativity what-ifs · ANS · GLOBAL</div>
+  <h1>If the universe holds trillions of stars, why isn’t every inch of the midnight sky blazing bright as the Sun?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ sightline hit probability vs cosmic horizon radius</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative uniform stellar density n ≈ 10⁻⁵⁵ stars/m³, solar disk σ = πR_sun² ≈ 1.52×10¹⁸ m².</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Mean free path &amp; sky brightness coverage</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every time you step outside at night and see blackness instead of a blinding 5,800 K furnace, you are staring straight at proof the universe had a BEGINNING (finite age ~13.8B yr) and is expanding (redshift cools ancient light down to 2.7 K microwaves!).</p><p>Dust doesn&#x27;t save the sky — in an infinite eternal universe, dust would heat up until it glowed bright as stars too!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Olbers&#x27; Paradox proves the Big Bang&#x27;s finite age works with nothing more than your naked eyes on a clear night.</li><li>Mean free path λ = 1 / (n·σ) exceeds the observable universe by ~14 orders of magnitude!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { skyFractionLog10 } from './js/model.js';
+renderChrome({"brandMain": "τ = 1 − e^(−nσR)", "brandSub": "Dark Sky Audit", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.horizons.map(h => ({ ...h, lf: skyFractionLog10(h.ly, data.mfp_ly) }));
+document.getElementById('thesis').innerHTML = `Even spanning the entire <strong>46-billion-light-year observable universe</strong>, random sightlines strike a star surface barely <strong>10^${fmt.n(rows[2].lf, 1)}</strong> of the time! To paint the sky bright as the Sun, the cosmos would need to be <strong>~2 trillion× wider!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>10^${fmt.n(rows[0].lf, 0)}</b><span>Milky Way cover</span></div><div class="kpi good"><b>10^${fmt.n(rows[2].lf, 1)}</b><span>Observable cover</span></div><div class="kpi warn"><b>10²³ ly</b><span>Mean free path λ</span></div><div class="kpi bad"><b>2.7 K</b><span>CMB cosmic glow</span></div>`;
+const W = 680, H = 215, sx = scale(-20, 0, 195, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 35;
+  text(g, 188, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 195, y, width: Math.max(4, sx(r.lf) - 195), height: 22, rx: 3, fill: r.lf > -2 ? COL.terra : r.lf > -10 ? COL.ochre : COL.teal }, g);
+  text(g, sx(r.lf) + 6, y + 15, `10^${fmt.n(r.lf, 1)}`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Horizon Radius</th><th class="n">Light-Years</th><th class="n">log₁₀ Sky Covered</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.ly.toExponential(1)}</td><td class="n">10^${fmt.n(r.lf, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

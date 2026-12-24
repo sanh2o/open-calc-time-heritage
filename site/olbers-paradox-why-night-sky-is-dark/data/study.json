@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "num": 576,
+    "slug": "olbers-paradox-why-night-sky-is-dark",
+    "title": "Olbers’ Paradox: Why Night Isn’t Blinding",
+    "question": "If the universe holds trillions of stars, why isn’t every inch of the midnight sky blazing bright as the Sun?",
+    "parent": "ANS",
+    "section": "AL",
+    "section_name": "Weird space, orbits, moons & relativity what-ifs",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "mfp_ly": 1e+23,
+  "horizons": [
+    {
+      "label": "Milky Way disk (100k ly)",
+      "ly": 100000.0
+    },
+    {
+      "label": "Local Group (10M ly)",
+      "ly": 10000000.0
+    },
+    {
+      "label": "Observable universe (46B ly)",
+      "ly": 46000000000.0
+    },
+    {
+      "label": "10¹⁵ ly hypothetical",
+      "ly": 1000000000000000.0
+    },
+    {
+      "label": "Mean free path (10²³ ly)",
+      "ly": 1e+23
+    }
+  ]
+}

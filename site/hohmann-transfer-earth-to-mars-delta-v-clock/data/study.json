@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 711,
+    "slug": "hohmann-transfer-earth-to-mars-delta-v-clock",
+    "title": "Earth-to-Mars Hohmann Clock: The 26-Month Gate",
+    "question": "Why can’t rockets fly to Mars whenever they want — and why does the cheapest trip always take ~259 days?",
+    "parent": "ScienceLedger",
+    "section": "AZ",
+    "section_name": "Astrodynamics, Exoplanets, Orbital Mechanics & Deep Space",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "targets": [
+    {
+      "name": "Venus",
+      "au": 0.723
+    },
+    {
+      "name": "Mars",
+      "au": 1.524
+    },
+    {
+      "name": "Ceres",
+      "au": 2.767
+    },
+    {
+      "name": "Jupiter",
+      "au": 5.204
+    },
+    {
+      "name": "Saturn",
+      "au": 9.582
+    },
+    {
+      "name": "Uranus",
+      "au": 19.2
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Gravity Assist Math: Stealing Jupiter’s Speed</title>
+<meta name="description" content="Dial approach excess speed v_∞ (km/s) and deflection turn angle (°)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #718 · Astrodynamics, Exoplanets, Orbital Mechanics &amp; Deep Space</div>
+  <h1>Dial approach excess speed v_∞ (km/s) and deflection turn angle (°)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Flyby v_∞ (km/s) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="3" max="20" step="0.5" value="10"></div>
+<div class="ctl"><label>Turn angle δ (°) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="5" max="150" step="5" value="60"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Free Δv = 2·v_∞·sin(δ/2) vs turn angle</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { realAssistKms } from './js/model.js';
+renderChrome({"brandMain": "Δv_max = 2·U_p", "brandSub": "Slingshot Boost", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rv = document.getElementById('r-v'), ra = document.getElementById('r-a');
+function render() {
+  const v = +rv.value, a = +ra.value, dv = realAssistKms(v, a);
+  document.getElementById('l-v').textContent = `${v.toFixed(1)} km/s`;
+  document.getElementById('l-a').textContent = `${a}°`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>+${fmt.n(dv, 1)} km/s</b><span>Free Δv</span></div><div class="kpi"><b>${fmt.n(dv / v, 2)}×</b><span>Ratio to v_∞</span></div><div class="kpi warn"><b>${fmt.n(0.5 * dv * dv, 0)} MJ/kg</b><span>Equiv rocket E</span></div><div class="kpi"><b>0 kg</b><span>Fuel burned</span></div>`;
+  document.getElementById('cc-note').textContent = `A 60° bend delivers exact 1.0 × v_∞ — zero propellant required!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 150, 48, W - 24), sy = scale(0, 2 * v * 1.08, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 0; x <= 150; x += 5) pts.push(`${x === 0 ? 'M' : 'L'}${sx(x)},${sy(realAssistKms(v, x))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(a), cy: sy(dv), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rv, ra].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>
