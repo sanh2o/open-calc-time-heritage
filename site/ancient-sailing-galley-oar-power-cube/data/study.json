@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 957,
+    "slug": "ancient-sailing-galley-oar-power-cube",
+    "title": "Greek Trireme Physics: Why 170 Rowers Barely Hit 9 Knots",
+    "question": "If 170 Athenian oarsmen crank out 17 kW together, why can’t doubling the crew come close to doubling ramming speed?",
+    "parent": "RetroEngineering",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "GR",
+      "IT"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "speeds": [
+    {
+      "name": "Slow drift (3 kt)",
+      "kts": 3
+    },
+    {
+      "name": "All-day cruise (5 kt)",
+      "kts": 5
+    },
+    {
+      "name": "Brisk pace (6.5 kt)",
+      "kts": 6.5
+    },
+    {
+      "name": "Battle chase (8 kt)",
+      "kts": 8
+    },
+    {
+      "name": "Ramming sprint (9.5 kt)",
+      "kts": 9.5
+    },
+    {
+      "name": "Hypothetical (12 kt)",
+      "kts": 12
+    }
+  ]
+}

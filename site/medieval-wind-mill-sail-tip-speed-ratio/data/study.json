@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 959,
+    "slug": "medieval-wind-mill-sail-tip-speed-ratio",
+    "title": "Dutch Windmills vs. Modern Turbines: The Tip-Speed Ratio Leap",
+    "question": "Why do ancient Dutch windmills spin lazily with wide fat sails while modern turbines slice air with 3 razor-thin blades?",
+    "parent": "RetroEngineering",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "NL",
+      "GB"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rotors": [
+    {
+      "name": "Farm water pumper (18 bld)",
+      "tsr": 1.0,
+      "cp": 0.16,
+      "rM": 2.5
+    },
+    {
+      "name": "Dutch smock mill (4 sail)",
+      "tsr": 2.2,
+      "cp": 0.25,
+      "rM": 12.0
+    },
+    {
+      "name": "Savonius VAWT",
+      "tsr": 0.9,
+      "cp": 0.18,
+      "rM": 2.0
+    },
+    {
+      "name": "Darrieus eggbeater",
+      "tsr": 4.5,
+      "cp": 0.35,
+      "rM": 10.0
+    },
+    {
+      "name": "2-blade downwind",
+      "tsr": 8.0,
+      "cp": 0.44,
+      "rM": 30.0
+    },
+    {
+      "name": "Modern 3-blade utility",
+      "tsr": 7.5,
+      "cp": 0.47,
+      "rM": 60.0
+    }
+  ]
+}

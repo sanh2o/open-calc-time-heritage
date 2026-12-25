@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 958,
+    "slug": "lunar-synodic-vs-sidereal-month-2-2-day",
+    "title": "Why Full Moon Takes 2.2 Extra Days: Synodic vs. Sidereal Month",
+    "question": "If the Moon orbits Earth in just 27.32 days, why does Full Moon to Full Moon take 29.53 days?",
+    "parent": "PanchangAudit",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bodies": [
+    {
+      "name": "Earth–Moon",
+      "mDays": 27.321661,
+      "yDays": 365.25636
+    },
+    {
+      "name": "Mars–Phobos",
+      "mDays": 0.3189,
+      "yDays": 686.98
+    },
+    {
+      "name": "Mars–Deimos",
+      "mDays": 1.263,
+      "yDays": 686.98
+    },
+    {
+      "name": "Jupiter–Io",
+      "mDays": 1.769,
+      "yDays": 4332.6
+    },
+    {
+      "name": "Jupiter–Europa",
+      "mDays": 3.551,
+      "yDays": 4332.6
+    },
+    {
+      "name": "Saturn–Titan",
+      "mDays": 15.945,
+      "yDays": 10759.2
+    }
+  ]
+}

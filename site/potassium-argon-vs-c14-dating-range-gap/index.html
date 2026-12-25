@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Radiometric Clocks: Why C-14 Stops at 50,000 Years</title>
+<meta name="description" content="Why can’t radiocarbon date dinosaur bones — and how does Potassium–Argon span 4 billion years?">
+<meta property="og:title" content="Radiometric Clocks: Why C-14 Stops at 50,000 Years">
+<meta property="og:description" content="Why can’t radiocarbon date dinosaur bones — and how does Potassium–Argon span 4 billion years?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #956 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology · RetroEngineering · GLOBAL</div>
+  <h1>Why can’t radiocarbon date dinosaur bones — and how does Potassium–Argon span 4 billion years?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Log₁₀ usable upper age limit (~9 half-lives, years) by isotope clock</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">C-14 handles archaeology (≤50 kyr); K-Ar &amp; U-Pb cover volcanoes, fossils, and planetary birth!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Half-life, 9-half-life ceiling, and fraction left at 50,000 years</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That overlapping relay of clocks — tree rings → C-14 → Th-230 → K-Ar → U-Pb — lets geologists stitch together an unbroken calendar from yesterday all the way back to Earth's 4.54-billion-year birth!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Exact clock equation: <strong>t = (t₁/₂ / ln 2) · ln(1 + D/P)</strong>.</li><li>C-14 hits its noise floor near <strong>50 kyr</strong>; K-40/U-Pb take over for deep time.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { parentRemainingFrac, daughterToParentRatio, ageFromRatio } from './js/model.js';
+renderChrome({"brandMain": "t = (t₁/₂/ln2)·ln(1+D/P)", "brandSub": "Radiometric Clocks", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const c50k = parentRemainingFrac(50000, 5730), cDino = parentRemainingFrac(66e6, 5730);
+document.getElementById('thesis').innerHTML = `At <strong>50,000 years</strong>, only <strong>${(c50k*100).toFixed(3)}%</strong> of original Carbon-14 remains — pushing modern detectors to the noise floor! At 66 million years (T-Rex), C-14 drops effectively to zero, while <strong>K-40</strong> still retains <strong>${(parentRemainingFrac(66e6,1.25e9)*100).toFixed(1)}%</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>5,730 yr</b><span>C-14 half-life</span></div><div class="kpi bad"><b>${(c50k*100).toFixed(3)}%</b><span>C-14 @ 50 kyr</span></div><div class="kpi good"><b>1.25 Gyr</b><span>K-40 half-life</span></div><div class="kpi good"><b>4.47 Gyr</b><span>U-238 half-life</span></div>`;
+const W = 680, H = 220, sy = scale(4, 11, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.clocks.forEach((cl, i) => {
+  const lim = Math.log10(cl.hlYr * 9), x = 70 + i * 116;
+  svg('rect', { x, y: Math.max(24, sy(lim)), width: 48, height: Math.max(2, 180 - Math.max(24, sy(lim))), rx: 3, fill: i === 0 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, cl.name.split(' (')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, Math.max(24, sy(lim)) - 5, `10^${lim.toFixed(1)}y`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Isotope</th><th class="n">t₁/₂ (yr)</th><th class="n">~9·t₁/₂ limit</th><th class="n">Left @ 50 kyr</th></tr></thead><tbody>` + data.clocks.map(cl => `<tr><td>${cl.name}</td><td class="n">${cl.hlYr.toExponential(2)}</td><td class="n">${(cl.hlYr*9).toExponential(2)} yr</td><td class="n">${(parentRemainingFrac(50000,cl.hlYr)*100).toFixed(cl.hlYr>1e6?5:3)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

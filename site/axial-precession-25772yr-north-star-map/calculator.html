@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Earth’s 25,772-Year Wobble: Why Polaris Isn’t Forever</title>
+<meta name="description" content="Slide calendar year from 4000 BCE to 16000 CE">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #951 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology</div>
+  <h1>Slide calendar year from 4000 BCE to 16000 CE</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Year (BCE < 0, CE > 0) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="-4000" max="16000" step="200" value="2026"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">North Pole angular offset from Polaris across 20,000 years</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { poleSeparationDeg, equinoxDriftDeg, phaseAngleDeg } from './js/model.js';
+renderChrome({"brandMain": "T ≈ 25,772 yr", "brandSub": "Precession Cone", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ry=document.getElementById('r-y');
+function render() {
+  const y=+ry.value, sep=poleSeparationDeg(y), dr=equinoxDriftDeg(y-2026);
+  document.getElementById('l-y').textContent=y<0?`${Math.abs(y)} BCE`:`${y} CE`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${sep.toFixed(1)}°</b><span>Offset vs Polaris</span></div><div class="kpi"><b>${Math.abs(dr).toFixed(1)}°</b><span>Equinox shift</span></div><div class="kpi good"><b>${(Math.abs(dr)/30).toFixed(2)}</b><span>Zodiac signs</span></div><div class="kpi"><b>${(Math.abs(y-2026)/71.6).toFixed(0)}°</b><span>Linear ~drift</span></div>`;
+  document.getElementById('cc-note').textContent = `That 71.6 yr/° shift is the exact gap between Sidereal (Vedic/astronomical) and Tropical (Western) zodiacs!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(-4000,16000,48,W-20), sy=scale(0,50,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let yx=-4000;yx<=16000;yx+=400) d+=`${yx===-4000?'M':'L'}${sx(yx)},${sy(poleSeparationDeg(yx))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(y),cy:sy(sep),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Year (−4000 BCE → +16000 CE)',{'text-anchor':'middle','font-size':10});
+}
+[ry].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Earth’s 25,772-Year Wobble: Why Polaris Isn’t Forever</title>
+<meta name="description" content="How far away from the North Celestial Pole does Earth’s wobble swing over 13,000 years — turning Vega into our North Star?">
+<meta property="og:title" content="Earth’s 25,772-Year Wobble: Why Polaris Isn’t Forever">
+<meta property="og:description" content="How far away from the North Celestial Pole does Earth’s wobble swing over 13,000 years — turning Vega into our North Star?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #951 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology · ANS · GLOBAL · IN · EG</div>
+  <h1>How far away from the North Celestial Pole does Earth’s wobble swing over 13,000 years — turning Vega into our North Star?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Angular shift of the North Celestial Pole from 2026 CE Polaris (degrees)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Full swing reaches 2 × 23.44° = 46.88° opposite Polaris around ~14,900 CE!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Historical and future pole drift relative to 2026 CE</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Hipparchus noticed this wobble in ~130 BCE purely by comparing star longitudes against records 150 years older — discovering a 25,772-year cycle with naked eyes and bronze rings!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>25,772 years</strong> per full wobble = <strong>1° every 71.6 years</strong>.</li><li>Thuban ruled Giza's north; <strong>Vega</strong> rules 14,000 CE.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { poleSeparationDeg, equinoxDriftDeg, phaseAngleDeg } from './js/model.js';
+renderChrome({"brandMain": "T ≈ 25,772 yr", "brandSub": "Precession Cone", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const sPyr = poleSeparationDeg(-2800), sVega = poleSeparationDeg(14000);
+document.getElementById('thesis').innerHTML = `Earth's spin axis wobbles like a top at <strong>1° every 71.6 years</strong>! When Giza rose (~2800 BCE), the pole sat <strong>${sPyr.toFixed(1)}° away</strong> near Thuban. By <strong>14,000 CE</strong>, it swings <strong>${sVega.toFixed(1)}° away</strong> right near bright Vega!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>25,772 yr</b><span>Full wobble</span></div><div class="kpi warn"><b>71.6 yr/°</b><span>Equinox drift</span></div><div class="kpi"><b>${sPyr.toFixed(1)}°</b><span>2800 BCE shift</span></div><div class="kpi bad"><b>${sVega.toFixed(1)}°</b><span>14,000 CE shift</span></div>`;
+const W = 680, H = 220, sy = scale(0, 50, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.eras.forEach((er, i) => {
+  const sep = poleSeparationDeg(er.yr), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(sep)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(sep))), rx: 3, fill: sep > 30 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, er.name.split(' (')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(sep)) - 5, `${sep.toFixed(1)}°`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Era</th><th class="n">Year</th><th class="n">Δ from 2026 Pole</th><th class="n">Equinox Drift</th></tr></thead><tbody>` + data.eras.map(er => `<tr><td>${er.name}</td><td class="n">${er.yr}</td><td class="n">${poleSeparationDeg(er.yr).toFixed(1)}°</td><td class="n">${Math.abs(equinoxDriftDeg(er.yr-2026)).toFixed(1)}°</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

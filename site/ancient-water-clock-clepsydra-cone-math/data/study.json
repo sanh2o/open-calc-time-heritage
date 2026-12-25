@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 953,
+    "slug": "ancient-water-clock-clepsydra-cone-math",
+    "title": "Karnak Water Clock: Why Ancient Egypt Curved Its Walls",
+    "question": "Why does a straight cylinder make a terrible water clock — and what exact curve keeps water dropping at constant speed?",
+    "parent": "SamratYantraAudit",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "IN",
+      "GR"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "Full (100% height)",
+      "frac": 1.0
+    },
+    {
+      "name": "3/4 full (75%)",
+      "frac": 0.75
+    },
+    {
+      "name": "Half full (50%)",
+      "frac": 0.5
+    },
+    {
+      "name": "1/4 full (25%)",
+      "frac": 0.25
+    },
+    {
+      "name": "Nearly empty (10%)",
+      "frac": 0.1
+    },
+    {
+      "name": "Empty (0%)",
+      "frac": 0.0
+    }
+  ]
+}

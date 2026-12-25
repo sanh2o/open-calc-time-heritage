@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (60)",
-  "count": 60,
+  "title": "Time, Calendars & Heritage Studies (70)",
+  "count": 70,
   "studies": [
     {
       "num": 175,
@@ -1492,6 +1492,265 @@
         "GLOBAL"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 951,
+      "slug": "axial-precession-25772yr-north-star-map",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Earth’s 25,772-Year Wobble: Why Polaris Isn’t Forever",
+      "question": "How far away from the North Celestial Pole does Earth’s wobble swing over 13,000 years — turning Vega into our North Star?",
+      "hook": "Earth’s axis traces a 23.44° circle every ~25,772 years (~50.3″/year = 1° every 71.6 years)! In",
+      "key_stat": "Earth’s axis traces a 23.44° circle every ~25,772 years (~50.3″/year = 1° every 71.6 years)! In 4,800 years (pyramid era) Thuban ruled north; in 12,000 years (14,000 CE) Earth points right past Vega — a 46.9° swing across the sky!",
+      "blurb": "Exact axial-precession celestial-pole geometry calculator showing angular wobble shift and zodiacal drift over millennia.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EG"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 952,
+      "slug": "stonehenge-solstice-azimuth-latitude-law",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Solstice Sunrise Azimuth: Why Stonehenge Doesn’t Work at the Equator",
+      "question": "Why does the summer-solstice sun rise only 23.4° north of east in India — yet 39° north of east at Stonehenge?",
+      "hook": "Spherical astronomy sets flat-horizon solstice sunrise azimuth via cos(A) = sin(δ) / cos(φ)! At",
+      "key_stat": "Spherical astronomy sets flat-horizon solstice sunrise azimuth via cos(A) = sin(δ) / cos(φ)! At the Equator (0°), summer sun rises at 66.6° (23.4° N of E). At Delhi (28.6°), 63.1°. At Stonehenge (51.2°), 50.6° (a huge 39.4° north swing)!",
+      "blurb": "Exact spherical-trigonometry sunrise/sunset azimuth calculator comparing solstice temple and monument alignments across Earth's latitudes.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "IN",
+        "EG"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 953,
+      "slug": "ancient-water-clock-clepsydra-cone-math",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Karnak Water Clock: Why Ancient Egypt Curved Its Walls",
+      "question": "Why does a straight cylinder make a terrible water clock — and what exact curve keeps water dropping at constant speed?",
+      "hook": "By Torricelli’s law (v = √2gh), a straight cylinder drains fast when full and painfully slow",
+      "key_stat": "By Torricelli’s law (v = √2gh), a straight cylinder drains fast when full and painfully slow near empty (the top half drains in just 29.3% of total time!). To get constant dh/dt, Karnak’s artisans flared walls precisely as r(h) ∝ h¹ᐟ⁴!",
+      "blurb": "Torricelli drainage physics comparing cylindrical vs. Karnak r(h) ∝ h¹ᐟ⁴ constant-rate ancient clepsydra water clocks.",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 954,
+      "slug": "saros-eclipse-18yr-11day-8hr-west-shift",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "The Saros Triple Beat: How Babylon Predicted Eclipses",
+      "question": "Why does an almost identical solar eclipse return every 18 years, 11 days, and 8 hours — shifted 120° west?",
+      "hook": "Three distinct lunar rhythms snap back together every 6,585.32 days! 223 synodic months =",
+      "key_stat": "Three distinct lunar rhythms snap back together every 6,585.32 days! 223 synodic months = 6,585.32 d, 242 draconic months = 6,585.36 d, and 239 anomalistic months = 6,585.54 d — matching within hours! That extra 0.32 d (7.7 hr) rotates Earth 116° west each Saros!",
+      "blurb": "Exact lunar-month beat calculator confirming the Babylonian 223/242/239 Saros eclipse cycle and 116° westward longitude shift.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 955,
+      "slug": "obelisk-gnomon-solar-noon-shadow-length",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Obelisk & Gnomon Shadows: How a Stick Measures Earth’s Latitude",
+      "question": "How long is a 10-meter obelisk’s exact solar-noon shadow at solstice vs. equinox in Delhi, Cairo, and Rome?",
+      "hook": "Solar noon shadow length equals H · tan(|φ − δ|)! At Jaipur (26.9° N), a 10 m gnomon casts a",
+      "key_stat": "Solar noon shadow length equals H · tan(|φ − δ|)! At Jaipur (26.9° N), a 10 m gnomon casts a mere 0.61 m shadow on June 21 — then stretches 19.7× longer to 12.0 m on December 21!",
+      "blurb": "Exact solar-noon gnomon shadow-length calculator linking monument height, observer latitude φ, and seasonal declination δ.",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EG",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 956,
+      "slug": "potassium-argon-vs-c14-dating-range-gap",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Radiometric Clocks: Why C-14 Stops at 50,000 Years",
+      "question": "Why can’t radiocarbon date dinosaur bones — and how does Potassium–Argon span 4 billion years?",
+      "hook": "Every radioactive isotope only reads cleanly across ~0.1 to ~9 half-lives! Carbon-14 (t₁/₂ =",
+      "key_stat": "Every radioactive isotope only reads cleanly across ~0.1 to ~9 half-lives! Carbon-14 (t₁/₂ = 5,730 yr) runs out past ~50,000 years (<0.24% left!). Potassium-40 (t₁/₂ = 1.25 billion yr) barely ticks on pyramids, yet clocks Earth’s oldest rocks!",
+      "blurb": "Exponential radiometric parent/daughter decay calculator mapping the usable dating windows of C-14, Th-230, K-40, and U-238.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 957,
+      "slug": "ancient-sailing-galley-oar-power-cube",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Greek Trireme Physics: Why 170 Rowers Barely Hit 9 Knots",
+      "question": "If 170 Athenian oarsmen crank out 17 kW together, why can’t doubling the crew come close to doubling ramming speed?",
+      "hook": "Water drag power scales strictly as v³! Doubling boat speed takes 8× as many rowers (or 8× the",
+      "key_stat": "Water drag power scales strictly as v³! Doubling boat speed takes 8× as many rowers (or 8× the watts)! An Olympic replica trireme cruises near 5 knots on ~3 kW — hitting 9.5 knots ramming sprint demands ~20 kW (all-out exhaustion!)",
+      "blurb": "Cubic hydrodynamic hull-power calculator modeling ancient galley oar crews, sprint vs. cruise speed, and crew scaling walls.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 958,
+      "slug": "lunar-synodic-vs-sidereal-month-2-2-day",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Why Full Moon Takes 2.2 Extra Days: Synodic vs. Sidereal Month",
+      "question": "If the Moon orbits Earth in just 27.32 days, why does Full Moon to Full Moon take 29.53 days?",
+      "hook": "While the Moon loops 360° around Earth in 27.32 days (sidereal month), Earth races ~27° forward",
+      "key_stat": "While the Moon loops 360° around Earth in 27.32 days (sidereal month), Earth races ~27° forward around the Sun! The Moon must travel an extra 29.1° (2.21 extra days) just to line back up with the Sun (1/S = 1/M − 1/Y)!",
+      "blurb": "Exact beat-frequency orbital calculator linking sidereal period, planetary year, and synodic phase cycle across the Solar System.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 959,
+      "slug": "medieval-wind-mill-sail-tip-speed-ratio",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Dutch Windmills vs. Modern Turbines: The Tip-Speed Ratio Leap",
+      "question": "Why do ancient Dutch windmills spin lazily with wide fat sails while modern turbines slice air with 3 razor-thin blades?",
+      "hook": "Tip-Speed Ratio λ = ω·R / v_wind sets solidity! High-torque multi-blade water pumps run at λ ≈",
+      "key_stat": "Tip-Speed Ratio λ = ω·R / v_wind sets solidity! High-torque multi-blade water pumps run at λ ≈ 1 (high drag, ~15% eff.), Dutch cloth sails hit λ ≈ 2.2 (~25%), while sleek 3-blade turbines scream at λ ≈ 7–8 (~45–48% eff., near Betz's 59.3% ceiling)!",
+      "blurb": "Blade tip-speed ratio (TSR) aerodynamics calculator comparing medieval windmills, farm water pumps, and utility 3-blade turbines.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "NL",
+        "GB"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 960,
+      "slug": "dendrochronology-tree-ring-crossdate-odd",
+      "chunk": 86,
+      "section": "BX",
+      "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+      "title": "Tree-Ring Crossdating: How Short Barcodes Pin Exact Years",
+      "question": "How many consecutive narrow/wide tree rings does it take to nail a medieval timber beam to ONE exact calendar year?",
+      "hook": "Each ring-width jump (wider vs. narrower than prior year) adds ~1 bit of signature barcode!",
+      "key_stat": "Each ring-width jump (wider vs. narrower than prior year) adds ~1 bit of signature barcode! Searching a 1,000-year master chronology, a 10-ring pattern collides often — a 25-ring barcode drops false-match odds to ~1 in 33,000!",
+      "blurb": "Information-theoretic tree-ring crossdating odds calculator showing how binary signature length locks wooden beams into single-year precision.",
+      "parent": "RetroEngineering",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

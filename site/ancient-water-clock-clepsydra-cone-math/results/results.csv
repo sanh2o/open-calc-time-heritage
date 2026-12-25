@@ -1,0 +1,7 @@
+name,frac
+"Full (100% height)",1
+"3/4 full (75%)",0.75
+"Half full (50%)",0.5
+"1/4 full (25%)",0.25
+"Nearly empty (10%)",0.1
+"Empty (0%)",0

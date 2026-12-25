@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Saros Triple Beat: How Babylon Predicted Eclipses</title>
+<meta name="description" content="Why does an almost identical solar eclipse return every 18 years, 11 days, and 8 hours — shifted 120° west?">
+<meta property="og:title" content="The Saros Triple Beat: How Babylon Predicted Eclipses">
+<meta property="og:description" content="Why does an almost identical solar eclipse return every 18 years, 11 days, and 8 hours — shifted 120° west?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #954 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology · PanchangAudit · GLOBAL · IN · GR</div>
+  <h1>Why does an almost identical solar eclipse return every 18 years, 11 days, and 8 hours — shifted 120° west?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Westward longitude shift (mod 360°) of returning eclipse track</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">3 Saros (Exeligmos = 54 years, 33 days) nearly cancels the 8-hour shift, returning overhead!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact triple-beat residuals across Saros multiples</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Synchronizing THREE unrelated lunar periods (phase, node, and perigee) within hours inside a single cycle is one of the coolest lucky coincidences in the Solar System — and the Babylonians spotted it purely on clay tablets!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>223 · S = 242 · D = 239 · A</strong> within just hours!</li><li><strong>3 Saros (Exeligmos)</strong> brings the eclipse track almost straight back home.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { sarosDays, draconicGapHours, anomalisticGapHours, westShiftDeg } from './js/model.js';
+renderChrome({"brandMain": "223·S ≈ 242·D ≈ 239·A", "brandSub": "Saros Triple Beat", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const sd = sarosDays(1), dg = draconicGapHours(1), sh1 = westShiftDeg(1), sh3 = westShiftDeg(3);
+document.getElementById('thesis').innerHTML = `<strong>223 synodic months</strong> (${sd.toFixed(2)} d) beats <strong>242 draconic months</strong> within just <strong>${dg.toFixed(2)} hours</strong>! Each cycle lands <strong>${sh1.toFixed(1)}° west</strong> — wait <strong>3 Saros (Exeligmos, 54 yr)</strong> and the eclipse lands within <strong>${(360-sh3).toFixed(1)}°</strong> of home!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${sd.toFixed(2)} d</b><span>223 synodic</span></div><div class="kpi good"><b>${dg.toFixed(2)} hr</b><span>Draconic gap</span></div><div class="kpi warn"><b>${sh1.toFixed(1)}° W</b><span>1-Saros shift</span></div><div class="kpi good"><b>${(sh3 > 180 ? 360 - sh3 : sh3).toFixed(1)}°</b><span>Exeligmos residual</span></div>`;
+const W = 680, H = 220, sy = scale(0, 360, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.cycles.forEach((c, i) => {
+  const w = westShiftDeg(c.n), x = 70 + i * 116;
+  svg('rect', { x, y: sy(w), width: 48, height: Math.max(2, 180 - sy(w)), rx: 3, fill: c.n === 3 ? COL.teal : COL.ochre }, g);
+  text(g, x + 24, 198, `${c.n}× Saros`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(w) - 5, `${w.toFixed(0)}°`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Multiple</th><th class="n">Days</th><th class="n">Drac. gap</th><th class="n">Anom. gap</th><th class="n">Shift ° W</th></tr></thead><tbody>` + data.cycles.map(c => `<tr><td>${c.name}</td><td class="n">${sarosDays(c.n).toFixed(2)}</td><td class="n">${draconicGapHours(c.n).toFixed(1)} hr</td><td class="n">${anomalisticGapHours(c.n).toFixed(1)} hr</td><td class="n">${westShiftDeg(c.n).toFixed(1)}°</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Dutch Windmills vs. Modern Turbines: The Tip-Speed Ratio Leap</title>
+<meta name="description" content="Adjust blade radius, TSR λ, and wind speed">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #959 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology</div>
+  <h1>Adjust blade radius, TSR λ, and wind speed</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Blade radius R (m) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="2" max="100" step="2" value="12"></div>
+<div class="ctl"><label>Tip-speed ratio λ <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="0.8" max="9.0" step="0.2" value="2.2"></div>
+<div class="ctl"><label>Wind speed (m/s) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="3" max="18" step="0.5" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Rotor power (kW) vs. wind speed (3 → 18 m/s, cubic law)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tipSpeedMs, rpmFromTsr, powerKw } from './js/model.js';
+renderChrome({"brandMain": "TSR = ωR / v_wind", "brandSub": "Windmill Sails", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr=document.getElementById('r-r'), rt=document.getElementById('r-t'), rw=document.getElementById('r-w');
+function render() {
+  const R=+rr.value, tsr=+rt.value, w=+rw.value;
+  const cp=Math.min(0.49, 0.14 + 0.048*tsr);
+  const kw=powerKw(R,w,cp), rpm=rpmFromTsr(tsr,w,R), ts=tipSpeedMs(tsr,w);
+  document.getElementById('l-r').textContent=`${R} m`; document.getElementById('l-t').textContent=tsr.toFixed(1); document.getElementById('l-w').textContent=`${w.toFixed(1)} m/s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${kw>1000?(kw/1000).toFixed(2)+' MW':kw.toFixed(0)+' kW'}</b><span>Output</span></div><div class="kpi warn"><b>${ts.toFixed(1)} m/s</b><span>Tip speed</span></div><div class="kpi"><b>${rpm.toFixed(1)}</b><span>Rotor RPM</span></div><div class="kpi"><b>${(cp*100).toFixed(0)}%</b><span>Approx Cp</span></div>`;
+  document.getElementById('cc-note').textContent = `Large offshore blades cap tip speed near ~85–95 m/s purely to control acoustic roar and rain-erosion wear!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(3,18,48,W-20), maxP=Math.max(50,powerKw(R,18,cp)), sy=scale(0,maxP,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let wx=3;wx<=18;wx+=0.5) d+=`${wx===3?'M':'L'}${sx(wx)},${sy(powerKw(R,wx,cp))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(w),cy:sy(kw),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Wind speed (3 → 18 m/s)',{'text-anchor':'middle','font-size':10});
+}
+[rr,rt,rw].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

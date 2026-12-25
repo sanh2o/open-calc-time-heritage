@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dutch Windmills vs. Modern Turbines: The Tip-Speed Ratio Leap</title>
+<meta name="description" content="Why do ancient Dutch windmills spin lazily with wide fat sails while modern turbines slice air with 3 razor-thin blades?">
+<meta property="og:title" content="Dutch Windmills vs. Modern Turbines: The Tip-Speed Ratio Leap">
+<meta property="og:description" content="Why do ancient Dutch windmills spin lazily with wide fat sails while modern turbines slice air with 3 razor-thin blades?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #959 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology · RetroEngineering · GLOBAL · NL · GB</div>
+  <h1>Why do ancient Dutch windmills spin lazily with wide fat sails while modern turbines slice air with 3 razor-thin blades?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Aerodynamic power coefficient Cp vs. Betz limit (59.3% dashed)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Lift-based slender blades harvest nearly 2× more of the wind than drag-heavy medieval sails!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Tip speed, RPM, and output at 10 m/s wind across 6 rotor designs</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Look how quiet physics hides in plain sight: spinning slowly at high torque works great for grinding grain directly on wooden gears — spinning fast at low torque works brilliantly for modern electric generators!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>λ = ωR / v_wind</strong> explains fat wooden sails vs. 3 slender blades.</li><li>Modern blades stay quiet by capping tips near <strong>~85 m/s</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { tipSpeedMs, rpmFromTsr, powerKw } from './js/model.js';
+renderChrome({"brandMain": "TSR = ωR / v_wind", "brandSub": "Windmill Sails", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const pDutch = powerKw(12, 10, 0.25), pMod = powerKw(60, 10, 0.47);
+document.getElementById('thesis').innerHTML = `In a <strong>10 m/s breeze</strong>, a 12 m Dutch mill harvests <strong>${pDutch.toFixed(0)} kW</strong> (Cp=25%, tip 22 m/s). A modern 60 m 3-blade turbine spins its tips at <strong>75 m/s (270 km/h!)</strong> and pulls <strong>${(pMod/1000).toFixed(2)} MW</strong> — <strong>${Math.round(pMod/pDutch)}× more power</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${pDutch.toFixed(0)} kW</b><span>Dutch mill @ 10m/s</span></div><div class="kpi good"><b>${(pMod/1000).toFixed(2)} MW</b><span>60m turbine @ 10m/s</span></div><div class="kpi"><b>75 m/s</b><span>Modern tip speed</span></div><div class="kpi good"><b>59.3%</b><span>Betz ceiling</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.65, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(0.593), x2: W - 20, y2: sy(0.593), stroke: COL.terra, 'stroke-dasharray': '4 3' }, g);
+data.rotors.forEach((rt, i) => {
+  const x = 52 + i * 102;
+  svg('rect', { x, y: sy(rt.cp), width: 46, height: Math.max(2, 180 - sy(rt.cp)), rx: 3, fill: rt.cp > 0.4 ? COL.teal : COL.ochre }, g);
+  text(g, x + 23, 198, rt.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(rt.cp) - 5, `${(rt.cp*100).toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Rotor</th><th class="n">TSR λ</th><th class="n">Cp</th><th class="n">Tip m/s</th><th class="n">RPM</th><th class="n">kW @10m/s</th></tr></thead><tbody>` + data.rotors.map(rt => `<tr><td>${rt.name}</td><td class="n">${rt.tsr.toFixed(1)}</td><td class="n">${(rt.cp*100).toFixed(0)}%</td><td class="n">${tipSpeedMs(rt.tsr,10).toFixed(0)}</td><td class="n">${rpmFromTsr(rt.tsr,10,rt.rM).toFixed(1)}</td><td class="n">${Math.round(powerKw(rt.rM,10,rt.cp)).toLocaleString()}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

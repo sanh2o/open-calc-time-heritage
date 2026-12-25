@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why Full Moon Takes 2.2 Extra Days: Synodic vs. Sidereal Month</title>
+<meta name="description" content="Test a hypothetical moon period around a planet with year Y">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #958 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology</div>
+  <h1>Test a hypothetical moon period around a planet with year Y</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Sidereal moon orbit (days) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="5" max="120" step="1" value="27"></div>
+<div class="ctl"><label>Planet orbital year (days) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="150" max="1000" step="10" value="365"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Extra catch-up days (S − M) vs. sidereal period M</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { synodicPeriod, extraDays, extraAngleDeg } from './js/model.js';
+renderChrome({"brandMain": "1/S = 1/M − 1/Y", "brandSub": "Lunar Beat", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm=document.getElementById('r-m'), ry=document.getElementById('r-y');
+function render() {
+  const m=+rm.value, y=Math.max(m+10,+ry.value), s=synodicPeriod(m,y), ex=extraDays(m,y), ang=extraAngleDeg(m,y);
+  document.getElementById('l-m').textContent=`${m} d`; document.getElementById('l-y').textContent=`${y} d`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${s.toFixed(2)} d</b><span>Synodic month</span></div><div class="kpi warn"><b>+${ex.toFixed(2)} d</b><span>Extra catch-up</span></div><div class="kpi"><b>+${ang.toFixed(1)}°</b><span>Extra arc</span></div><div class="kpi"><b>${(y/s).toFixed(2)}</b><span>Full moons / yr</span></div>`;
+  document.getElementById('cc-note').textContent = `This exact same beat equation 1/S = 1/P₁ − 1/P₂ sets Earth's 780-day Mars synodic launch window!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(5,120,48,W-20), maxE=Math.max(10,extraDays(Math.min(120,y-30),y)*1.1), sy=scale(0,Math.min(120,maxE),145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let mx=5;mx<=Math.min(120,y-20);mx+=3) d+=`${mx===5?'M':'L'}${sx(mx)},${sy(Math.min(120,extraDays(mx,y)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(m),cy:sy(Math.min(120,ex)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Sidereal moon period (5 → 120 days)',{'text-anchor':'middle','font-size':10});
+}
+[rm,ry].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

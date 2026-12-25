@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 951,
+    "slug": "axial-precession-25772yr-north-star-map",
+    "title": "Earth’s 25,772-Year Wobble: Why Polaris Isn’t Forever",
+    "question": "How far away from the North Celestial Pole does Earth’s wobble swing over 13,000 years — turning Vega into our North Star?",
+    "parent": "ANS",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EG"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "eras": [
+    {
+      "name": "2800 BCE (Thuban)",
+      "yr": -2800
+    },
+    {
+      "name": "1000 BCE (Kochab)",
+      "yr": -1000
+    },
+    {
+      "name": "1 CE",
+      "yr": 1
+    },
+    {
+      "name": "2026 CE (Polaris)",
+      "yr": 2026
+    },
+    {
+      "name": "8000 CE (Alderamin)",
+      "yr": 8000
+    },
+    {
+      "name": "14000 CE (Vega!)",
+      "yr": 14000
+    }
+  ]
+}

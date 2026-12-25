@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 960,
+    "slug": "dendrochronology-tree-ring-crossdate-odd",
+    "title": "Tree-Ring Crossdating: How Short Barcodes Pin Exact Years",
+    "question": "How many consecutive narrow/wide tree rings does it take to nail a medieval timber beam to ONE exact calendar year?",
+    "parent": "RetroEngineering",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lengths": [
+    {
+      "name": "10 rings (tiny twig)",
+      "L": 10
+    },
+    {
+      "name": "15 rings",
+      "L": 15
+    },
+    {
+      "name": "20 rings",
+      "L": 20
+    },
+    {
+      "name": "25 rings",
+      "L": 25
+    },
+    {
+      "name": "35 rings",
+      "L": 35
+    },
+    {
+      "name": "50 rings (beam!)",
+      "L": 50
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Full Moon Takes 2.2 Extra Days: Synodic vs. Sidereal Month</title>
+<meta name="description" content="If the Moon orbits Earth in just 27.32 days, why does Full Moon to Full Moon take 29.53 days?">
+<meta property="og:title" content="Why Full Moon Takes 2.2 Extra Days: Synodic vs. Sidereal Month">
+<meta property="og:description" content="If the Moon orbits Earth in just 27.32 days, why does Full Moon to Full Moon take 29.53 days?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #958 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology · PanchangAudit · GLOBAL · IN</div>
+  <h1>If the Moon orbits Earth in just 27.32 days, why does Full Moon to Full Moon take 29.53 days?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Extra phase catch-up degrees (beyond 360°) per synodic month</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because Earth&#x27;s year is relatively short vs. our Moon, our Moon chases an extra 29.1° every month!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Sidereal vs. synodic month across 6 moons</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Count the full moons in a year: 365.25 / 27.32 = <strong>13.37</strong> star-orbits, yet 365.25 / 29.53 = <strong>12.37</strong> full moons — notice you ALWAYS lose exactly 1 full cycle per year to the chase!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>1 / S = 1 / M − 1 / Y</strong> connects sidereal orbit to lunar phases.</li><li>A planet always sees exactly <strong>1 fewer synodic month</strong> than sidereal orbits per year.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { synodicPeriod, extraDays, extraAngleDeg } from './js/model.js';
+renderChrome({"brandMain": "1/S = 1/M − 1/Y", "brandSub": "Lunar Beat", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const sM = synodicPeriod(27.321661, 365.25636), ex = extraDays(27.321661, 365.25636), ang = extraAngleDeg(27.321661, 365.25636);
+document.getElementById('thesis').innerHTML = `By the time the Moon finishes one 360° orbit (<strong>27.32 d</strong>), Earth has moved <strong>26.9° around the Sun</strong>! To line back up with sunlight, the Moon runs an extra <strong>${ang.toFixed(1)}° (${ex.toFixed(2)} days)</strong> — giving our <strong>${sM.toFixed(2)}-day</strong> lunar month!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>27.32 d</b><span>Sidereal (stars)</span></div><div class="kpi good"><b>${sM.toFixed(2)} d</b><span>Synodic (phases)</span></div><div class="kpi warn"><b>+${ex.toFixed(2)} d</b><span>Catch-up time</span></div><div class="kpi bad"><b>+${ang.toFixed(1)}°</b><span>Extra angle</span></div>`;
+const W = 680, H = 220, sy = scale(0, 34, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.bodies.forEach((b, i) => {
+  const ea = extraAngleDeg(b.mDays, b.yDays), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(ea)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(ea))), rx: 3, fill: i === 0 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, b.name.split('–')[1], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, Math.max(24, sy(ea)) - 5, `${ea.toFixed(1)}°`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>System</th><th class="n">Sidereal (d)</th><th class="n">Synodic (d)</th><th class="n">Extra d</th><th class="n">Extra °</th></tr></thead><tbody>` + data.bodies.map(b => `<tr><td>${b.name}</td><td class="n">${b.mDays.toFixed(3)}</td><td class="n">${synodicPeriod(b.mDays,b.yDays).toFixed(3)}</td><td class="n">+${extraDays(b.mDays,b.yDays).toFixed(3)}</td><td class="n">${extraAngleDeg(b.mDays,b.yDays).toFixed(2)}°</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

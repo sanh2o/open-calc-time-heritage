@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 952,
+    "slug": "stonehenge-solstice-azimuth-latitude-law",
+    "title": "Solstice Sunrise Azimuth: Why Stonehenge Doesn’t Work at the Equator",
+    "question": "Why does the summer-solstice sun rise only 23.4° north of east in India — yet 39° north of east at Stonehenge?",
+    "parent": "ANS",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "IN",
+      "EG"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sites": [
+    {
+      "name": "Equator (0°)",
+      "lat": 0
+    },
+    {
+      "name": "Modhera / Cancer (23.6°)",
+      "lat": 23.6
+    },
+    {
+      "name": "Giza (30.0°)",
+      "lat": 30.0
+    },
+    {
+      "name": "Athens (38.0°)",
+      "lat": 38.0
+    },
+    {
+      "name": "Stonehenge (51.2°)",
+      "lat": 51.2
+    },
+    {
+      "name": "Stockholm (59.3°)",
+      "lat": 59.3
+    }
+  ]
+}

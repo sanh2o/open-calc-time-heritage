@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 955,
+    "slug": "obelisk-gnomon-solar-noon-shadow-length",
+    "title": "Obelisk & Gnomon Shadows: How a Stick Measures Earth’s Latitude",
+    "question": "How long is a 10-meter obelisk’s exact solar-noon shadow at solstice vs. equinox in Delhi, Cairo, and Rome?",
+    "parent": "SamratYantraAudit",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EG",
+      "IT"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cities": [
+    {
+      "name": "Equator (0°)",
+      "lat": 0
+    },
+    {
+      "name": "Bengaluru (13.0° N)",
+      "lat": 13.0
+    },
+    {
+      "name": "Jaipur (26.9° N)",
+      "lat": 26.9
+    },
+    {
+      "name": "Cairo (30.0° N)",
+      "lat": 30.0
+    },
+    {
+      "name": "Rome (41.9° N)",
+      "lat": 41.9
+    },
+    {
+      "name": "London (51.5° N)",
+      "lat": 51.5
+    }
+  ]
+}

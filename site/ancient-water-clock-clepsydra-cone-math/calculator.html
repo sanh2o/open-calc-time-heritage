@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Karnak Water Clock: Why Ancient Egypt Curved Its Walls</title>
+<meta name="description" content="Choose a night duration (hours) and water mark to read cylinder drift">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #953 · Archaeoastronomy, Ancient Engineering, Geochronology &amp; Horology</div>
+  <h1>Choose a night duration (hours) and water mark to read cylinder drift</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Total drain duration (hr) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="1" max="14" step="0.5" value="12"></div>
+<div class="ctl"><label>Water height remaining (%) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="5" max="95" step="5" value="50"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Exact cross-section radius profile r(h) ∝ h¹ᐟ⁴ of an ideal clepsydra</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cylElapsedFrac, idealElapsedFrac, idealRadiusRatio, cylClockErrorPct } from './js/model.js';
+renderChrome({"brandMain": "r(h) ∝ h¹ᐟ⁴", "brandSub": "Clepsydra Math", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt=document.getElementById('r-t'), rh=document.getElementById('r-h');
+function render() {
+  const T=+rt.value, h=+rh.value/100, tCyl=cylElapsedFrac(h)*T, tLin=idealElapsedFrac(h)*T, errMin=(tLin-tCyl)*60;
+  document.getElementById('l-t').textContent=`${T.toFixed(1)} hr`; document.getElementById('l-h').textContent=`${+rh.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${tCyl.toFixed(2)} hr</b><span>Cylinder elapsed</span></div><div class="kpi good"><b>${tLin.toFixed(2)} hr</b><span>Ideal elapsed</span></div><div class="kpi warn"><b>${Math.round(errMin)} min</b><span>Cylinder lag</span></div><div class="kpi"><b>${idealRadiusRatio(h).toFixed(3)}</b><span>Ideal r / r_max</span></div>`;
+  document.getElementById('cc-note').textContent = `Peak error occurs right at h = 25% remaining — where a naive linear cylinder reads 25% early!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, cy=145, cx=W/2, maxR=110;
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let dl='', dr='';
+  for(let k=0;k<=100;k+=4){ const hf=k/100, y=cy-hf*120, r=idealRadiusRatio(hf)*maxR; dl+=`${k===0?'M':'L'}${cx-r},${y}`; dr+=`${k===0?'M':'L'}${cx+r},${y}`; }
+  svg('path',{d:dl,fill:'none',stroke:COL.teal,'stroke-width':3},g);
+  svg('path',{d:dr,fill:'none',stroke:COL.teal,'stroke-width':3},g);
+  const yh=cy-h*120, rhPx=idealRadiusRatio(h)*maxR;
+  svg('line',{x1:cx-rhPx,y1:yh,x2:cx+rhPx,y2:yh,stroke:COL.terra,'stroke-width':2,'stroke-dasharray':'4 3'},g);
+  text(g,W/2,166,'Ideal constant-drop clepsydra wall profile r(h) ∝ h¹ᐟ⁴',{'text-anchor':'middle','font-size':10});
+}
+[rt,rh].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

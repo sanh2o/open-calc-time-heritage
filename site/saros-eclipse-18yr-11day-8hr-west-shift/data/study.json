@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 954,
+    "slug": "saros-eclipse-18yr-11day-8hr-west-shift",
+    "title": "The Saros Triple Beat: How Babylon Predicted Eclipses",
+    "question": "Why does an almost identical solar eclipse return every 18 years, 11 days, and 8 hours — shifted 120° west?",
+    "parent": "PanchangAudit",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GR"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cycles": [
+    {
+      "name": "1 Saros (18y 11d 8h)",
+      "n": 1
+    },
+    {
+      "name": "2 Saros (36y 22d 15h)",
+      "n": 2
+    },
+    {
+      "name": "3 Saros / Exeligmos (54y)",
+      "n": 3
+    },
+    {
+      "name": "6 Saros (108y)",
+      "n": 6
+    },
+    {
+      "name": "10 Saros (180y)",
+      "n": 10
+    }
+  ]
+}

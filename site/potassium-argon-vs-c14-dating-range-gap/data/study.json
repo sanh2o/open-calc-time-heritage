@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "num": 956,
+    "slug": "potassium-argon-vs-c14-dating-range-gap",
+    "title": "Radiometric Clocks: Why C-14 Stops at 50,000 Years",
+    "question": "Why can’t radiocarbon date dinosaur bones — and how does Potassium–Argon span 4 billion years?",
+    "parent": "RetroEngineering",
+    "section": "BX",
+    "section_name": "Archaeoastronomy, Ancient Engineering, Geochronology & Horology",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "clocks": [
+    {
+      "name": "Carbon-14 (C-14)",
+      "hlYr": 5730
+    },
+    {
+      "name": "Thorium-230 (U-series)",
+      "hlYr": 75400
+    },
+    {
+      "name": "Potassium-40 (K-Ar)",
+      "hlYr": 1250000000.0
+    },
+    {
+      "name": "Uranium-235 (U-Pb)",
+      "hlYr": 704000000.0
+    },
+    {
+      "name": "Uranium-238 (U-Pb)",
+      "hlYr": 4470000000.0
+    }
+  ]
+}
