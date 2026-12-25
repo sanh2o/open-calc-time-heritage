@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-time-heritage",
+  "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (50)",
-  "count": 50,
+  "title": "Time, Calendars & Heritage Studies (60)",
+  "count": 60,
   "studies": [
     {
       "num": 175,
@@ -1236,6 +1236,264 @@
       "tone": "slate",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 851,
+      "slug": "marine-chronometer-longitude-4min-degree",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Marine Chronometer: Why 1 Second Error = 463 m Off Course",
+      "question": "Before GPS, how badly did a ship clock drifting just 10 seconds a day wreck your longitude on the open ocean?",
+      "hook": "Earth spins 360° in 86,400 s → 463 m/s at the Equator (463·cos φ at latitude φ)! A 10 s/day",
+      "key_stat": "Earth spins 360° in 86,400 s → 463 m/s at the Equator (463·cos φ at latitude φ)! A 10 s/day drift throws a ship off by 4.6 km every single day — or 139 km after a month at sea!",
+      "blurb": "John Harrison H4 marine chronometer error-to-distance calculator converting clock drift (s/day) and latitude into nautical miles off course.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 852,
+      "slug": "great-circle-vs-rhumb-line-mercator-penalty",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Great Circle vs. Rhumb Line: The Straight-Map Penalty",
+      "question": "If a pilot draws a 'straight line' from Tokyo to London on a flat Mercator map, how many extra kilometers does the plane waste?",
+      "hook": "Flat Mercator straight lines (constant-bearing rhumb lines) curve away from the poles! Flying",
+      "key_stat": "Flat Mercator straight lines (constant-bearing rhumb lines) curve away from the poles! Flying Tokyo → London along a Mercator line adds ~740 km (+7.7%) — and at 60° N across 90° longitude, it adds +14.6% extra fuel!",
+      "blurb": "Spherical Haversine great-circle vs. Mercator constant-bearing rhumb-line distance engine across real intercontinental flight pairs.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 853,
+      "slug": "sidereal-vs-solar-day-3m56s-star-drift",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Sidereal vs. Solar Day: Why Stars Rise 4 Min Earlier",
+      "question": "Why does Earth spin 366.24 times a year — yet you only ever see 365.24 sunrises?",
+      "hook": "Every day Earth orbits ~0.986° around the Sun, so it must rotate an extra 3 min 55.9 s (235.9",
+      "key_stat": "Every day Earth orbits ~0.986° around the Sun, so it must rotate an extra 3 min 55.9 s (235.9 s) just to face the Sun again! Over 365.2422 days those extra spins add up to literally 1 full lost sunrise!",
+      "blurb": "Exact celestial rotation calculator linking solar days, sidereal days (23h 56m 4.09s), nightly star rising shift, and cumulative constellation rotation.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 854,
+      "slug": "metonic-19-year-lunisolar-adhik-maas-cycle",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Metonic Cycle: Why 7 Extra Months Fix 19 Lunar Years",
+      "question": "How do Indian Panchang, Hebrew, and Chinese calendars keep lunar festivals pinned to the exact same season every 19 years?",
+      "hook": "12 lunar months = 354.37 days — losing 10.88 days per solar year! Adding exactly 7 leap months",
+      "key_stat": "12 lunar months = 354.37 days — losing 10.88 days per solar year! Adding exactly 7 leap months (Adhik Maas) inside 19 years (19×12 + 7 = 235 synodic months) matches 19 solar years within just 2.09 hours!",
+      "blurb": "Compares continued-fraction lunisolar intercalation cycles (3/8, 7/19 Metonic, 123/334 Callippic) measuring exact drift in hours per cycle.",
+      "parent": "PanchangAudit",
+      "places": [
+        "IN",
+        "CN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 855,
+      "slug": "pendulum-clock-latitude-gravity-drift-sec",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Pendulum Clock Drift: Moving From London to the Equator",
+      "question": "If you carry a perfectly tuned London pendulum clock to Mumbai or Singapore, how many minutes does it lose every single day?",
+      "hook": "Earth’s equatorial bulge + spin cuts gravity from 9.812 m/s² (London) to 9.780 m/s² (Equator)!",
+      "key_stat": "Earth’s equatorial bulge + spin cuts gravity from 9.812 m/s² (London) to 9.780 m/s² (Equator)! Because T = 2π√(L/g), a clock tuned in London loses ~140 seconds (2.3 minutes!) EVERY day at the Equator!",
+      "blurb": "Applies Somigliana's latitude gravity formula to compute daily pendulum clock gain/loss (s/day) when relocated across latitudes.",
+      "parent": "SamratYantraAudit",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 856,
+      "slug": "roman-numeral-vs-positional-base10-length",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Roman Numerals vs. Base-10: The Symbol-Length Explosion",
+      "question": "Why did Roman numerals choke on big taxes and astronomy — while Indian/Arabic positional base-10 scaled effortlessly to billions?",
+      "hook": "Standard Roman numerals average 7.9 characters from 1–3,999 (peaking at 15 chars for 3,888 =",
+      "key_stat": "Standard Roman numerals average 7.9 characters from 1–3,999 (peaking at 15 chars for 3,888 = MMMDCCCLXXXVIII!) and grow LINEARLY past 3,999 — whereas base-10 positional digits grow only as ⌊log₁₀(n)⌋ + 1!",
+      "blurb": "Compares exact character counts of Roman numerals vs. positional base-10, binary, and hex from 1 through 3,999 (with sample sweeps).",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 857,
+      "slug": "leap-year-calendar-drift-julian-vs-iranian",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Leap-Year Precision: Julian vs. Gregorian vs. 33-Year",
+      "question": "How many centuries does it take for our modern Gregorian calendar to drift just ONE single day off the real seasons?",
+      "hook": "True tropical year = 365.24219 d! Julian (365.2500) slips 1 day every 128 years; Gregorian",
+      "key_stat": "True tropical year = 365.24219 d! Julian (365.2500) slips 1 day every 128 years; Gregorian (365.2425) stretches that to 3,226 years; and Omar Khayyam’s 8-in-33 rule (365.24242) hits 4,270 years!",
+      "blurb": "Compares average year length and years-per-1-day seasonal drift across 6 historic and proposed leap-year calendars.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 858,
+      "slug": "ancient-stadia-cubit-metrology-unit-error",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Ancient Units & Eratosthenes: How Good Were Stadia?",
+      "question": "Did Eratosthenes nail Earth’s circumference within 2% — or did he get lucky because an ancient 'stadium' changed length by city?",
+      "hook": "Using 5,000 stadia × 50 = 250,000 stadia: if Eratosthenes used the Egyptian stadium (157.5 m)",
+      "key_stat": "Using 5,000 stadia × 50 = 250,000 stadia: if Eratosthenes used the Egyptian stadium (157.5 m), he hit 39,375 km (−1.7% error!). If he used the Attic stadium (185 m), he overshot by +15.4% (46,250 km)!",
+      "blurb": "Compares historic stadium definitions (Egyptian 157.5 m, Roman 185 m, Olympic 192.3 m) and sensitivity of Eratosthenes' Earth-circumference estimate.",
+      "parent": "RetroEngineering",
+      "places": [
+        "EG",
+        "EU",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 859,
+      "slug": "sextant-noon-sight-latitude-dip-refraction",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Sextant Noon Sight: Dip, Refraction & Latitude Math",
+      "question": "If you stand 16 meters up on a ship's bridge to measure the noon Sun, how many kilometers does ignoring horizon 'dip' throw off your latitude?",
+      "hook": "Standing higher lets you see past the geometric horizon by dip = 1.76′ × √h(m)! At 16 m height",
+      "key_stat": "Standing higher lets you see past the geometric horizon by dip = 1.76′ × √h(m)! At 16 m height, dip reaches 7.0 arcminutes — throwing a raw sextant latitude off by 7.0 nautical miles (~13 km) every single day!",
+      "blurb": "Celestial navigation correction calculator summing height-of-eye dip, Bennett atmospheric refraction, and solar semi-diameter to compute true latitude.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 860,
+      "slug": "mayan-tzolkin-haab-52-year-calendar-round",
+      "chunk": 76,
+      "section": "BN",
+      "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+      "title": "Mayan Calendar Round: Why 260 & 365 Gear Into 52 Years",
+      "question": "How do two interlocking gears — a 260-day ritual cycle and a 365-day vague solar year — take EXACTLY 52 years to line back up?",
+      "hook": "Because gcd(260, 365) = 5, their Least Common Multiple is 260 × 365 / 5 = 18,980 days = EXACTLY",
+      "key_stat": "Because gcd(260, 365) = 5, their Least Common Multiple is 260 × 365 / 5 = 18,980 days = EXACTLY 52 Haab years (and 73 Tzolk’in cycles)! That's why every Mayan citizen lived through at most 1–2 Calendar Rounds!",
+      "blurb": "Exact GCD/LCM interlocking-cycle calculator reproducing the Mayan 260×365 Calendar Round and generalizing to arbitrary ritual/solar gear pairs.",
+      "parent": "PanchangAudit",
+      "places": [
+        "MX",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

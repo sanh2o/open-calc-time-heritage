@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 860,
+    "slug": "mayan-tzolkin-haab-52-year-calendar-round",
+    "title": "Mayan Calendar Round: Why 260 & 365 Gear Into 52 Years",
+    "question": "How do two interlocking gears — a 260-day ritual cycle and a 365-day vague solar year — take EXACTLY 52 years to line back up?",
+    "parent": "PanchangAudit",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "MX",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "gears": [
+    {
+      "name": "Mayan Round (260 × 365)",
+      "a": 260,
+      "b": 365
+    },
+    {
+      "name": "Week × Year (7 × 365)",
+      "a": 7,
+      "b": 365
+    },
+    {
+      "name": "Week × Month (7 × 30)",
+      "a": 7,
+      "b": 30
+    },
+    {
+      "name": "Tzolk'in inner (13 × 20)",
+      "a": 13,
+      "b": 20
+    },
+    {
+      "name": "Sexagenary (10 × 12)",
+      "a": 10,
+      "b": 12
+    },
+    {
+      "name": "Venus synodic × Haab",
+      "a": 584,
+      "b": 365
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 856,
+    "slug": "roman-numeral-vs-positional-base10-length",
+    "title": "Roman Numerals vs. Base-10: The Symbol-Length Explosion",
+    "question": "Why did Roman numerals choke on big taxes and astronomy — while Indian/Arabic positional base-10 scaled effortlessly to billions?",
+    "parent": "KnowledgeAtlas",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "samples": [
+    {
+      "name": "Eight (8)",
+      "n": 8
+    },
+    {
+      "name": "Forty-two (42)",
+      "n": 42
+    },
+    {
+      "name": "1999 (millennium)",
+      "n": 1999
+    },
+    {
+      "name": "2026 (current yr)",
+      "n": 2026
+    },
+    {
+      "name": "3888 (longest <4k)",
+      "n": 3888
+    },
+    {
+      "name": "3999 (classic max)",
+      "n": 3999
+    }
+  ]
+}

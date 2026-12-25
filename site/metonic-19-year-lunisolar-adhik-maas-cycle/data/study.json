@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 854,
+    "slug": "metonic-19-year-lunisolar-adhik-maas-cycle",
+    "title": "Metonic Cycle: Why 7 Extra Months Fix 19 Lunar Years",
+    "question": "How do Indian Panchang, Hebrew, and Chinese calendars keep lunar festivals pinned to the exact same season every 19 years?",
+    "parent": "PanchangAudit",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "IN",
+      "CN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cycles": [
+    {
+      "name": "Octaeteris (3 in 8 yr)",
+      "yrs": 8,
+      "leapMo": 3
+    },
+    {
+      "name": "11-yr rule (4 in 11 yr)",
+      "yrs": 11,
+      "leapMo": 4
+    },
+    {
+      "name": "Metonic (7 in 19 yr)",
+      "yrs": 19,
+      "leapMo": 7
+    },
+    {
+      "name": "Callippic (28 in 76 yr)",
+      "yrs": 76,
+      "leapMo": 28
+    },
+    {
+      "name": "Panchang avg (33 in 90)",
+      "yrs": 90,
+      "leapMo": 33
+    },
+    {
+      "name": "Hipparchic (112 in 304)",
+      "yrs": 304,
+      "leapMo": 112
+    }
+  ]
+}

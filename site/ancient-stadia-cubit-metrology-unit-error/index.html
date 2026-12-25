@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ancient Units &amp; Eratosthenes: How Good Were Stadia?</title>
+<meta name="description" content="Did Eratosthenes nail Earth’s circumference within 2% — or did he get lucky because an ancient &#x27;stadium&#x27; changed length by city?">
+<meta property="og:title" content="Ancient Units &amp; Eratosthenes: How Good Were Stadia?">
+<meta property="og:description" content="Did Eratosthenes nail Earth’s circumference within 2% — or did he get lucky because an ancient &#x27;stadium&#x27; changed length by city?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #858 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology · RetroEngineering · EG · EU · IN · GLOBAL</div>
+  <h1>Did Eratosthenes nail Earth’s circumference within 2% — or did he get lucky because an ancient &#x27;stadium&#x27; changed length by city?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Implied Earth circumference (km) for 252,000 stadia across historic stadium lengths</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Dashed green line = true meridional Earth circumference (40,008 km).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Circumference estimate and % error for 252,000 stadia across 6 unit definitions</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every ancient unit debate is a reminder of <strong>metrology humility</strong>: Eratosthenes' geometry was 100% spotless — the only uncertainty historians argue about is which local ruler or pace-count defined his 'stadium'!</p><p>Today, SI units lock the meter straight to the speed of light (c = 299,792,458 m/s) so units never drift by city again.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Eratosthenes’ geometry was exact — the <strong>±15% spread comes purely from unit definition!</strong></li><li>Always state exact unit conversions in historical and cross-country audits.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { TRUE_MERIDIAN_KM, earthFromStadia, errorPct } from './js/model.js';
+renderChrome({"brandMain": "ε_C = ε_unit + ε_angle", "brandSub": "Ancient Metrology", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const eEg = earthFromStadia(252000, 157.5), eAt = earthFromStadia(252000, 185);
+document.getElementById('thesis').innerHTML = `Same exact ancient record (<strong>252,000 stadia</strong>): with the <strong>Egyptian stadium (157.5 m)</strong>, Eratosthenes hits <strong>${Math.round(eEg).toLocaleString()} km (${fmt.pct(errorPct(eEg), 1)})</strong>! With the <strong>Attic (185 m)</strong>, it jumps to <strong>${Math.round(eAt).toLocaleString()} km (+${fmt.pct(errorPct(eAt), 1)})</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(eEg).toLocaleString()} km</b><span>Egyptian (157.5 m)</span></div><div class="kpi bad"><b>${Math.round(eAt).toLocaleString()} km</b><span>Attic (185 m)</span></div><div class="kpi"><b>40,008 km</b><span>True meridian</span></div><div class="kpi warn"><b>7.2°</b><span>1/50 circle measured</span></div>`;
+const W = 680, H = 220, sy = scale(32000, 52000, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 50, y1: sy(TRUE_MERIDIAN_KM), x2: W - 20, y2: sy(TRUE_MERIDIAN_KM), stroke: COL.sage, 'stroke-dasharray': '5 3', 'stroke-width': 2 }, g);
+data.units.forEach((u, i) => {
+  const est = earthFromStadia(252000, u.m), x = 58 + i * 100;
+  svg('rect', { x, y: sy(est), width: 48, height: Math.max(2, 180 - sy(est)), rx: 3, fill: Math.abs(errorPct(est)) < 0.03 ? COL.teal : COL.ochre }, g);
+  text(g, x + 24, 198, u.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(est) - 5, `${(est / 1000).toFixed(1)}k`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Unit</th><th class="n">m / stadium</th><th class="n">Est. km</th><th class="n">Error %</th></tr></thead><tbody>` + data.units.map(u => {
+  const est = earthFromStadia(252000, u.m), er = errorPct(est);
+  return `<tr><td>${u.name}</td><td class="n">${u.m.toFixed(1)}</td><td class="n">${Math.round(est).toLocaleString()}</td><td class="n">${er >= 0 ? '+' : ''}${fmt.pct(er, 2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Leap-Year Precision: Julian vs. Gregorian vs. 33-Year</title>
+<meta name="description" content="Test your own leap-year fraction (L leap days per C-year cycle)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #857 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology</div>
+  <h1>Test your own leap-year fraction (L leap days per C-year cycle)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cycle length (years) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="4" max="400" step="1" value="128"></div>
+<div class="ctl"><label>Leap days per cycle <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="1" max="110" step="1" value="31"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Residual seasonal drift (days) after 4,000 years across leap rules</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { TROPICAL_YEAR, avgYearLen, yearsPerDayDrift } from './js/model.js';
+renderChrome({"brandMain": "Δ = Y_cal − 365.2422", "brandSub": "Leap-Year Drift", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rc = document.getElementById('r-c'), rl = document.getElementById('r-l');
+function render() {
+  const cy = +rc.value, lp = +rl.value;
+  const avg = avgYearLen(lp, cy), ypd = yearsPerDayDrift(lp, cy), d4k = (avg - TROPICAL_YEAR) * 4000;
+  document.getElementById('l-c').textContent = `${cy} yr`;
+  document.getElementById('l-l').textContent = `${lp} d`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${avg.toFixed(5)} d</b><span>Avg calendar year</span></div><div class="kpi ${ypd > 2000 ? 'good' : 'bad'}"><b>${Math.round(ypd).toLocaleString()} yr</b><span>Years / 1-day</span></div><div class="kpi warn"><b>${d4k >= 0 ? '+' : ''}${d4k.toFixed(2)} d</b><span>Drift in 4,000 yr</span></div><div class="kpi"><b>${((avg - TROPICAL_YEAR) * 86400).toFixed(1)} s</b><span>Error / year</span></div>`;
+  document.getElementById('cc-note').textContent = `Compare against exact tropical year 365.24219 d — try 31/128 or 97/400!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 165, sx = scale(0, 4000, 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const mx = Math.max(2, Math.abs(d4k) * 1.25, 4);
+  const sy = scale(-mx, mx, 140, 22);
+  svg('line', { x1: 48, y1: sy(0), x2: W - 24, y2: sy(0), stroke: COL.sage, 'stroke-dasharray': '4 3' }, g);
+  svg('path', { d: `M${sx(0)},${sy(0)} L${sx(4000)},${sy(Math.max(-mx, Math.min(mx, d4k)))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  text(g, W / 2, 160, 'Years elapsed (0 → 4,000 yr) — dashed line = perfect solar lock', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rc, rl].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 852,
+    "slug": "great-circle-vs-rhumb-line-mercator-penalty",
+    "title": "Great Circle vs. Rhumb Line: The Straight-Map Penalty",
+    "question": "If a pilot draws a 'straight line' from Tokyo to London on a flat Mercator map, how many extra kilometers does the plane waste?",
+    "parent": "IndiaGeoHarness",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "Mumbai → London",
+      "lat1": 19.1,
+      "lon1": 72.9,
+      "lat2": 51.5,
+      "lon2": -0.1
+    },
+    {
+      "name": "NYC → London",
+      "lat1": 40.7,
+      "lon1": -74.0,
+      "lat2": 51.5,
+      "lon2": -0.1
+    },
+    {
+      "name": "Tokyo → San Fran",
+      "lat1": 35.6,
+      "lon1": 139.7,
+      "lat2": 37.6,
+      "lon2": -122.4
+    },
+    {
+      "name": "Tokyo → London",
+      "lat1": 35.6,
+      "lon1": 139.7,
+      "lat2": 51.5,
+      "lon2": -0.1
+    },
+    {
+      "name": "Edmonton → Moscow",
+      "lat1": 53.5,
+      "lon1": -113.5,
+      "lat2": 55.8,
+      "lon2": 37.6
+    },
+    {
+      "name": "Singapore → Nairobi",
+      "lat1": 1.3,
+      "lon1": 103.8,
+      "lat2": -1.3,
+      "lon2": 36.8
+    }
+  ]
+}

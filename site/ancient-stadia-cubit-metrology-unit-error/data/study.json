@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 858,
+    "slug": "ancient-stadia-cubit-metrology-unit-error",
+    "title": "Ancient Units & Eratosthenes: How Good Were Stadia?",
+    "question": "Did Eratosthenes nail Earth’s circumference within 2% — or did he get lucky because an ancient 'stadium' changed length by city?",
+    "parent": "RetroEngineering",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "EG",
+      "EU",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "units": [
+    {
+      "name": "Egyptian (157.5 m)",
+      "m": 157.5
+    },
+    {
+      "name": "Ptolemaic (160 m)",
+      "m": 160.0
+    },
+    {
+      "name": "Short Greek (148 m)",
+      "m": 148.0
+    },
+    {
+      "name": "Attic / Roman (185 m)",
+      "m": 185.0
+    },
+    {
+      "name": "Olympic (192.3 m)",
+      "m": 192.3
+    },
+    {
+      "name": "Assyrian-like (177.6 m)",
+      "m": 177.6
+    }
+  ]
+}

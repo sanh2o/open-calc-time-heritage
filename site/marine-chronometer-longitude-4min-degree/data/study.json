@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 851,
+    "slug": "marine-chronometer-longitude-4min-degree",
+    "title": "Marine Chronometer: Why 1 Second Error = 463 m Off Course",
+    "question": "Before GPS, how badly did a ship clock drifting just 10 seconds a day wreck your longitude on the open ocean?",
+    "parent": "ANS",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "clocks": [
+    {
+      "name": "1700s Pendulum (at sea)",
+      "driftSecDay": 180
+    },
+    {
+      "name": "Early spring watch",
+      "driftSecDay": 60
+    },
+    {
+      "name": "Harrison H4 (1761)",
+      "driftSecDay": 0.1
+    },
+    {
+      "name": "Good 1850 chronometer",
+      "driftSecDay": 1.0
+    },
+    {
+      "name": "Mechanical wristwatch",
+      "driftSecDay": 5.0
+    },
+    {
+      "name": "Quartz watch",
+      "driftSecDay": 0.5
+    }
+  ]
+}

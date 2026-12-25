@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sidereal vs. Solar Day: Why Stars Rise 4 Min Earlier</title>
+<meta name="description" content="Why does Earth spin 366.24 times a year — yet you only ever see 365.24 sunrises?">
+<meta property="og:title" content="Sidereal vs. Solar Day: Why Stars Rise 4 Min Earlier">
+<meta property="og:description" content="Why does Earth spin 366.24 times a year — yet you only ever see 365.24 sunrises?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #853 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology · ANS · GLOBAL · IN</div>
+  <h1>Why does Earth spin 366.24 times a year — yet you only ever see 365.24 sunrises?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cumulative shift (degrees of sky rotation) showing stars marching earlier nightly</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">After 6 months (182.6 days), the night sky has flipped 180° — winter constellations vanish behind the Sun!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Nightly star-rise shift and extra axial spins across 6 time windows</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Same exact reason a planet spinning backward (Venus!) or a coin rolling around another identical coin sees an unexpected rotation count: <strong>orbiting adds or subtracts 1 full spin per revolution!</strong></p><p>Observatories run special <strong>sidereal clocks</strong> ticking 235.9 s faster per day so telescope domes point at the exact same constellation night after night.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Stars rise <strong>~4 min earlier nightly</strong> → <strong>~2 hours earlier each month</strong>!</li><li>Earth spins <strong>366.24×</strong> each year — our orbit eats exactly 1 sunrise.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { SIDEREAL_DAY_S, DAILY_SHIFT_S, starDriftDeg, extraSiderealSpins } from './js/model.js';
+renderChrome({"brandMain": "23h 56m 4.09s", "brandSub": "Sidereal Drift", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `Earth’s true 360° spin takes <strong>23 h 56 m ${fmt.n(SIDEREAL_DAY_S - 86160, 2)} s</strong> — <strong>${fmt.n(DAILY_SHIFT_S, 1)} s shorter</strong> than a noon-to-noon solar day! After one orbit, those extra ticks equal <strong>exactly +1 bonus rotation</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>23h 56m 4s</b><span>True sidereal day</span></div><div class="kpi warn"><b>−3m 56s</b><span>Daily star shift</span></div><div class="kpi"><b>366.24</b><span>Spins / solar year</span></div><div class="kpi"><b>365.24</b><span>Sunrises / year</span></div>`;
+const W = 680, H = 220, sy = scale(0, 380, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.spans.forEach((sp, i) => {
+  const deg = starDriftDeg(sp.days), x = 58 + i * 100;
+  svg('rect', { x, y: sy(deg), width: 48, height: Math.max(2, 180 - sy(deg)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 24, 198, sp.name.split(' (')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(deg) - 5, `${Math.round(deg)}°`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Window</th><th class="n">Solar Days</th><th class="n">Earlier Shift (hr)</th><th class="n">Sky Rotated °</th><th class="n">Extra Spins</th></tr></thead><tbody>` + data.spans.map(sp => `<tr><td>${sp.name}</td><td class="n">${sp.days}</td><td class="n">${fmt.n((sp.days * DAILY_SHIFT_S) / 3600, 2)} h</td><td class="n">${fmt.n(starDriftDeg(sp.days), 1)}°</td><td class="n">${fmt.n(extraSiderealSpins(sp.days), 3)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

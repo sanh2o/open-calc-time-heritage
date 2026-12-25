@@ -1,12 +1,12 @@
-# Time, Calendars & Heritage Studies (50)
+# Time, Calendars & Heritage Studies (60)
 
-50 interactive open-data calculation studies covering ancient aqueducts, qanats, terraces, pyramids, calendar drift, star compasses, and folk weather forecasts.
+60 interactive open-data calculation studies covering ancient aqueducts, qanats, terraces, pyramids, calendar drift, star compasses, and folk weather forecasts.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-time-heritage/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (50)
+## Studies (60)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -60,7 +60,13 @@
 | #718 | [Gravity Assist Math: Stealing Jupiter’s Speed](https://sanh2o.github.io/open-calc-time-heritage/jupiter-gravity-assist-slingshot-speed-boost/) | How did Voyager accelerate past solar escape speed using zero rocket fuel — just whipping behind moving Jupiter? | [jupiter-gravity-assist-slingshot-speed-boost](https://sanh2o.github.io/open-calc-time-heritage/jupiter-gravity-assist-slingshot-speed-boost/calculator.html) |
 | #719 | [Roche Limit: Why Saturn Shredded Its Moons Into Rings](https://sanh2o.github.io/open-calc-time-heritage/roche-limit-why-saturn-shredded-its-moons/) | Drift too close to Saturn or Earth and a moon gets ripped apart into glitter — what exact line decides survival vs rings? | [roche-limit-why-saturn-shredded-its-moons](https://sanh2o.github.io/open-calc-time-heritage/roche-limit-why-saturn-shredded-its-moons/calculator.html) |
 | #720 | [Goldilocks Zone: Why Faint Stars Hug Tiny Orbits](https://sanh2o.github.io/open-calc-time-heritage/goldilocks-habitable-zone-stellar-luminosity/) | If you replace our Sun with a dim red dwarf or a blazing blue star, where does liquid water move — and how fast does the year fly by? | [goldilocks-habitable-zone-stellar-luminosity](https://sanh2o.github.io/open-calc-time-heritage/goldilocks-habitable-zone-stellar-luminosity/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #851 | [Marine Chronometer: Why 1 Second Error = 463 m Off Course](https://sanh2o.github.io/open-calc-time-heritage/marine-chronometer-longitude-4min-degree/) | Before GPS, how badly did a ship clock drifting just 10 seconds a day wreck your longitude on the open ocean? | [marine-chronometer-longitude-4min-degree](https://sanh2o.github.io/open-calc-time-heritage/marine-chronometer-longitude-4min-degree/calculator.html) |
+| #852 | [Great Circle vs. Rhumb Line: The Straight-Map Penalty](https://sanh2o.github.io/open-calc-time-heritage/great-circle-vs-rhumb-line-mercator-penalty/) | If a pilot draws a 'straight line' from Tokyo to London on a flat Mercator map, how many extra kilometers does the plane waste? | [great-circle-vs-rhumb-line-mercator-penalty](https://sanh2o.github.io/open-calc-time-heritage/great-circle-vs-rhumb-line-mercator-penalty/calculator.html) |
+| #853 | [Sidereal vs. Solar Day: Why Stars Rise 4 Min Earlier](https://sanh2o.github.io/open-calc-time-heritage/sidereal-vs-solar-day-3m56s-star-drift/) | Why does Earth spin 366.24 times a year — yet you only ever see 365.24 sunrises? | [sidereal-vs-solar-day-3m56s-star-drift](https://sanh2o.github.io/open-calc-time-heritage/sidereal-vs-solar-day-3m56s-star-drift/calculator.html) |
+| #854 | [Metonic Cycle: Why 7 Extra Months Fix 19 Lunar Years](https://sanh2o.github.io/open-calc-time-heritage/metonic-19-year-lunisolar-adhik-maas-cycle/) | How do Indian Panchang, Hebrew, and Chinese calendars keep lunar festivals pinned to the exact same season every 19 years? | [metonic-19-year-lunisolar-adhik-maas-cycle](https://sanh2o.github.io/open-calc-time-heritage/metonic-19-year-lunisolar-adhik-maas-cycle/calculator.html) |
+| #855 | [Pendulum Clock Drift: Moving From London to the Equator](https://sanh2o.github.io/open-calc-time-heritage/pendulum-clock-latitude-gravity-drift-sec/) | If you carry a perfectly tuned London pendulum clock to Mumbai or Singapore, how many minutes does it lose every single day? | [pendulum-clock-latitude-gravity-drift-sec](https://sanh2o.github.io/open-calc-time-heritage/pendulum-clock-latitude-gravity-drift-sec/calculator.html) |
+| #856 | [Roman Numerals vs. Base-10: The Symbol-Length Explosion](https://sanh2o.github.io/open-calc-time-heritage/roman-numeral-vs-positional-base10-length/) | Why did Roman numerals choke on big taxes and astronomy — while Indian/Arabic positional base-10 scaled effortlessly to billions? | [roman-numeral-vs-positional-base10-length](https://sanh2o.github.io/open-calc-time-heritage/roman-numeral-vs-positional-base10-length/calculator.html) |
+| #857 | [Leap-Year Precision: Julian vs. Gregorian vs. 33-Year](https://sanh2o.github.io/open-calc-time-heritage/leap-year-calendar-drift-julian-vs-iranian/) | How many centuries does it take for our modern Gregorian calendar to drift just ONE single day off the real seasons? | [leap-year-calendar-drift-julian-vs-iranian](https://sanh2o.github.io/open-calc-time-heritage/leap-year-calendar-drift-julian-vs-iranian/calculator.html) |
+| #858 | [Ancient Units & Eratosthenes: How Good Were Stadia?](https://sanh2o.github.io/open-calc-time-heritage/ancient-stadia-cubit-metrology-unit-error/) | Did Eratosthenes nail Earth’s circumference within 2% — or did he get lucky because an ancient 'stadium' changed length by city? | [ancient-stadia-cubit-metrology-unit-error](https://sanh2o.github.io/open-calc-time-heritage/ancient-stadia-cubit-metrology-unit-error/calculator.html) |
+| #859 | [Sextant Noon Sight: Dip, Refraction & Latitude Math](https://sanh2o.github.io/open-calc-time-heritage/sextant-noon-sight-latitude-dip-refraction/) | If you stand 16 meters up on a ship's bridge to measure the noon Sun, how many kilometers does ignoring horizon 'dip' throw off your latitude? | [sextant-noon-sight-latitude-dip-refraction](https://sanh2o.github.io/open-calc-time-heritage/sextant-noon-sight-latitude-dip-refraction/calculator.html) |
+| #860 | [Mayan Calendar Round: Why 260 & 365 Gear Into 52 Years](https://sanh2o.github.io/open-calc-time-heritage/mayan-tzolkin-haab-52-year-calendar-round/) | How do two interlocking gears — a 260-day ritual cycle and a 365-day vague solar year — take EXACTLY 52 years to line back up? | [mayan-tzolkin-haab-52-year-calendar-round](https://sanh2o.github.io/open-calc-time-heritage/mayan-tzolkin-haab-52-year-calendar-round/calculator.html) |

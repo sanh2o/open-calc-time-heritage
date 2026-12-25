@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 857,
+    "slug": "leap-year-calendar-drift-julian-vs-iranian",
+    "title": "Leap-Year Precision: Julian vs. Gregorian vs. 33-Year",
+    "question": "How many centuries does it take for our modern Gregorian calendar to drift just ONE single day off the real seasons?",
+    "parent": "PanchangAudit",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "calendars": [
+    {
+      "name": "365-day fixed (Egypt)",
+      "leap": 0,
+      "cycle": 1
+    },
+    {
+      "name": "Julian (1 in 4)",
+      "leap": 1,
+      "cycle": 4
+    },
+    {
+      "name": "Gregorian (97 in 400)",
+      "leap": 97,
+      "cycle": 400
+    },
+    {
+      "name": "Iranian / Khayyam (8/33)",
+      "leap": 8,
+      "cycle": 33
+    },
+    {
+      "name": "Revised Julian (218/900)",
+      "leap": 218,
+      "cycle": 900
+    },
+    {
+      "name": "Astronomical exact",
+      "leap": 31,
+      "cycle": 128
+    }
+  ]
+}

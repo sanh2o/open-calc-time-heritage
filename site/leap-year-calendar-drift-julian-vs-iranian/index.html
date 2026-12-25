@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Leap-Year Precision: Julian vs. Gregorian vs. 33-Year</title>
+<meta name="description" content="How many centuries does it take for our modern Gregorian calendar to drift just ONE single day off the real seasons?">
+<meta property="og:title" content="Leap-Year Precision: Julian vs. Gregorian vs. 33-Year">
+<meta property="og:description" content="How many centuries does it take for our modern Gregorian calendar to drift just ONE single day off the real seasons?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #857 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology · PanchangAudit · GLOBAL · EU · IN</div>
+  <h1>How many centuries does it take for our modern Gregorian calendar to drift just ONE single day off the real seasons?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Years until calendar drifts 1 full day off the equinox (higher = more accurate!)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Adding just one tiny skip rule (100s off, 400s on) improved Julian accuracy by 25×!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Comparing average year length, error (s/yr), and years per 1-day drift</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice how clean <strong>31 leap days in 128 years</strong> is: drop one leap day every 128 years instead of remembering 'divisible by 100 except 400' — and it stays accurate for over <strong>125,000 years</strong> (well past tiny changes in Earth's own spin!)</p><p>Gregorian won because 1582 reformers simply dropped 10 days (Oct 4 → Oct 15) and kept century-year arithmetic human-friendly.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Gregorian (97/400) is <strong>25× more accurate</strong> than Julian — drifting 1 day in ~3,200 yr.</li><li>Rule <strong>31/128</strong> (skip 1 every 128 yr) is both simpler AND 40× tighter!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { TROPICAL_YEAR, avgYearLen, yearsPerDayDrift } from './js/model.js';
+renderChrome({"brandMain": "Δ = Y_cal − 365.2422", "brandSub": "Leap-Year Drift", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const jul = yearsPerDayDrift(1, 4), greg = yearsPerDayDrift(97, 400), rev = yearsPerDayDrift(218, 900);
+document.getElementById('thesis').innerHTML = `<strong>Julian</strong> drifts 1 day every <strong>${Math.round(jul)} years</strong>! <strong>Gregorian (97/400)</strong> stretches that to <strong>${Math.round(greg).toLocaleString()} years</strong> — and <strong>31/128</strong> hits <strong>${Math.round(yearsPerDayDrift(31, 128)).toLocaleString()} years!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${Math.round(jul)} yr</b><span>Julian (1/4) per day</span></div><div class="kpi good"><b>${Math.round(greg).toLocaleString()} yr</b><span>Gregorian (97/400)</span></div><div class="kpi good"><b>${Math.round(yearsPerDayDrift(8, 33)).toLocaleString()} yr</b><span>Khayyam (8/33)</span></div><div class="kpi warn"><b>365.24219</b><span>Exact tropical yr</span></div>`;
+const W = 680, H = 220, sy = scale(0, 60000, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.calendars.forEach((c, i) => {
+  const ypd = Math.min(55000, yearsPerDayDrift(c.leap, c.cycle)), x = 58 + i * 100;
+  svg('rect', { x, y: sy(ypd), width: 48, height: Math.max(3, 180 - sy(ypd)), rx: 3, fill: ypd < 500 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, c.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(ypd) - 5, ypd >= 55000 ? '55k+' : `${Math.round(ypd)}`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Calendar</th><th class="n">Leap/Cycle</th><th class="n">Avg Year (d)</th><th class="n">Error (s/yr)</th><th class="n">Years / 1-day</th></tr></thead><tbody>` + data.calendars.map(c => {
+  const avg = avgYearLen(c.leap, c.cycle), errS = (avg - TROPICAL_YEAR) * 86400;
+  return `<tr><td>${c.name}</td><td class="n">${c.leap}/${c.cycle}</td><td class="n">${avg.toFixed(6)}</td><td class="n">${errS >= 0 ? '+' : ''}${errS.toFixed(1)} s</td><td class="n">${Math.round(yearsPerDayDrift(c.leap, c.cycle)).toLocaleString()}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

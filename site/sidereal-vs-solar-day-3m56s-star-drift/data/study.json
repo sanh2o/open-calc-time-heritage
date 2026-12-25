@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 853,
+    "slug": "sidereal-vs-solar-day-3m56s-star-drift",
+    "title": "Sidereal vs. Solar Day: Why Stars Rise 4 Min Earlier",
+    "question": "Why does Earth spin 366.24 times a year — yet you only ever see 365.24 sunrises?",
+    "parent": "ANS",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "GLOBAL",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spans": [
+    {
+      "name": "1 night",
+      "days": 1
+    },
+    {
+      "name": "1 week",
+      "days": 7
+    },
+    {
+      "name": "1 month (30 d)",
+      "days": 30
+    },
+    {
+      "name": "1 season (91 d)",
+      "days": 91
+    },
+    {
+      "name": "Half year (182.6 d)",
+      "days": 182.6
+    },
+    {
+      "name": "Full year (365.24 d)",
+      "days": 365.2422
+    }
+  ]
+}

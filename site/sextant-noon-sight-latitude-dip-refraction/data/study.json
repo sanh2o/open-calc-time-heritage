@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 859,
+    "slug": "sextant-noon-sight-latitude-dip-refraction",
+    "title": "Sextant Noon Sight: Dip, Refraction & Latitude Math",
+    "question": "If you stand 16 meters up on a ship's bridge to measure the noon Sun, how many kilometers does ignoring horizon 'dip' throw off your latitude?",
+    "parent": "ANS",
+    "section": "BN",
+    "section_name": "Navigation, Calendars, Clocks, Ephemeris & Ancient Metrology",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "decks": [
+    {
+      "name": "Rubber dinghy (1 m)",
+      "hM": 1
+    },
+    {
+      "name": "Sailboat cockpit (3 m)",
+      "hM": 3
+    },
+    {
+      "name": "Yacht deck (6 m)",
+      "hM": 6
+    },
+    {
+      "name": "Cargo ship bridge (16 m)",
+      "hM": 16
+    },
+    {
+      "name": "Cruise top deck (36 m)",
+      "hM": 36
+    },
+    {
+      "name": "Cliff lighthouse (64 m)",
+      "hM": 64
+    }
+  ]
+}

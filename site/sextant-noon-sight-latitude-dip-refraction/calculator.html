@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Sextant Noon Sight: Dip, Refraction &amp; Latitude Math</title>
+<meta name="description" content="Dial eye height (m), raw noon sun altitude (°), and declination (°)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #859 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology</div>
+  <h1>Dial eye height (m), raw noon sun altitude (°), and declination (°)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Eye height above sea (m) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="1" max="64" step="1" value="12"></div>
+<div class="ctl"><label>Raw Sun altitude (°) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="10" max="85" step="0.5" value="50"></div>
+<div class="ctl"><label>Solar declination (°) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="-23.4" max="23.4" step="0.5" value="0"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Bennett atmospheric refraction bends low Sun images upward (arcminutes)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dipArcmin, refractionArcmin, latFromNoonAlt } from './js/model.js';
+renderChrome({"brandMain": "dip = 1.76′ · √h", "brandSub": "Sextant Corrections", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), ra = document.getElementById('r-a'), rd = document.getElementById('r-d');
+function render() {
+  const h = +rh.value, alt = +ra.value, dec = +rd.value;
+  const dp = dipArcmin(h), ref = refractionArcmin(alt), corrAlt = alt - (dp + ref) / 60;
+  const lat = latFromNoonAlt(corrAlt, dec);
+  document.getElementById('l-h').textContent = `${h} m`;
+  document.getElementById('l-a').textContent = `${alt.toFixed(1)}°`;
+  document.getElementById('l-d').textContent = `${dec.toFixed(1)}°`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${lat.toFixed(2)}° N</b><span>Corrected latitude</span></div><div class="kpi warn"><b>−${dp.toFixed(2)}′</b><span>Horizon dip</span></div><div class="kpi"><b>−${ref.toFixed(2)}′</b><span>Refraction</span></div><div class="kpi bad"><b>${((dp + ref) * 1.852).toFixed(1)} km</b><span>Total raw error</span></div>`;
+  document.getElementById('cc-note').textContent = `At ${alt.toFixed(1)}°, dip + refraction lift your apparent sight by ${(dp + ref).toFixed(1)}′ (${((dp + ref) * 1.852).toFixed(1)} km off!).`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(5, 85, 48, W - 24), sy = scale(0, 12, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let a = 5; a <= 85; a += 2) d += `${a === 5 ? 'M' : 'L'}${sx(a)},${sy(Math.min(12, refractionArcmin(a)))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(alt), cy: sy(Math.min(12, ref)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Apparent Sun altitude (°) — atmospheric bending explodes near horizon', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rh, ra, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

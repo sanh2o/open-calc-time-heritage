@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Metonic Cycle: Why 7 Extra Months Fix 19 Lunar Years</title>
+<meta name="description" content="How do Indian Panchang, Hebrew, and Chinese calendars keep lunar festivals pinned to the exact same season every 19 years?">
+<meta property="og:title" content="Metonic Cycle: Why 7 Extra Months Fix 19 Lunar Years">
+<meta property="og:description" content="How do Indian Panchang, Hebrew, and Chinese calendars keep lunar festivals pinned to the exact same season every 19 years?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #854 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology · PanchangAudit · IN · CN · GLOBAL</div>
+  <h1>How do Indian Panchang, Hebrew, and Chinese calendars keep lunar festivals pinned to the exact same season every 19 years?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Absolute drift (minutes per year) across historic lunisolar intercalation rules</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">The 7-in-19 Metonic rule slashes drift to just ~6.6 minutes per year — astonishing ancient precision!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Comparing 6 ancient lunisolar intercalation cycles</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every 19 years, full moons fall on virtually the exact same Gregorian calendar date — your 19th, 38th, and 57th birthdays almost always share the exact same moon phase!</p><p>Babylonian, Greek, Hebrew, Chinese, and Indian Panchang astronomers all independently converged on this astonishing 235/19 continued-fraction convergent.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>7/19 = 0.36842</strong> hits the exact lunar shortfall <strong>0.36827</strong> to 4 significant digits!</li><li>Your 19th, 38th, and 57th birthdays repeat almost the exact same Moon phase.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cycleDriftHours, driftMinPerYear } from './js/model.js';
+renderChrome({"brandMain": "235 months ≈ 19 yr", "brandSub": "Metonic Cycle", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const met = cycleDriftHours(19, 7), oct = cycleDriftHours(8, 3);
+document.getElementById('thesis').innerHTML = `<strong>19 solar years</strong> = ${fmt.n(19 * 365.24219, 2)} d. <strong>235 lunar months</strong> (19×12 + <strong>7 Adhik Maas</strong>) = ${fmt.n(235 * 29.530589, 2)} d — missing by only <strong>${fmt.n(Math.abs(met), 2)} hours!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(met, 2)} hr</b><span>Metonic 19-yr drift</span></div><div class="kpi bad"><b>${fmt.n(oct, 1)} hr</b><span>Octaeteris 8-yr drift</span></div><div class="kpi warn"><b>10.88 d</b><span>Annual lunar lag</span></div><div class="kpi"><b>235 mo</b><span>19×12 + 7 leap</span></div>`;
+const W = 680, H = 220, sy = scale(0, 320, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.cycles.forEach((c, i) => {
+  const mpy = Math.abs(driftMinPerYear(c.yrs, c.leapMo)), x = 58 + i * 100;
+  svg('rect', { x, y: sy(Math.min(320, mpy)), width: 48, height: Math.max(2, 180 - sy(Math.min(320, mpy))), rx: 3, fill: mpy < 15 ? COL.teal : COL.terra }, g);
+  text(g, x + 24, 198, c.name.split(' (')[0].slice(0, 10), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(Math.min(320, mpy)) - 5, `${mpy.toFixed(1)}m`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Cycle</th><th class="n">Years</th><th class="n">Leap Mo</th><th class="n">Cycle Drift (hr)</th><th class="n">min / yr</th></tr></thead><tbody>` + data.cycles.map(c => `<tr><td>${c.name}</td><td class="n">${c.yrs}</td><td class="n">${c.leapMo}</td><td class="n">${cycleDriftHours(c.yrs, c.leapMo).toFixed(2)}</td><td class="n">${driftMinPerYear(c.yrs, c.leapMo).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

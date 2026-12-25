@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Great Circle vs. Rhumb Line: The Straight-Map Penalty</title>
+<meta name="description" content="Dial common latitude and longitude span to see the flat-map detour explode">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #852 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology</div>
+  <h1>Dial common latitude and longitude span to see the flat-map detour explode</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Latitude (°N) <span class="v" id="l-la"></span></label><input id="r-la" type="range" min="0" max="75" step="1" value="55"></div>
+<div class="ctl"><label>Longitude span (°) <span class="v" id="l-lo"></span></label><input id="r-lo" type="range" min="10" max="170" step="5" value="120"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Extra distance (%) wasted by following constant compass bearing</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { greatCircleKm, rhumbLineKm } from './js/model.js';
+renderChrome({"brandMain": "Δs = d_rhumb − d_gc", "brandSub": "Mercator Detour", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rla = document.getElementById('r-la'), rlo = document.getElementById('r-lo');
+function render() {
+  const la = +rla.value, lo = +rlo.value;
+  const gc = greatCircleKm(la, 0, la, lo), rl = rhumbLineKm(la, 0, la, lo);
+  const pen = gc > 0 ? (rl - gc) / gc : 0;
+  document.getElementById('l-la').textContent = `${la}° N`;
+  document.getElementById('l-lo').textContent = `${lo}°`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(gc).toLocaleString()} km</b><span>Great circle</span></div><div class="kpi bad"><b>${Math.round(rl).toLocaleString()} km</b><span>Rhumb (flat line)</span></div><div class="kpi warn"><b>+${Math.round(rl - gc).toLocaleString()} km</b><span>Wasted distance</span></div><div class="kpi"><b>+${fmt.pct(pen, 1)}</b><span>Fuel penalty</span></div>`;
+  document.getElementById('cc-note').textContent = `At ${la}° N across ${lo}° longitude, flying over the Arctic pole saves ${Math.round(rl - gc).toLocaleString()} km!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 75, 48, W - 24);
+  const maxP = Math.max(0.2, ((rhumbLineKm(75, 0, 75, lo) - greatCircleKm(75, 0, 75, lo)) / greatCircleKm(75, 0, 75, lo)) * 1.1);
+  const sy = scale(0, maxP, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let l = 0; l <= 75; l += 3) {
+    const gg = greatCircleKm(l, 0, l, lo), rr = rhumbLineKm(l, 0, l, lo);
+    d += `${l === 0 ? 'M' : 'L'}${sx(l)},${sy((rr - gg) / gg)}`;
+  }
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(la), cy: sy(pen), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Latitude (0° Equator → 75° Arctic)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rla, rlo].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

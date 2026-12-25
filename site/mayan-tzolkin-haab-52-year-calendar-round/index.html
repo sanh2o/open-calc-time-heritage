@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mayan Calendar Round: Why 260 &amp; 365 Gear Into 52 Years</title>
+<meta name="description" content="How do two interlocking gears — a 260-day ritual cycle and a 365-day vague solar year — take EXACTLY 52 years to line back up?">
+<meta property="og:title" content="Mayan Calendar Round: Why 260 &amp; 365 Gear Into 52 Years">
+<meta property="og:description" content="How do two interlocking gears — a 260-day ritual cycle and a 365-day vague solar year — take EXACTLY 52 years to line back up?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #860 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology · PanchangAudit · MX · GLOBAL</div>
+  <h1>How do two interlocking gears — a 260-day ritual cycle and a 365-day vague solar year — take EXACTLY 52 years to line back up?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total cycle repeat period (years = LCM / 365) across famous interlocking calendar systems</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Notice Venus (584 d) × Haab (365 d) shares gcd = 73 → exact 8-year synodic alignment!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">GCD, LCM, and repeat counts across 6 historic calendar gears</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Same exact number theory explains why <strong>cicadas emerge every 13 or 17 years</strong> (primes minimize GCD = 1 overlap with 2-, 3-, or 4-year predator cycles!) AND why the Chinese Sexagenary cycle repeats every <strong>60</strong> (not 120) because gcd(10, 12) = 2!</p><p>To name days beyond 52 years uniquely, Classic Maya added the linear Long Count — basically a mixed-radix base-20 odometer.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Mayan Round = 260 × 365 ÷ 5 = 18,980 days = exact 52 years!</strong></li><li>Same GCD/LCM trick powers Chinese 60-yr cycles, Venus's 8-yr pentagram, and prime-year cicadas!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gearStats } from './js/model.js';
+renderChrome({"brandMain": "LCM(260, 365) = 18,980", "brandSub": "Mayan Gear Round", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const mr = gearStats(260, 365), vn = gearStats(584, 365);
+document.getElementById('thesis').innerHTML = `Because <strong>gcd(260, 365) = ${mr.gcd}</strong>, the two Mayan gears lock back up after <strong>${mr.lcm.toLocaleString()} days</strong> — exact <strong>${mr.cyclesB} solar years</strong> (or <strong>${mr.cyclesA} Tzolk’in cycles</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>18,980 d</b><span>LCM(260, 365)</span></div><div class="kpi warn"><b>52 yr</b><span>Mayan Calendar Round</span></div><div class="kpi"><b>73</b><span>Tzolk'in cycles</span></div><div class="kpi"><b>8 yr</b><span>Venus × Haab (gcd=73)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 56, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.gears.forEach((gr, i) => {
+  const s = gearStats(gr.a, gr.b), x = 58 + i * 100;
+  svg('rect', { x, y: sy(s.years365), width: 48, height: Math.max(3, 180 - sy(s.years365)), rx: 3, fill: i === 0 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, gr.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(s.years365) - 5, `${s.years365.toFixed(1)}y`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Gear Pair</th><th class="n">GCD</th><th class="n">LCM (days)</th><th class="n">Gear A Revs</th><th class="n">Gear B Revs</th></tr></thead><tbody>` + data.gears.map(gr => {
+  const s = gearStats(gr.a, gr.b);
+  return `<tr><td>${gr.name}</td><td class="n">${s.gcd}</td><td class="n">${s.lcm.toLocaleString()}</td><td class="n">${s.cyclesA}</td><td class="n">${s.cyclesB}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

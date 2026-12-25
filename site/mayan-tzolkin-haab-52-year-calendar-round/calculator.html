@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Mayan Calendar Round: Why 260 &amp; 365 Gear Into 52 Years</title>
+<meta name="description" content="Dial two interlocking calendar gear sizes (days) to find their exact LCM repeat">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #860 · Navigation, Calendars, Clocks, Ephemeris &amp; Ancient Metrology</div>
+  <h1>Dial two interlocking calendar gear sizes (days) to find their exact LCM repeat</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Gear A length (days) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="7" max="400" step="1" value="260"></div>
+<div class="ctl"><label>Gear B length (days) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="12" max="600" step="1" value="365"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Visualizing repeat period sensitivity when changing Gear A by ±1 day</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gearStats } from './js/model.js';
+renderChrome({"brandMain": "LCM(260, 365) = 18,980", "brandSub": "Mayan Gear Round", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rb = document.getElementById('r-b');
+function render() {
+  const a = +ra.value, b = +rb.value, s = gearStats(a, b);
+  document.getElementById('l-a').textContent = `${a} d`;
+  document.getElementById('l-b').textContent = `${b} d`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${s.lcm.toLocaleString()} d</b><span>Exact LCM repeat</span></div><div class="kpi warn"><b>${s.gcd}</b><span>GCD(A, B)</span></div><div class="kpi"><b>${s.years365.toFixed(1)} yr</b><span>Solar years</span></div><div class="kpi"><b>${s.cyclesA} / ${s.cyclesB}</b><span>Revs (A / B)</span></div>`;
+  document.getElementById('cc-note').textContent = `Watch how wildly LCM jumps if you nudge ${a} by ±1 day — coprime gears multiply instead of sharing factors!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175;
+  const vals = []; for (let d = -3; d <= 3; d++) { const aa = Math.max(2, a + d); vals.push({ aa, y: gearStats(aa, b).years365 }); }
+  const mx = Math.max(...vals.map(v => v.y)) * 1.15;
+  const sy = scale(0, Math.max(1, mx), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  vals.forEach((v, i) => {
+    const x = 62 + i * 68;
+    svg('rect', { x, y: sy(v.y), width: 44, height: Math.max(2, 145 - sy(v.y)), rx: 3, fill: v.aa === a ? COL.terra : COL.teal }, g);
+    text(g, x + 22, 162, `${v.aa}d`, { 'text-anchor': 'middle', 'font-size': 10 });
+  });
+}
+[ra, rb].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>
