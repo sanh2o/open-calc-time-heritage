@@ -1,0 +1,7 @@
+name,depthM,shade,evapEff
+"Plaza rim (0 m)",0,0,0
+"Upper landing (5 m)",5,0.4,0.1
+"Mid gallery (10 m)",10,0.7,0.18
+"Lower tier (15 m)",15,0.85,0.28
+"Deep arcade (20 m)",20,0.95,0.36
+"Waterline (25 m)",25,1,0.45

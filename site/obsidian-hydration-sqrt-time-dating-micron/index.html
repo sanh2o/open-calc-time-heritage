@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Obsidian Hydration Dating: The √t Fickian Diffusion Clock</title>
+<meta name="description" content="How can measuring a 5-micron glassy rind on a volcanic arrowhead reveal whether it was knapped 500 or 5,000 years ago?">
+<meta property="og:title" content="Obsidian Hydration Dating: The √t Fickian Diffusion Clock">
+<meta property="og:description" content="How can measuring a 5-micron glassy rind on a volcanic arrowhead reveal whether it was knapped 500 or 5,000 years ago?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1054 · Ancient Hydraulics, Calendars, Optics &amp; Chronology II · ANS · GLOBAL · MX · US</div>
+  <h1>How can measuring a 5-micron glassy rind on a volcanic arrowhead reveal whether it was knapped 500 or 5,000 years ago?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Implied artifact age (years) from rim thickness x (µm) at k = 10 µm²/kyr</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Quadratic age clock (t = x²/k): tiny microscope measurement errors blow up sharply on old blades!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Rim thickness (µm), implied age (yr), and ±0.5 µm measurement error band</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every freshly broken arrowhead starts ticking like a microscopic hourglass — yet if ground temperature jumps even a few degrees, Arrhenius chemistry speeds that clock dramatically!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>x = √(k·t)</strong> ⇒ <strong>doubling rind = 4× age</strong>.</li><li>Small microscope errors grow linearly with rim size (<strong>Δt ≈ 2x·Δx / k</strong>).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rimThicknessUm, obsidianAgeYears } from './js/model.js';
+renderChrome({"brandMain": "x = √(k · t)", "brandSub": "Obsidian Dating", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const t5 = obsidianAgeYears(5, 10), t10 = obsidianAgeYears(10, 10);
+document.getElementById('thesis').innerHTML = `Water creeps into volcanic glass following <strong>Fick's diffusion law (x = √kt)</strong>! At <strong>k = 10 µm²/kyr</strong>, a <strong>5 µm rind</strong> marks <strong>${t5.toLocaleString()} years</strong> — double it to <strong>10 µm</strong> and age quadruples straight to <strong>${t10.toLocaleString()} years!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${obsidianAgeYears(2,10).toFixed(0)} yr</b><span>2.0 µm rim</span></div><div class="kpi warn"><b>${t5.toFixed(0)} yr</b><span>5.0 µm rim</span></div><div class="kpi bad"><b>${t10.toLocaleString()} yr</b><span>10.0 µm rim</span></div><div class="kpi"><b>t ∝ x²</b><span>Quadratic clock</span></div>`;
+const W = 680, H = 220, sy = scale(0, 11000, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.rims.forEach((rm, i) => {
+  const age = obsidianAgeYears(rm.um, rm.k), x = 52 + i * 102;
+  svg('rect', { x, y: sy(age), width: 46, height: Math.max(2, 180 - sy(age)), rx: 3, fill: age > 4000 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${rm.um} µm`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(age) - 5, `${(age/1000).toFixed(1)}k`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Rim (µm)</th><th class="n">Age (yr)</th><th class="n">Age @−0.5 µm</th><th class="n">Age @+0.5 µm</th></tr></thead><tbody>` + data.rims.map(rm => `<tr><td>${rm.name}</td><td class="n">${obsidianAgeYears(rm.um,rm.k).toFixed(0)}</td><td class="n">${obsidianAgeYears(Math.max(0,rm.um-0.5),rm.k).toFixed(0)}</td><td class="n">${obsidianAgeYears(rm.um+0.5,rm.k).toFixed(0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 1058,
+    "slug": "indian-yojana-krosa-ancient-distance-audit",
+    "title": "Auditing the Yojana: Reconciling Ancient Indian Distance Scales",
+    "question": "Why do translations put one ancient Indian yojana anywhere from 4.5 km to 15 km — and which value fits real road archaeology?",
+    "parent": "ANS",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "units": [
+    {
+      "name": "Roman mile (mille passus)",
+      "km": 1.48,
+      "note": "1,000 double paces"
+    },
+    {
+      "name": "Arthashastra krosa",
+      "km": 2.27,
+      "note": "1/4 royal yojana"
+    },
+    {
+      "name": "Persian parasang",
+      "km": 5.5,
+      "note": "~1 hour march"
+    },
+    {
+      "name": "Magadhan yojana (short)",
+      "km": 7.2,
+      "note": "Early Buddhist"
+    },
+    {
+      "name": "Aryabhata / Siddhanta",
+      "km": 8.0,
+      "note": "Astronomical std"
+    },
+    {
+      "name": "Late Puranic yojana",
+      "km": 13.5,
+      "note": "Common 8-mile quote"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1060,
+    "slug": "hijri-lunar-33yr-seasonal-precession-cycle",
+    "title": "The Hijri 33-Year Wheel: Why Ramadan Cycles Through Every Season",
+    "question": "Exactly how many Gregorian years does it take for Ramadan to slide backwards through summer, spring, winter, and autumn back to its starting date?",
+    "parent": "PanchangAudit",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "GLOBAL",
+      "SA",
+      "AE",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spans": [
+    {
+      "label": "1 Hijri year",
+      "hYears": 1,
+      "note": "−10.88 days earlier"
+    },
+    {
+      "label": "3 Hijri years",
+      "hYears": 3,
+      "note": "~1 month earlier"
+    },
+    {
+      "label": "8 Hijri years",
+      "hYears": 8,
+      "note": "~1 full season"
+    },
+    {
+      "label": "17 Hijri years",
+      "hYears": 17,
+      "note": "Opposite season!"
+    },
+    {
+      "label": "33 Hijri years",
+      "hYears": 33,
+      "note": "~1 full lap"
+    },
+    {
+      "label": "100 Hijri years",
+      "hYears": 100,
+      "note": "≈ 97.0 solar yrs!"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 1057,
+    "slug": "ancient-catapult-torsion-rope-twist-joules",
+    "title": "Roman Ballista Physics: Scaling Torsion Sinew Bundles to 300 Meters",
+    "question": "Why did Greek & Roman artillery engineers measure EVERYTHING in a single calibration number — the diameter D of the twisted rope skein?",
+    "parent": "ANS",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "engines": [
+    {
+      "name": "Scorpio bolt (D=7 cm)",
+      "dCm": 7,
+      "massKg": 0.15,
+      "energyJ": 320
+    },
+    {
+      "name": "Light ballista (D=14 cm)",
+      "dCm": 14,
+      "massKg": 1.2,
+      "energyJ": 2500
+    },
+    {
+      "name": "10-mina (D=20 cm)",
+      "dCm": 20,
+      "massKg": 4.4,
+      "energyJ": 7400
+    },
+    {
+      "name": "30-mina (D=29 cm)",
+      "dCm": 29,
+      "massKg": 13.0,
+      "energyJ": 22500
+    },
+    {
+      "name": "1-talent giant (D=36 cm)",
+      "dCm": 36,
+      "massKg": 26.0,
+      "energyJ": 43000
+    }
+  ]
+}

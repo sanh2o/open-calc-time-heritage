@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Archimedes’ Screw: Why Ancient Pumps Still Beat Turbines in Mud</title>
+<meta name="description" content="How many liters per second does a 1-meter Archimedes screw lift at 30 rpm — and why do modern wastewater plants still run them?">
+<meta property="og:title" content="Archimedes’ Screw: Why Ancient Pumps Still Beat Turbines in Mud">
+<meta property="og:description" content="How many liters per second does a 1-meter Archimedes screw lift at 30 rpm — and why do modern wastewater plants still run them?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1052 · Ancient Hydraulics, Calendars, Optics &amp; Chronology II · ANS · GLOBAL · EG · EU · NL</div>
+  <h1>How many liters per second does a 1-meter Archimedes screw lift at 30 rpm — and why do modern wastewater plants still run them?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Water lifted (liters/sec, fill = 45%) from ancient Nile hand-screw to modern polder pump</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Low-speed positive displacement achieves ~70–75% hydraulic efficiency without harming fish!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Diameter, pitch, RPM, flow (L/s), and lift power @3 m head</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Spin the exact same screw backwards under falling water and you get a modern fish-friendly Archimedes hydro turbine generating clean electricity on 1-meter river weirs!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Q = π/4·(D²−d²)·p·(RPM/60)·f</strong> scales as <strong>D³</strong>.</li><li>A <strong>2.4 m screw @ 20 RPM</strong> lifts <strong>&gt;1,000 L/s</strong> cleanly.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { screwFlowLps, hydraulicPowerKw } from './js/model.js';
+renderChrome({"brandMain": "Q = π·(R²−r²)·p·n·f", "brandSub": "Archimedes Screw", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const qN = screwFlowLps(0.4, 0.16, 0.35, 25), qP = screwFlowLps(1.6, 0.65, 1.3, 25), qG = screwFlowLps(2.4, 1.0, 1.9, 20);
+document.getElementById('thesis').innerHTML = `Invented ~250 BCE, the <strong>Archimedes screw</strong> scales like <strong>D³</strong> (area × pitch)! A hand-turned <strong>0.4 m Nile screw</strong> lifts <strong>${qN.toFixed(0)} L/s</strong> — scale to a <strong>2.4 m municipal giant</strong> and flow surges to <strong>${qG.toFixed(0)} L/s</strong> (passing logs &amp; fish unharmed)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${qN.toFixed(1)} L/s</b><span>0.4 m Nile hand</span></div><div class="kpi good"><b>${screwFlowLps(1.0,0.4,0.8,30).toFixed(0)} L/s</b><span>1.0 m drainage</span></div><div class="kpi good"><b>${qP.toFixed(0)} L/s</b><span>1.6 m polder</span></div><div class="kpi warn"><b>${qG.toFixed(0)} L/s</b><span>2.4 m giant</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1200, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.screws.forEach((sc, i) => {
+  const fl = screwFlowLps(sc.dOutM, sc.dInM, sc.pitchM, sc.rpm), x = 60 + i * 120;
+  svg('rect', { x, y: sy(fl), width: 52, height: Math.max(2, 180 - sy(fl)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 26, 198, `${sc.dOutM} m`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 26, sy(fl) - 5, `${fl.toFixed(0)} L/s`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Screw</th><th class="n">D_out</th><th class="n">Pitch</th><th class="n">RPM</th><th class="n">Flow L/s</th><th class="n">Hyd. kW @3m</th></tr></thead><tbody>` + data.screws.map(sc => {
+  const fl = screwFlowLps(sc.dOutM, sc.dInM, sc.pitchM, sc.rpm);
+  return `<tr><td>${sc.name}</td><td class="n">${sc.dOutM} m</td><td class="n">${sc.pitchM} m</td><td class="n">${sc.rpm}</td><td class="n">${fl.toFixed(1)}</td><td class="n">${hydraulicPowerKw(fl,3).toFixed(2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

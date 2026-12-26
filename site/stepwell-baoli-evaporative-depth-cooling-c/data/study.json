@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "num": 1053,
+    "slug": "stepwell-baoli-evaporative-depth-cooling-c",
+    "title": "Indian Stepwells (Baolis): Passive Cooling Physics Down 25 Meters",
+    "question": "How did Rajasthan and Gujarat stepwells drop scorching 43°C desert air by 6–10°C without a single watt of electricity?",
+    "parent": "ANS",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "Plaza rim (0 m)",
+      "depthM": 0,
+      "shade": 0.0,
+      "evapEff": 0.0
+    },
+    {
+      "name": "Upper landing (5 m)",
+      "depthM": 5,
+      "shade": 0.4,
+      "evapEff": 0.1
+    },
+    {
+      "name": "Mid gallery (10 m)",
+      "depthM": 10,
+      "shade": 0.7,
+      "evapEff": 0.18
+    },
+    {
+      "name": "Lower tier (15 m)",
+      "depthM": 15,
+      "shade": 0.85,
+      "evapEff": 0.28
+    },
+    {
+      "name": "Deep arcade (20 m)",
+      "depthM": 20,
+      "shade": 0.95,
+      "evapEff": 0.36
+    },
+    {
+      "name": "Waterline (25 m)",
+      "depthM": 25,
+      "shade": 1.0,
+      "evapEff": 0.45
+    }
+  ]
+}

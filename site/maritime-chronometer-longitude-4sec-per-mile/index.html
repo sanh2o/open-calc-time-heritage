@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Harrison’s Chronometer: Why 4 Seconds of Clock Drift = 1 Nautical Mile</title>
+<meta name="description" content="Why did the 1714 Longitude Prize require losing under 2.8 seconds/day across a stormy 6-week Atlantic voyage?">
+<meta property="og:title" content="Harrison’s Chronometer: Why 4 Seconds of Clock Drift = 1 Nautical Mile">
+<meta property="og:description" content="Why did the 1714 Longitude Prize require losing under 2.8 seconds/day across a stormy 6-week Atlantic voyage?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1059 · Ancient Hydraulics, Calendars, Optics &amp; Chronology II · ANS · GLOBAL · GB · EU</div>
+  <h1>Why did the 1714 Longitude Prize require losing under 2.8 seconds/day across a stormy 6-week Atlantic voyage?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Longitude position error (km, capped 1,000) after a 42-day crossing @ 30° latitude</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Longitude Act 1714 top prize demanded ≤ 30 nautical miles (~55.6 km) after a 6-week crossing to Jamaica!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Daily drift (s/day), 42-day cumulative error, and km off course @ 30° N</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even GPS satellites solve the exact same 4-second rule scaled up by 10⁹×: at light speed, 1 nanosecond of atomic-clock drift equals 30 centimeters of ground error!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>4 seconds = 1 nautical mile</strong> at the equator (1.852 km).</li><li><strong>1714 Longitude Prize</strong> demanded <strong>≤2.86 s/day</strong> across 6 stormy weeks!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { clockErrorToLonDeg, clockErrorToKm, voyageDriftKm } from './js/model.js';
+renderChrome({"brandMain": "Δλ = 15° / hr · cos φ", "brandSub": "Harrison H4", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const ePend = voyageDriftKm(300, 42, 30), eH4 = voyageDriftKm(0.1, 42, 30), e1820 = voyageDriftKm(1.0, 42, 30);
+document.getElementById('thesis').innerHTML = `At the equator, Earth turns <strong>1 nautical mile every 4.0 seconds</strong>! A 17th-century clock drifting <strong>1 min/day</strong> misses Jamaica by <strong>${voyageDriftKm(60,42,18).toFixed(0)} km</strong> after 6 weeks. John Harrison's <strong>H4 (5.1 s in 81 days!)</strong> nailed the crossing within <strong>${eH4.toFixed(1)} km!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${ePend.toFixed(0)} km</b><span>Pendulum (42 d)</span></div><div class="kpi bad"><b>${voyageDriftKm(60,42,30).toFixed(0)} km</b><span>Pocket 60 s/d</span></div><div class="kpi good"><b>${e1820.toFixed(1)} km</b><span>1820 box (1 s/d)</span></div><div class="kpi good"><b>${eH4.toFixed(1)} km</b><span>Harrison H4</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1000, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(55.6), x2: W - 20, y2: sy(55.6), stroke: COL.teal, 'stroke-dasharray': '4 3' }, g);
+data.clocks.forEach((ck, i) => {
+  const err = voyageDriftKm(ck.secPerDay, 42, 30), x = 52 + i * 102;
+  svg('rect', { x, y: sy(Math.min(1000, err)), width: 46, height: Math.max(2, 180 - sy(Math.min(1000, err))), rx: 3, fill: err > 55.6 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, ck.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(Math.min(1000, err)) - 5, err < 1 ? '<1 km' : `${Math.min(9999,err).toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Timekeeper</th><th class="n">Drift (s/d)</th><th class="n">42-d cum. sec</th><th class="n">Error km @30°</th><th>Note</th></tr></thead><tbody>` + data.clocks.map(ck => `<tr><td>${ck.name}</td><td class="n">${ck.secPerDay}</td><td class="n">${(ck.secPerDay*42).toFixed(1)} s</td><td class="n">${voyageDriftKm(ck.secPerDay,42,30).toFixed(2)} km</td><td>${ck.note}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

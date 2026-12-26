@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Obsidian Hydration Dating: The √t Fickian Diffusion Clock</title>
+<meta name="description" content="Test measured hydration rim (µm) and regional rate k">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1054 · Ancient Hydraulics, Calendars, Optics &amp; Chronology II</div>
+  <h1>Test measured hydration rim (µm) and regional rate k</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Rim thickness (µm) <span class="v" id="l-u"></span></label><input id="r-u" type="range" min="1.0" max="12.0" step="0.5" value="5.0"></div>
+<div class="ctl"><label>Rate k (µm²/kyr) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="2" max="25" step="1" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Hydration rim growth curve x(t) = √(k·t)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rimThicknessUm, obsidianAgeYears } from './js/model.js';
+renderChrome({"brandMain": "x = √(k · t)", "brandSub": "Obsidian Dating", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ru=document.getElementById('r-u'), rk=document.getElementById('r-k');
+function render() {
+  const u=+ru.value, k=+rk.value, age=obsidianAgeYears(u,k);
+  document.getElementById('l-u').textContent=`${u.toFixed(1)} µm`; document.getElementById('l-k').textContent=`${k} µm²/kyr`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(age).toLocaleString()} yr</b><span>Estimated age</span></div><div class="kpi warn"><b>±${Math.round(obsidianAgeYears(u+0.3,k)-age).toLocaleString()} yr</b><span>+0.3 µm error</span></div><div class="kpi"><b>${rimThicknessUm(1000,k).toFixed(2)} µm</b><span>After 1,000 yr</span></div><div class="kpi"><b>4×</b><span>Age per 2× rim</span></div>`;
+  document.getElementById('cc-note').textContent = `Because diffusion slows exponentially in warmer/colder soil, archaeologists always calibrate k locally using radiocarbon dates!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(0,12000,48,W-20), sy=scale(0,Math.max(12,rimThicknessUm(12000,k)*1.1),135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let tx=0;tx<=12000;tx+=500) d+=`${tx===0?'M':'L'}${sx(tx)},${sy(rimThicknessUm(tx,k))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(Math.min(12000,age)),cy:sy(u),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Age since flaking (0 → 12,000 years)',{'text-anchor':'middle','font-size':10});
+}
+[ru,rk].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1051,
+    "slug": "metonic-19yr-235-month-lunisolar-intercal",
+    "title": "The Metonic 19-Year Cycle: How 7 Leap Months Sync Moon & Sun",
+    "question": "Why do Indian Panchang, Chinese, and Hebrew lunisolar calendars all sneak in EXACTLY 7 extra leap months every 19 years?",
+    "parent": "PanchangAudit",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cycles": [
+    {
+      "name": "3-yr (37 mo)",
+      "years": 3,
+      "months": 37
+    },
+    {
+      "name": "8-yr Octaeteris",
+      "years": 8,
+      "months": 99
+    },
+    {
+      "name": "11-yr short",
+      "years": 11,
+      "months": 136
+    },
+    {
+      "name": "19-yr Metonic",
+      "years": 19,
+      "months": 235
+    },
+    {
+      "name": "76-yr Callippic",
+      "years": 76,
+      "months": 940
+    },
+    {
+      "name": "334-yr long",
+      "years": 334,
+      "months": 4131
+    }
+  ]
+}

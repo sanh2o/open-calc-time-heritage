@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 1055,
+    "slug": "monsoon-nakshatra-onset-sidereal-zodiac-lag",
+    "title": "Monsoon Nakshatras & Ayanamsa: Why Folk Weather Dates Drift Later",
+    "question": "Since sidereal Indian Nakshatras track fixed stars instead of seasons, how many days have classic monsoon lore dates slipped since 500 CE?",
+    "parent": "PanchangAudit",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "epochs": [
+    {
+      "name": "Zero Ayanamsa (285 CE)",
+      "year": 285
+    },
+    {
+      "name": "Varahamihira (550 CE)",
+      "year": 550
+    },
+    {
+      "name": "Chola era (1000 CE)",
+      "year": 1000
+    },
+    {
+      "name": "Sawai Jai Singh (1730)",
+      "year": 1730
+    },
+    {
+      "name": "Modern (2026 CE)",
+      "year": 2026
+    },
+    {
+      "name": "Future (3000 CE)",
+      "year": 3000
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1059,
+    "slug": "maritime-chronometer-longitude-4sec-per-mile",
+    "title": "Harrison’s Chronometer: Why 4 Seconds of Clock Drift = 1 Nautical Mile",
+    "question": "Why did the 1714 Longitude Prize require losing under 2.8 seconds/day across a stormy 6-week Atlantic voyage?",
+    "parent": "ANS",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "clocks": [
+    {
+      "name": "1650 Pendulum (ship)",
+      "secPerDay": 300,
+      "note": "Ruined by rolling"
+    },
+    {
+      "name": "1735 Early pocket",
+      "secPerDay": 60,
+      "note": "Temp swing drift"
+    },
+    {
+      "name": "1761 Harrison H4",
+      "secPerDay": 0.1,
+      "note": "Won the test!"
+    },
+    {
+      "name": "1820 Marine box",
+      "secPerDay": 1.0,
+      "note": "Navy workhorse"
+    },
+    {
+      "name": "1950 Quartz watch",
+      "secPerDay": 0.5,
+      "note": "Everyday wrist"
+    },
+    {
+      "name": "GPS Rubidium",
+      "secPerDay": 1e-05,
+      "note": "Satellite lock"
+    }
+  ]
+}

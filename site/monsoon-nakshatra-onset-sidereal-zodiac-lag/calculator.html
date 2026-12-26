@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Monsoon Nakshatras &amp; Ayanamsa: Why Folk Weather Dates Drift Later</title>
+<meta name="description" content="Select any historical or future year (285 CE → 4000 CE)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1055 · Ancient Hydraulics, Calendars, Optics &amp; Chronology II</div>
+  <h1>Select any historical or future year (285 CE → 4000 CE)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Year CE <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="285" max="4000" step="25" value="2026"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Sidereal-vs-tropical seasonal lag (days) across centuries</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ayanamsaDeg, seasonalShiftDays } from './js/model.js';
+renderChrome({"brandMain": "Δt ≈ 71.6 yr / 1°", "brandSub": "Ayanamsa Drift", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ry=document.getElementById('r-y');
+function render() {
+  const y=+ry.value, ay=ayanamsaDeg(y), sh=seasonalShiftDays(y);
+  document.getElementById('l-y').textContent=`${y} CE`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>+${ay.toFixed(2)}°</b><span>Ayanamsa</span></div><div class="kpi bad"><b>+${sh.toFixed(1)} d</b><span>Season lag (days)</span></div><div class="kpi"><b>${(sh/13.5).toFixed(2)}</b><span>Nakshatras shifted</span></div><div class="kpi"><b>70.6 yr</b><span>Per +1 day slip</span></div>`;
+  document.getElementById('cc-note').textContent = `Because each nakshatra spans 13.33°, 2,000 years of precession moves rainfall proverbs nearly TWO full nakshatras off the original monsoon!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(285,4000,48,W-20), sy=scale(0,55,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:sx(285),y1:sy(0),x2:sx(4000),y2:sy(seasonalShiftDays(4000)),stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(y),cy:sy(sh),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Year CE (285 → 4000 CE)',{'text-anchor':'middle','font-size':10});
+}
+[ry].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Roman Stone Arches: Why Flat Arches Explode Piers Sideways</title>
+<meta name="description" content="Flatten or heighten an arch to watch outward pier thrust explode">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1056 · Ancient Hydraulics, Calendars, Optics &amp; Chronology II</div>
+  <h1>Flatten or heighten an arch to watch outward pier thrust explode</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Rise-to-span ratio (f / L) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0.08" max="0.70" step="0.02" value="0.50"></div>
+<div class="ctl"><label>Total load W (tons) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="100" max="2000" step="100" value="500"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Horizontal thrust H / W exploding as 1 / (8·f/L)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { archHorizontalThrust, archThrustRatio, minPierAngleDeg } from './js/model.js';
+renderChrome({"brandMain": "H = w·L² / (8·f)", "brandSub": "Arch Thrust", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr=document.getElementById('r-r'), rw=document.getElementById('r-w');
+function render() {
+  const r=+rr.value, w=+rw.value, h=archHorizontalThrust(w, 10, 10*r), ang=minPierAngleDeg(r);
+  document.getElementById('l-r').textContent=r.toFixed(2); document.getElementById('l-w').textContent=`${w} t`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${r<0.2?'bad':'good'}"><b>${h.toFixed(0)} t</b><span>Outward thrust H</span></div><div class="kpi"><b>${(w/2).toFixed(0)} t</b><span>Vertical pier load</span></div><div class="kpi warn"><b>${ang.toFixed(1)}°</b><span>Skew angle</span></div><div class="kpi"><b>${archThrustRatio(r).toFixed(2)}×</b><span>H / W ratio</span></div>`;
+  document.getElementById('cc-note').textContent = `That's why multi-span aqueducts chain identical arches side-by-side: each arch's outward push cancels its neighbor!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(0.08,0.70,48,W-20), sy=scale(0,1.6,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let pt=''; for(let rx=0.08;rx<=0.701;rx+=0.02) pt+=`${rx===0.08?'M':'L'}${sx(rx)},${sy(Math.min(1.6,archThrustRatio(rx)))}`;
+  svg('path',{d:pt,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(r),cy:sy(Math.min(1.6,archThrustRatio(r))),r:5.5,fill:COL.teal},g);
+  text(g,W/2,155,'Rise / span ratio (0.08 flat → 0.70 tall Gothic)',{'text-anchor':'middle','font-size':10});
+}
+[rr,rw].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

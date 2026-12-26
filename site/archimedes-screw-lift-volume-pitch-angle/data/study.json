@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1052,
+    "slug": "archimedes-screw-lift-volume-pitch-angle",
+    "title": "Archimedes’ Screw: Why Ancient Pumps Still Beat Turbines in Mud",
+    "question": "How many liters per second does a 1-meter Archimedes screw lift at 30 rpm — and why do modern wastewater plants still run them?",
+    "parent": "ANS",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "EU",
+      "NL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "screws": [
+    {
+      "name": "Ancient Nile hand",
+      "dOutM": 0.4,
+      "dInM": 0.16,
+      "pitchM": 0.35,
+      "rpm": 25
+    },
+    {
+      "name": "Farm irrigation",
+      "dOutM": 0.7,
+      "dInM": 0.3,
+      "pitchM": 0.6,
+      "rpm": 35
+    },
+    {
+      "name": "Standard drainage",
+      "dOutM": 1.0,
+      "dInM": 0.4,
+      "pitchM": 0.8,
+      "rpm": 30
+    },
+    {
+      "name": "Dutch polder (1.6 m)",
+      "dOutM": 1.6,
+      "dInM": 0.65,
+      "pitchM": 1.3,
+      "rpm": 25
+    },
+    {
+      "name": "Municipal giant",
+      "dOutM": 2.4,
+      "dInM": 1.0,
+      "pitchM": 1.9,
+      "rpm": 20
+    }
+  ]
+}

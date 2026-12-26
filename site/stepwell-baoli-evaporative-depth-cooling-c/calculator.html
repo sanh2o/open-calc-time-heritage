@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Indian Stepwells (Baolis): Passive Cooling Physics Down 25 Meters</title>
+<meta name="description" content="Test dry desert heat vs. humid monsoon weather">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1053 · Ancient Hydraulics, Calendars, Optics &amp; Chronology II</div>
+  <h1>Test dry desert heat vs. humid monsoon weather</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Surface dry-bulb (°C) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="30" max="48" step="1" value="43"></div>
+<div class="ctl"><label>Relative humidity (%) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="15" max="85" step="5" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Waterline passive cooling drop (°C) fading as humidity climbs!</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { stullWetBulbC, stepwellTempC } from './js/model.js';
+renderChrome({"brandMain": "ΔT_evap = η·(T_db − T_wb)", "brandSub": "Baoli Cooling", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt=document.getElementById('r-t'), rh=document.getElementById('r-h');
+function render() {
+  const t=+rt.value, h=+rh.value, twb=stullWetBulbC(t,h), bot=stepwellTempC(t,h,1.0,0.45), drop=t-bot;
+  document.getElementById('l-t').textContent=`${t}°C`; document.getElementById('l-h').textContent=`${h}% RH`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${t.toFixed(1)}°C</b><span>Surface air</span></div><div class="kpi good"><b>${bot.toFixed(1)}°C</b><span>25 m waterline</span></div><div class="kpi good"><b>−${drop.toFixed(1)}°C</b><span>Total cooling</span></div><div class="kpi warn"><b>${twb.toFixed(1)}°C</b><span>Wet-bulb limit</span></div>`;
+  document.getElementById('cc-note').textContent = `That's why stepwells feel magical in dry April–May heat — and turn muggy once humid July monsoon rains arrive!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(15,85,48,W-20), sy=scale(0,14,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let hx=15;hx<=85;hx+=5) d+=`${hx===15?'M':'L'}${sx(hx)},${sy(Math.min(14,t-stepwellTempC(t,hx,1,0.45)))}`;
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(h),cy:sy(Math.min(14,drop)),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Relative humidity (15% arid → 85% humid)',{'text-anchor':'middle','font-size':10});
+}
+[rt,rh].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1054,
+    "slug": "obsidian-hydration-sqrt-time-dating-micron",
+    "title": "Obsidian Hydration Dating: The √t Fickian Diffusion Clock",
+    "question": "How can measuring a 5-micron glassy rind on a volcanic arrowhead reveal whether it was knapped 500 or 5,000 years ago?",
+    "parent": "ANS",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "GLOBAL",
+      "MX",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rims": [
+    {
+      "name": "1.0 µm (recent)",
+      "um": 1.0,
+      "k": 10
+    },
+    {
+      "name": "2.0 µm",
+      "um": 2.0,
+      "k": 10
+    },
+    {
+      "name": "3.16 µm (1 kyr)",
+      "um": 3.162,
+      "k": 10
+    },
+    {
+      "name": "5.0 µm",
+      "um": 5.0,
+      "k": 10
+    },
+    {
+      "name": "7.0 µm",
+      "um": 7.0,
+      "k": 10
+    },
+    {
+      "name": "10.0 µm (ancient)",
+      "um": 10.0,
+      "k": 10
+    }
+  ]
+}

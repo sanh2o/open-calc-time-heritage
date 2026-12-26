@@ -1,0 +1,6 @@
+name,riseRatio,note
+"Semicircular Roman (1:2)",0.5,"Classic aqueduct"
+"Pointed Gothic (1:1.6)",0.62,"Minimal side kick"
+"Segmental bridge (1:4)",0.25,"Medieval river"
+"Shallow segmental (1:6)",0.167,"Needs heavy piers"
+"Very flat (1:10)",0.1,"5× Roman thrust!"

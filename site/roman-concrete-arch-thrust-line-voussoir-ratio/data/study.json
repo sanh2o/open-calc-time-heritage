@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 1056,
+    "slug": "roman-concrete-arch-thrust-line-voussoir-ratio",
+    "title": "Roman Stone Arches: Why Flat Arches Explode Piers Sideways",
+    "question": "Why does a semicircular Roman arch stand for 2,000 years with zero mortar — while a shallow flat arch tries to shove its walls apart?",
+    "parent": "ANS",
+    "section": "CH",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology II",
+    "places": [
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "arches": [
+    {
+      "name": "Semicircular Roman (1:2)",
+      "riseRatio": 0.5,
+      "note": "Classic aqueduct"
+    },
+    {
+      "name": "Pointed Gothic (1:1.6)",
+      "riseRatio": 0.62,
+      "note": "Minimal side kick"
+    },
+    {
+      "name": "Segmental bridge (1:4)",
+      "riseRatio": 0.25,
+      "note": "Medieval river"
+    },
+    {
+      "name": "Shallow segmental (1:6)",
+      "riseRatio": 0.167,
+      "note": "Needs heavy piers"
+    },
+    {
+      "name": "Very flat (1:10)",
+      "riseRatio": 0.1,
+      "note": "5× Roman thrust!"
+    }
+  ]
+}
