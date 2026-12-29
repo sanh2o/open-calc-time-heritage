@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1371,
+    "slug": "roman-aqueduct-inverted-siphon-hoop-stress",
+    "title": "Roman Aqueduct Inverted Siphons: Why 123-Meter Valleys Forced 9 Parallel Lead Pipes",
+    "question": "When Roman engineers crossed 120–190 meter deep gorges at Lyon and Pergamon without building sky-high arcades, why did they split one aqueduct into 9 narrow thick-walled lead pipes?",
+    "parent": "KnowledgeAtlas",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "GLOBAL",
+      "FR",
+      "ES",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Shallow valley (45m, 220mm)",
+      "headM": 45,
+      "diamMm": 220,
+      "wallMm": 20,
+      "yieldMpa": 10
+    },
+    {
+      "name": "Lyon Yzeron (85m, 200mm)",
+      "headM": 85,
+      "diamMm": 200,
+      "wallMm": 25,
+      "yieldMpa": 10
+    },
+    {
+      "name": "Lyon Beaunant (123m, 9×200mm)",
+      "headM": 123,
+      "diamMm": 200,
+      "wallMm": 30,
+      "yieldMpa": 10
+    },
+    {
+      "name": "Pergamon (190m, 180mm thick)",
+      "headM": 190,
+      "diamMm": 180,
+      "wallMm": 40,
+      "yieldMpa": 10
+    },
+    {
+      "name": "Failed wide pipe (123m, 600mm)",
+      "headM": 123,
+      "diamMm": 600,
+      "wallMm": 30,
+      "yieldMpa": 10
+    },
+    {
+      "name": "Modern ductile iron (190m)",
+      "headM": 190,
+      "diamMm": 600,
+      "wallMm": 12,
+      "yieldMpa": 250
+    }
+  ]
+}

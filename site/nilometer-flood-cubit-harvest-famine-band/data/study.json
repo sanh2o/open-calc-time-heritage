@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "num": 1374,
+    "slug": "nilometer-flood-cubit-harvest-famine-band",
+    "title": "Ancient Egyptian Nilometers: Why ±1 Meter of Nile Flood Meant Famine or Empire",
+    "question": "Pliny wrote that 12 cubits on the Memphis Nilometer meant famine, 16 meant abundance, and 18 meant ruin — how razor-thin was ancient Egypt's grain tax window?",
+    "parent": "KnowledgeAtlas",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "EG",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "11 cubits — severe drought",
+      "floodCubits": 11.0,
+      "popMillions": 4.0,
+      "siltYieldTonHa": 1.2
+    },
+    {
+      "name": "12 cubits — Pliny famine",
+      "floodCubits": 12.0,
+      "popMillions": 4.0,
+      "siltYieldTonHa": 1.2
+    },
+    {
+      "name": "14 cubits — contentment",
+      "floodCubits": 14.0,
+      "popMillions": 4.0,
+      "siltYieldTonHa": 1.2
+    },
+    {
+      "name": "15 cubits — security",
+      "floodCubits": 15.0,
+      "popMillions": 4.0,
+      "siltYieldTonHa": 1.2
+    },
+    {
+      "name": "16 cubits — golden abundance",
+      "floodCubits": 16.0,
+      "popMillions": 4.0,
+      "siltYieldTonHa": 1.2
+    },
+    {
+      "name": "19 cubits — destructive flood",
+      "floodCubits": 19.0,
+      "popMillions": 4.0,
+      "siltYieldTonHa": 1.2
+    }
+  ]
+}

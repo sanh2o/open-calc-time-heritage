@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "num": 1379,
+    "slug": "planetary-hill-sphere-moon-stability-radius",
+    "title": "Planetary Hill Spheres: Why Neptune's Gravity Domain Beats Jupiter's & Mercury Has Zero Moons",
+    "question": "Jupiter outweighs Neptune 18-to-1 — so how does distant Neptune control a gravitational Hill Sphere more than TWICE as wide as Jupiter's, while sun-baked Mercury can't keep a single moon?",
+    "parent": "ScienceLedger",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mercury (0.39 AU)",
+      "semiMajorAu": 0.387,
+      "planetMassEarth": 0.0553,
+      "eccent": 0.2056
+    },
+    {
+      "name": "Venus (0.72 AU)",
+      "semiMajorAu": 0.723,
+      "planetMassEarth": 0.815,
+      "eccent": 0.0068
+    },
+    {
+      "name": "Earth (1.00 AU)",
+      "semiMajorAu": 1.0,
+      "planetMassEarth": 1.0,
+      "eccent": 0.0167
+    },
+    {
+      "name": "Mars (1.52 AU)",
+      "semiMajorAu": 1.524,
+      "planetMassEarth": 0.107,
+      "eccent": 0.0934
+    },
+    {
+      "name": "Jupiter (5.20 AU)",
+      "semiMajorAu": 5.204,
+      "planetMassEarth": 317.8,
+      "eccent": 0.0489
+    },
+    {
+      "name": "Neptune (30.07 AU)",
+      "semiMajorAu": 30.07,
+      "planetMassEarth": 17.15,
+      "eccent": 0.0086
+    }
+  ]
+}

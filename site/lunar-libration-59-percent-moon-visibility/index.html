@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lunar Libration Geometry: Why Tidally Locked Moons Reveal 59% of Their Surface</title>
+<meta name="description" content="If the Moon is tidally locked so the exact same face always points at Earth, how can backyard telescopes peek around its edges to see 59% of the entire lunar globe?">
+<meta property="og:title" content="Lunar Libration Geometry: Why Tidally Locked Moons Reveal 59% of Their Surface">
+<meta property="og:description" content="If the Moon is tidally locked so the exact same face always points at Earth, how can backyard telescopes peek around its edges to see 59% of the entire lunar globe?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1376 · Time, Geodesy, Astronomy &amp; Ancient Engineering V · PanchangAudit · GLOBAL · IN · US · JP · CN</div>
+  <h1>If the Moon is tidally locked so the exact same face always points at Earth, how can backyard telescopes peek around its edges to see 59% of the entire lunar globe?</h1>
+  <p class="thesis" id="thesis">The Moon spins at rock-steady uniform speed, yet its elliptical orbit (e = 0.0549) speeds up at perigee and slows at apogee — letting Earth peek ±6.5° east and west! Add the Moon&#x27;s 6.68° axial tilt (peeking over both poles) and Earth&#x27;s 0.95° diurnal rotation parallax, and optical libration exposes 58.5% of the lunar globe instead of 50% — leaving only 41.5% permanently hidden!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total lunar/planetary surface visible over an orbit (%) across 6 tidal-lock regimes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Orbital eccentricity, axial tilt, and host-planet diurnal parallax let observers peek far past the nominal 50% hemisphere.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Eccentricity, obliquity, parallax, libration angles &amp; visible surface % across 6 moons</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Galileo discovered lunar libration in 1637 just before going blind! Because of that 9% bonus peek, astronomers mapped the giant Mare Orientale impact basin on the Moon&#x27;s western limb centuries before Luna 3 snapped the first photo of the far side in 1959.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Kepler's uneven speed (2e rad):</strong> uniform spin + elliptical orbit creates ±6.5° of East-West rocking every anomalistic month (27.55 days).</li><li><strong>Two months, one dance:</strong> East-West libration runs on the anomalistic month while North-South nodding runs on the draconic month (27.21 days).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "50% \u2192 59% Moon", "brandSub": "Lunar Libration", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "visibleFrac", "label": "Zero-libration lock", "fmt": "pct1", "suffix": "", "cls": ""}, {"idx": 3, "key": "visibleFrac", "label": "Earth's Moon visible", "fmt": "pct1", "suffix": "", "cls": "good"}, {"idx": 3, "key": "lonTotalDeg", "label": "Lunar E\u2013W rock", "fmt": "n1", "suffix": "\u00b0", "cls": "warn"}, {"idx": 3, "key": "hiddenFrac", "label": "True far side hidden", "fmt": "pct1", "suffix": "", "cls": "warn"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "visibleFrac";
+const chartFmt = "pct1";
+const chartSuffix = "";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Locked Body", "name", "str", false, ""], ["Eccent. e", "eccent", "n3", true, ""], ["Lon \u00b1", "lonTotalDeg", "n1", true, "\u00b0"], ["Lat \u00b1", "latTotalDeg", "n1", true, "\u00b0"], ["Visible %", "visibleFrac", "pct1", true, ""], ["Hidden %", "hiddenFrac", "pct1", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

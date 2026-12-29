@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1377,
+    "slug": "geodesic-triangulation-angle-error-chain",
+    "title": "Great Trigonometrical Survey of India: Why Sliver Triangles Ruin a 2,400 km Chain",
+    "question": "How did George Everest and Radhanath Sikdar carry a surveying chain 2,400 km from Cape Comorin to the Himalayas with barely ~2–3 meters of closing error — using only angles?",
+    "parent": "IndiaGeoHarness",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "IN",
+      "GB",
+      "FR",
+      "US",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Great Arc of India (60° eq.)",
+      "nTriangles": 60,
+      "legKm": 40,
+      "angleArcsec": 1.5,
+      "apexDeg": 60
+    },
+    {
+      "name": "French Meridian Arc (1792)",
+      "nTriangles": 45,
+      "legKm": 25,
+      "angleArcsec": 2.5,
+      "apexDeg": 55
+    },
+    {
+      "name": "Modern 1″ total station",
+      "nTriangles": 30,
+      "legKm": 20,
+      "angleArcsec": 1.0,
+      "apexDeg": 60
+    },
+    {
+      "name": "Great Arc w/ 30° narrow legs",
+      "nTriangles": 60,
+      "legKm": 40,
+      "angleArcsec": 1.5,
+      "apexDeg": 30
+    },
+    {
+      "name": "Great Arc w/ 15° sliver traps",
+      "nTriangles": 60,
+      "legKm": 40,
+      "angleArcsec": 1.5,
+      "apexDeg": 15
+    },
+    {
+      "name": "Expedition compass (3′ err)",
+      "nTriangles": 20,
+      "legKm": 10,
+      "angleArcsec": 180,
+      "apexDeg": 60
+    }
+  ]
+}

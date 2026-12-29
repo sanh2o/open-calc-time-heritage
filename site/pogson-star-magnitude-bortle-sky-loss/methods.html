@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Light Pollution &amp; Pogson Magnitudes: How City Skyglow Erases 95% of the Night Sky</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1375</div>
+  <h1>How Light Pollution &amp; Pogson Magnitudes: How City Skyglow Erases 95% of the Night Sky is computed</h1>
+  <p class="thesis">Combines Pogson&#x27;s (1856) exact logarithmic magnitude flux scale 10^(0.4·Δm) with the empirical bright-star hemisphere cumulative count law N(≤m) ≈ 3.15·10^(0.485·m).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">F_min / F_ref = 10^(0.4·(m_ref − m))  |  N_hemi(≤m) ≈ 3.15 · 10^(0.485·m)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Pogson, N. (1856), MNRAS 17:</strong> Magnitudes of Thirty-six of the Minor Planets for the First Day of each Month.</li><li><strong>Falchi, F. et al. (2016), Science Advances 2:</strong> The new world atlas of artificial night sky brightness.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Star counts vary slightly with season and Milky Way elevation; atmospheric extinction dims stars near the horizon by ~1–2 magnitudes.</li><li>Individual eye pupil dilation shrinks with age, reducing personal limiting magnitude by ~0.5–1.0 mag.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "10^(0.4\u00b7\u0394m)", "brandSub": "Pogson & Bortle", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

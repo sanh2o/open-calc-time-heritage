@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Great Trigonometrical Survey of India: Why Sliver Triangles Ruin a 2,400 km Chain</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1377</div>
+  <h1>How Great Trigonometrical Survey of India: Why Sliver Triangles Ruin a 2,400 km Chain is computed</h1>
+  <p class="thesis">Applies the USCGS triangulation Strength-of-Figure factor √(cot²A + cot²B + cotA·cotB) normalized to equilateral 60° = 1.0 with √N random-walk propagation along N triangles.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">R = √(cot²α + cot²β + cotα·cotβ)  |  σ_pos = L · σ_θ(rad) · R · √N</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Bomford, G. (1980):</strong> Geodesy, 4th ed., Oxford Univ. Press.</li><li><strong>Keay, J. (2000):</strong> The Great Arc: The Dramatic Tale of How India Was Mapped and Everest Was Named.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes independent zero-mean angular errors; systematic atmospheric lateral refraction across heated plains adds bias unless observations are balanced day/night.</li><li>Braced quadrilaterals (measuring both diagonals) cut Strength-of-Figure error ~35% below single-triangle chains.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "R = \u221a(cot\u00b2A+cot\u00b2B+\u2026)", "brandSub": "Great Arc Survey", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

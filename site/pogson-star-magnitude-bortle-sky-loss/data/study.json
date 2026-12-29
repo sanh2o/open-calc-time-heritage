@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "num": 1375,
+    "slug": "pogson-star-magnitude-bortle-sky-loss",
+    "title": "Light Pollution & Pogson Magnitudes: How City Skyglow Erases 95% of the Night Sky",
+    "question": "When urban streetlights trim your naked-eye limiting magnitude from 6.5 (rural dark) down to 3.8 (inner city), why do 95% of all visible stars vanish at once?",
+    "parent": "ScienceLedger",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN",
+      "CL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Bortle 1 — Ladakh / Atacama",
+      "limitMag": 7.2,
+      "refMag": 6.5
+    },
+    {
+      "name": "Bortle 3 — Rural dark sky",
+      "limitMag": 6.5,
+      "refMag": 6.5
+    },
+    {
+      "name": "Bortle 5 — Outer suburbs",
+      "limitMag": 5.6,
+      "refMag": 6.5
+    },
+    {
+      "name": "Bortle 7 — Urban ring",
+      "limitMag": 4.6,
+      "refMag": 6.5
+    },
+    {
+      "name": "Bortle 9 — Metro downtown",
+      "limitMag": 3.8,
+      "refMag": 6.5
+    },
+    {
+      "name": "Bright stadium / smog glare",
+      "limitMag": 3.0,
+      "refMag": 6.5
+    }
+  ]
+}

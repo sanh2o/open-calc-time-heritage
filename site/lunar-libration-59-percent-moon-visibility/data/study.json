@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1376,
+    "slug": "lunar-libration-59-percent-moon-visibility",
+    "title": "Lunar Libration Geometry: Why Tidally Locked Moons Reveal 59% of Their Surface",
+    "question": "If the Moon is tidally locked so the exact same face always points at Earth, how can backyard telescopes peek around its edges to see 59% of the entire lunar globe?",
+    "parent": "PanchangAudit",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "JP",
+      "CN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ideal circular zero-tilt lock",
+      "eccent": 0.0,
+      "obliqDeg": 0.0,
+      "diurnalDeg": 0.0
+    },
+    {
+      "name": "Io (low-e Jupiter moon)",
+      "eccent": 0.004,
+      "obliqDeg": 0.05,
+      "diurnalDeg": 9.7
+    },
+    {
+      "name": "Earth's Moon (no parallax)",
+      "eccent": 0.0549,
+      "obliqDeg": 6.68,
+      "diurnalDeg": 0.0
+    },
+    {
+      "name": "Earth's Moon (full libration)",
+      "eccent": 0.0549,
+      "obliqDeg": 6.68,
+      "diurnalDeg": 0.95
+    },
+    {
+      "name": "Phobos close to Mars",
+      "eccent": 0.0151,
+      "obliqDeg": 1.09,
+      "diurnalDeg": 21.2
+    },
+    {
+      "name": "Eccentric exoplanet (e=0.20)",
+      "eccent": 0.2,
+      "obliqDeg": 5.0,
+      "diurnalDeg": 0.2
+    }
+  ]
+}

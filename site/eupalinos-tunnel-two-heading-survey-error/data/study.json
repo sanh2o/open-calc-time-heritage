@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1378,
+    "slug": "eupalinos-tunnel-two-heading-survey-error",
+    "title": "Tunnel of Eupalinos (530 BCE): How Two Blind Digging Teams Guaranteed Meeting Inside a Mountain",
+    "question": "Digging a 1,036-meter water tunnel from BOTH sides of a Greek mountain without a magnetic compass, how far apart could two crews drift — and how did Eupalinos guarantee they wouldn't pass each other in the dark?",
+    "parent": "KnowledgeAtlas",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "EU",
+      "GB",
+      "FR",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Eupalinos 530 BCE (0.35°)",
+      "lengthM": 1036,
+      "angErrDeg": 0.35,
+      "dogLegM": 15.0
+    },
+    {
+      "name": "Crude 1.0° ancient heading",
+      "lengthM": 1036,
+      "angErrDeg": 1.0,
+      "dogLegM": 15.0
+    },
+    {
+      "name": "Roman Claudius drain (5.6km)",
+      "lengthM": 5600,
+      "angErrDeg": 0.25,
+      "dogLegM": 30.0
+    },
+    {
+      "name": "Gotthard Rail 1882 (15km)",
+      "lengthM": 15000,
+      "angErrDeg": 0.005,
+      "dogLegM": 5.0
+    },
+    {
+      "name": "Seikan Tunnel 1988 (53.9km)",
+      "lengthM": 53850,
+      "angErrDeg": 0.001,
+      "dogLegM": 2.0
+    },
+    {
+      "name": "Channel Tunnel 1990 (50.5km)",
+      "lengthM": 50450,
+      "angErrDeg": 0.0005,
+      "dogLegM": 1.0
+    }
+  ]
+}

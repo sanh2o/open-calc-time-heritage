@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1380,
+    "slug": "osl-luminescence-pottery-quartz-dating-clock",
+    "title": "OSL Quartz & Pottery Dating: How Buried Sand Grains Remember Their Last Second of Sunlight",
+    "question": "How do archaeologists date 80,000-year-old desert campsites, ancient dunes, and Harappan fired bricks when there is zero organic charcoal left for Radiocarbon-14?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "AU",
+      "EG",
+      "GB"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Roman kiln brick (2.0 kyr)",
+      "equivDoseGy": 6.4,
+      "doseRateGyKyr": 3.2,
+      "satDoseGy": 85
+    },
+    {
+      "name": "Harappan brick (4.4 kyr)",
+      "equivDoseGy": 13.2,
+      "doseRateGyKyr": 3.0,
+      "satDoseGy": 85
+    },
+    {
+      "name": "Holocene Ganga dune (12 kyr)",
+      "equivDoseGy": 30.0,
+      "doseRateGyKyr": 2.5,
+      "satDoseGy": 85
+    },
+    {
+      "name": "Madjedbebe Australia (65 kyr)",
+      "equivDoseGy": 78.0,
+      "doseRateGyKyr": 1.2,
+      "satDoseGy": 85
+    },
+    {
+      "name": "Thar Desert dune (79 kyr)",
+      "equivDoseGy": 95.0,
+      "doseRateGyKyr": 1.2,
+      "satDoseGy": 85
+    },
+    {
+      "name": "Near-saturated clay (46 kyr)",
+      "equivDoseGy": 185.0,
+      "doseRateGyKyr": 4.0,
+      "satDoseGy": 85
+    }
+  ]
+}

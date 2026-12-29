@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "num": 1372,
+    "slug": "earth-oblateness-chimborazo-vs-everest-radius",
+    "title": "Why Mount Chimborazo Beats Everest: Earth's 21.4 km Equatorial Spin Bulge",
+    "question": "Mount Everest towers 2,586 meters higher above sea level than Ecuador's Mount Chimborazo — so why is Chimborazo's summit 2,079 meters FARTHER from Earth's center?",
+    "parent": "IndiaGeoHarness",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "GLOBAL",
+      "NP",
+      "PE",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "North Pole sea ice (90°N)",
+      "latDeg": 90.0,
+      "elevM": 0
+    },
+    {
+      "name": "Denali summit (63.1°N)",
+      "latDeg": 63.07,
+      "elevM": 6190
+    },
+    {
+      "name": "Kilimanjaro (3.1°S)",
+      "latDeg": 3.07,
+      "elevM": 5895
+    },
+    {
+      "name": "Huascarán, Peru (9.1°S)",
+      "latDeg": 9.12,
+      "elevM": 6768
+    },
+    {
+      "name": "Mount Everest (28.0°N)",
+      "latDeg": 27.988,
+      "elevM": 8849
+    },
+    {
+      "name": "Mount Chimborazo (1.5°S)",
+      "latDeg": 1.469,
+      "elevM": 6263
+    }
+  ]
+}

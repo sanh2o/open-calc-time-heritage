@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Roman Aqueduct Inverted Siphons: Why 123-Meter Valleys Forced 9 Parallel Lead Pipes</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1371</div>
+  <h1>How Roman Aqueduct Inverted Siphons: Why 123-Meter Valleys Forced 9 Parallel Lead Pipes is computed</h1>
+  <p class="thesis">Applies Barlow&#x27;s cylindrical pressure-vessel hoop-stress equation σ_θ = ρ·g·H·r/t with hydrostatic head and cast-lead density (11,340 kg/m³) following Hodge (1992).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">P = ρ·g·H  |  σ_θ = P · (D / 2) / t  |  FS = σ_yield / σ_θ</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Hodge, A. T. (1992):</strong> Roman Aqueducts &amp; Water Supply, Duckworth.</li><li><strong>Smith, N. A. F. (1976), History of Technology 1:</strong> Attitudes to Roman Engineering and the Question of the Inverted Siphon.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Thin-wall Barlow formula slightly overestimates stress on very thick walls (t/r &gt; 0.2); exact Lamé thick-wall theory adds ~15% margin.</li><li>Ancient folded-sheet lead pipes failed primarily at their longitudinal soldered seam rather than intact parent metal.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03c3_\u03b8 = \u03c1gH\u00b7r / t", "brandSub": "Roman Siphon", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

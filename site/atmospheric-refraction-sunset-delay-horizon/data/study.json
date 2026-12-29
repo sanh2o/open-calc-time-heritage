@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1373,
+    "slug": "atmospheric-refraction-sunset-delay-horizon",
+    "title": "Atmospheric Refraction Sunset Mirage: Why You Watch a Sun That Has Already Set",
+    "question": "When the Sun's bottom edge touches the ocean horizon, has the real geometric Sun already sunk completely below the horizon — and how many extra minutes of daylight does air bend into every equinox?",
+    "parent": "PanchangAudit",
+    "section": "DN",
+    "section_name": "Time, Geodesy, Astronomy & Ancient Engineering V",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB",
+      "NO",
+      "CA"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Airless Moon equator",
+      "latDeg": 0,
+      "refracArcmin": 0,
+      "sunRadiusArcmin": 16
+    },
+    {
+      "name": "Equator (Singapore, 1°)",
+      "latDeg": 1,
+      "refracArcmin": 34,
+      "sunRadiusArcmin": 16
+    },
+    {
+      "name": "Delhi / Jaipur (28°N)",
+      "latDeg": 28,
+      "refracArcmin": 34,
+      "sunRadiusArcmin": 16
+    },
+    {
+      "name": "London / Calgary (51.5°N)",
+      "latDeg": 51.5,
+      "refracArcmin": 34,
+      "sunRadiusArcmin": 16
+    },
+    {
+      "name": "Oslo / Anchorage (60°N)",
+      "latDeg": 60,
+      "refracArcmin": 34,
+      "sunRadiusArcmin": 16
+    },
+    {
+      "name": "Arctic cold inversion (64°N)",
+      "latDeg": 64,
+      "refracArcmin": 48,
+      "sunRadiusArcmin": 16
+    }
+  ]
+}
