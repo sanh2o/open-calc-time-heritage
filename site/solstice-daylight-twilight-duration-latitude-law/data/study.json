@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "num": 1273,
+    "slug": "solstice-daylight-twilight-duration-latitude-law",
+    "title": "Solstice Daylight & Twilight Physics: Why Singapore Swings 9 Minutes While London Swings 9 Hours",
+    "question": "How does Earth's 23.44° axial tilt shape summer daylength and twilight duration from the Equator to the Arctic Circle?",
+    "parent": "IndiaGeoHarness",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "SG",
+      "GB",
+      "NO"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Singapore (1.3°N, June)",
+      "latDeg": 1.3,
+      "declDeg": 23.44,
+      "twiDipDeg": 6.0
+    },
+    {
+      "name": "Mumbai (19.1°N, June)",
+      "latDeg": 19.1,
+      "declDeg": 23.44,
+      "twiDipDeg": 6.0
+    },
+    {
+      "name": "New Delhi (28.6°N, June)",
+      "latDeg": 28.6,
+      "declDeg": 23.44,
+      "twiDipDeg": 6.0
+    },
+    {
+      "name": "London (51.5°N, June)",
+      "latDeg": 51.5,
+      "declDeg": 23.44,
+      "twiDipDeg": 6.0
+    },
+    {
+      "name": "London (51.5°N, Dec)",
+      "latDeg": 51.5,
+      "declDeg": -23.44,
+      "twiDipDeg": 6.0
+    },
+    {
+      "name": "Tromsø Arctic (69.6°N, June)",
+      "latDeg": 69.6,
+      "declDeg": 23.44,
+      "twiDipDeg": 6.0
+    }
+  ]
+}

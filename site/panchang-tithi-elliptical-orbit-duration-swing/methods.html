@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Why Indian Panchang Tithis Swing From 21 to 27 Hours: Kepler&#x27;s Second Law in Festival Dates</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1276</div>
+  <h1>How Why Indian Panchang Tithis Swing From 21 to 27 Hours: Kepler&#x27;s Second Law in Festival Dates is computed</h1>
+  <p class="thesis">Applies exact two-body Keplerian angular-momentum conservation ω(ν) = n·(1+e·cos ν)²/(1−e²)^(3/2) for both Moon and Sun to compute instantaneous 12° elongation transit time.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">ω(ν) = n · (1 + e·cos ν)² / (1 − e²)^(3/2)  |  T_tithi = 24 · 12° / (ω_Moon − ω_Sun)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Dershowitz, N. &amp; Reingold, E. M. (2018):</strong> Calendrical Calculations, 4th ed., Cambridge Univ. Press.</li><li><strong>Subbarayappa, B. V. &amp; Sarma, K. V. (1985):</strong> Indian Astronomy: A Source-Book.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Two-body Keplerian ellipse omits the Sun&#x27;s 3-body lunar perturbations (evection ±1.27°, variation ±0.66°), which widen extreme Tithi swings by an additional ~1 hour.</li><li>Because sunrise occurs earlier in eastern India than western India, a borderline Tithi can be Kshaya in Mumbai yet visible in Kolkata.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "20.9h \u2013 26.7h", "brandSub": "Kepler Tithi", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

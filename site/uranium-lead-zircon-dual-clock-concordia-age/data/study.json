@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1280,
+    "slug": "uranium-lead-zircon-dual-clock-concordia-age",
+    "title": "Uranium-Lead Zircon Clocks: How Two Independent Isotopes Catch Contamination Over 4.4 Billion Years",
+    "question": "How do geologists prove an Australian zircon crystal is truly 4.40 billion years old — and how does the dual U-Pb Concordia diagram catch leaked lead automatically?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "GLOBAL",
+      "AU",
+      "CA",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Deccan Traps basalt (0.066 Gyr)",
+      "trueAgeGyr": 0.066,
+      "pbLossPct": 0
+    },
+    {
+      "name": "Cambrian explosion (0.54 Gyr)",
+      "trueAgeGyr": 0.54,
+      "pbLossPct": 0
+    },
+    {
+      "name": "Singhbhum craton (3.50 Gyr, pure)",
+      "trueAgeGyr": 3.5,
+      "pbLossPct": 0
+    },
+    {
+      "name": "Singhbhum craton (20% Pb loss)",
+      "trueAgeGyr": 3.5,
+      "pbLossPct": 20
+    },
+    {
+      "name": "Jack Hills zircon (4.40 Gyr, pure)",
+      "trueAgeGyr": 4.4,
+      "pbLossPct": 0
+    },
+    {
+      "name": "Jack Hills zircon (30% Pb loss)",
+      "trueAgeGyr": 4.4,
+      "pbLossPct": 30
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1279,
+    "slug": "al-biruni-mountain-dip-earth-radius-sensitivity",
+    "title": "Al-Biruni's 1020 CE Mountain Method: How a 1-Arcminute Astrolabe Error Swings Earth's Radius by 6%",
+    "question": "How did Al-Biruni measure Earth's radius from a single Punjab hilltop without walking 800 km — and how violently sensitive is his dip-of-horizon formula to tiny sighting errors?",
+    "parent": "IndiaGeoHarness",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "PK",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Nandana exact vacuum (315m)",
+      "hillHeightM": 315,
+      "dipErrArcmin": 0.0,
+      "refractK": 0.0
+    },
+    {
+      "name": "Nandana +1′ astrolabe error",
+      "hillHeightM": 315,
+      "dipErrArcmin": 1.0,
+      "refractK": 0.0
+    },
+    {
+      "name": "Nandana −2′ astrolabe error",
+      "hillHeightM": 315,
+      "dipErrArcmin": -2.0,
+      "refractK": 0.0
+    },
+    {
+      "name": "Nandana + std refraction (k=0.13)",
+      "hillHeightM": 315,
+      "dipErrArcmin": 0.0,
+      "refractK": 0.13
+    },
+    {
+      "name": "High peak 2500m (+1′ err)",
+      "hillHeightM": 2500,
+      "dipErrArcmin": 1.0,
+      "refractK": 0.0
+    },
+    {
+      "name": "Everest 8849m (+1′ err)",
+      "hillHeightM": 8849,
+      "dipErrArcmin": 1.0,
+      "refractK": 0.0
+    }
+  ]
+}

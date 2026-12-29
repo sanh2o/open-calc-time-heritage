@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "num": 1274,
+    "slug": "jantar-mantar-samrat-yantra-shadow-resolution-sec",
+    "title": "Jaipur's Giant 1734 Samrat Yantra: Why Building a 15-Meter Stone Sundial Hit a Penumbra Wall",
+    "question": "Why did Maharaja Sawai Jai Singh II build a 27-meter-tall stone sundial at Jaipur in 1734 — and how could it read solar time to 2 seconds despite a 14 cm blurry shadow edge?",
+    "parent": "PanchangAudit",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pocket brass dial (0.05 m)",
+      "radiusM": 0.05,
+      "latDeg": 26.92,
+      "gradMm": 1.0
+    },
+    {
+      "name": "Garden bronze dial (0.25 m)",
+      "radiusM": 0.25,
+      "latDeg": 26.92,
+      "gradMm": 1.0
+    },
+    {
+      "name": "Jaipur Laghu Samrat (2.9 m)",
+      "radiusM": 2.9,
+      "latDeg": 26.92,
+      "gradMm": 2.0
+    },
+    {
+      "name": "Ujjain Samrat Yantra (4.4 m)",
+      "radiusM": 4.4,
+      "latDeg": 23.17,
+      "gradMm": 2.0
+    },
+    {
+      "name": "Delhi Samrat Yantra (9.1 m)",
+      "radiusM": 9.1,
+      "latDeg": 28.63,
+      "gradMm": 2.0
+    },
+    {
+      "name": "Jaipur Brihat Samrat (15.15 m)",
+      "radiusM": 15.15,
+      "latDeg": 26.92,
+      "gradMm": 2.2
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Stellar Parallax: Why Even Proxima Centauri Shifts Too Little for Tycho Brahe to See</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1277</div>
+  <h1>How Stellar Parallax: Why Even Proxima Centauri Shifts Too Little for Tycho Brahe to See is computed</h1>
+  <p class="thesis">Applies exact small-angle astronomical triangulation p(arcsec) = 1 AU / d(pc) with 1 pc = 3.26156 light-years and 5-sigma precision threshold.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">p″ = 1 / d_pc  |  p_mas = 1000 / d_pc  |  d_max(5σ) = 200 / σ_mas pc</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>ESA Gaia Collaboration (2023), A&amp;A 674:</strong> Gaia Data Release 3 Astrometric Performance.</li><li><strong>Hirshfeld, A. (2001):</strong> Parallax: The Race to Measure the Cosmos.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Gaia&#x27;s 0.02 mas precision applies to bright G &lt; 15 stars; faint G = 20 stars degrade to ~0.5 mas.</li><li>Beyond ~10 kpc, astronomers switch from direct parallax to Cepheid variables and Type Ia supernovae (the cosmic distance ladder).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "d = 1 / p\u2033 pc", "brandSub": "Stellar Parallax", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

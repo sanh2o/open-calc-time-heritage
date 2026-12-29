@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1276,
+    "slug": "panchang-tithi-elliptical-orbit-duration-swing",
+    "title": "Why Indian Panchang Tithis Swing From 21 to 27 Hours: Kepler's Second Law in Festival Dates",
+    "question": "Why are Hindu lunar festival dates occasionally skipped (Kshaya Tithi) or repeated over two consecutive days (Vriddhi Tithi) on the calendar?",
+    "parent": "PanchangAudit",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "IN",
+      "NP",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Perigee + July Aphelion (fastest)",
+      "moonAnomDeg": 0,
+      "earthAnomDeg": 180,
+      "tithiStepDeg": 12.0
+    },
+    {
+      "name": "Perigee + Jan Perihelion",
+      "moonAnomDeg": 0,
+      "earthAnomDeg": 0,
+      "tithiStepDeg": 12.0
+    },
+    {
+      "name": "Mean circular orbit (90°)",
+      "moonAnomDeg": 90,
+      "earthAnomDeg": 90,
+      "tithiStepDeg": 12.0
+    },
+    {
+      "name": "Apogee + July Aphelion",
+      "moonAnomDeg": 180,
+      "earthAnomDeg": 180,
+      "tithiStepDeg": 12.0
+    },
+    {
+      "name": "Apogee + Jan Perihelion (slowest)",
+      "moonAnomDeg": 180,
+      "earthAnomDeg": 0,
+      "tithiStepDeg": 12.0
+    },
+    {
+      "name": "Nakshatra (13.33°) at Apogee",
+      "moonAnomDeg": 180,
+      "earthAnomDeg": 90,
+      "tithiStepDeg": 13.333
+    }
+  ]
+}

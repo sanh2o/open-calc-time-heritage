@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "num": 1272,
+    "slug": "planetary-synodic-opposition-launch-window-clock",
+    "title": "Planetary Launch Windows: Why Mars Aligns Every 780 Days While Distant Saturn Aligns Every Year",
+    "question": "Why do Mars missions wait 26 agonizing months between launch windows, whereas giant planets 10× farther away line up with Earth nearly once a year?",
+    "parent": "ScienceLedger",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Earth → Mercury (88 d)",
+      "p1Days": 365.256,
+      "p2Days": 87.97
+    },
+    {
+      "name": "Earth → Venus (225 d)",
+      "p1Days": 365.256,
+      "p2Days": 224.7
+    },
+    {
+      "name": "Earth → Mars (687 d)",
+      "p1Days": 365.256,
+      "p2Days": 686.98
+    },
+    {
+      "name": "Earth → Ceres (1680 d)",
+      "p1Days": 365.256,
+      "p2Days": 1680.0
+    },
+    {
+      "name": "Earth → Jupiter (4333 d)",
+      "p1Days": 365.256,
+      "p2Days": 4332.59
+    },
+    {
+      "name": "Earth → Saturn (10759 d)",
+      "p1Days": 365.256,
+      "p2Days": 10759.22
+    }
+  ]
+}

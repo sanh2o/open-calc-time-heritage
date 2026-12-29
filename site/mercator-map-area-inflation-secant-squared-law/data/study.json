@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "num": 1275,
+    "slug": "mercator-map-area-inflation-secant-squared-law",
+    "title": "The Mercator Projection Illusion: How sec²(φ) Inflates Greenland 10.5× While Leaving India True",
+    "question": "Why does Greenland (2.17M km²) look nearly as huge as Africa (30.4M km²) on classroom and web maps — and how fast does conformal area inflation explode near the poles?",
+    "parent": "IndiaGeoHarness",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "CA",
+      "NO",
+      "KE"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Africa / Kenya (0°)",
+      "latDeg": 0,
+      "trueAreaMkm2": 30.37
+    },
+    {
+      "name": "India (21°N)",
+      "latDeg": 21,
+      "trueAreaMkm2": 3.29
+    },
+    {
+      "name": "Contiguous US (39°N)",
+      "latDeg": 39,
+      "trueAreaMkm2": 8.08
+    },
+    {
+      "name": "United Kingdom (55°N)",
+      "latDeg": 55,
+      "trueAreaMkm2": 0.24
+    },
+    {
+      "name": "Russia (62°N)",
+      "latDeg": 62,
+      "trueAreaMkm2": 17.1
+    },
+    {
+      "name": "Greenland (72°N)",
+      "latDeg": 72,
+      "trueAreaMkm2": 2.17
+    }
+  ]
+}

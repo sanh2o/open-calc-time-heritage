@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Planetary Launch Windows: Why Mars Aligns Every 780 Days While Distant Saturn Aligns Every Year</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1272</div>
+  <h1>How Planetary Launch Windows: Why Mars Aligns Every 780 Days While Distant Saturn Aligns Every Year is computed</h1>
+  <p class="thesis">Applies Copernicus&#x27;s circular synodic beat-period equation S = 1 / |1/P₁ − 1/P₂| using NASA planetary sidereal orbital periods.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">1/S = |1/P₁ − 1/P₂|  |  S = P₁·P₂ / |P₁ − P₂|  |  Δω = 360° / S per day</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>NASA Planetary Fact Sheet (2024):</strong> Sidereal and Synodic Orbital Periods of Solar System Planets.</li><li><strong>Copernicus, N. (1543):</strong> De revolutionibus orbium coelestium, Book V.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Mars&#x27;s orbital eccentricity (e = 0.093) shifts actual opposition intervals by ±15 days and changes minimum Earth-Mars distance from 56 M km to 101 M km across a 15-year perihelic cycle.</li><li>Assumes coplanar direct transfer; gravity-assist trajectories can open extra non-Hohmann windows.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "1/S = |1/P\u2081\u22121/P\u2082|", "brandSub": "Synodic Cycle", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (90)",
-  "count": 90,
+  "title": "Time, Calendars & Heritage Studies (100)",
+  "count": 100,
   "studies": [
     {
       "num": 175,
@@ -2270,6 +2270,275 @@
         "IN"
       ],
       "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1271,
+      "slug": "lunar-nodal-18-6-year-king-tide-flood-amplifier",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "The 18.6-Year Lunar Nodal Cycle: Why Coastal High-Tide Flooding Will Jump 4× in the 2030s",
+      "question": "How does the Moon's slow 18.6-year orbital wobble temporarily mask sea-level rise for a decade — then suddenly unleash a burst of sunny-day coastal floods?",
+      "hook": "The Moon's 5.14° tilted orbit precesses every 18.61 years, modulating semi-diurnal M2 tides",
+      "key_stat": "The Moon's 5.14° tilted orbit precesses every 18.61 years, modulating semi-diurnal M2 tides by ±3.7%. On a 200 cm tide coast with 5 mm/yr sea-level rise, the 2025 lunar trough (−7.4 cm) masks flooding at ~1.6 days/yr — before swinging to the 2034 peak (+7.4 cm + 4.7 cm SLR), multiplying flood days 5.1× to 8.1 days/yr!",
+      "blurb": "NASA lunar-nodal precession and coastal flood-exceedance calculator combining the 18.61-year ±3.7% M2 tidal wobble with sea-level rise and seawall freeboard.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "NL",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1272,
+      "slug": "planetary-synodic-opposition-launch-window-clock",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Planetary Launch Windows: Why Mars Aligns Every 780 Days While Distant Saturn Aligns Every Year",
+      "question": "Why do Mars missions wait 26 agonizing months between launch windows, whereas giant planets 10× farther away line up with Earth nearly once a year?",
+      "hook": "Synodic opposition happens whenever inner Earth laps an outer planet (1/S = |1/P₁ − 1/P₂|)",
+      "key_stat": "Synodic opposition happens whenever inner Earth laps an outer planet (1/S = |1/P₁ − 1/P₂|). Because Mars races at over half Earth's angular speed, Earth needs 780 days (2.14 years!) to lap it — whereas slow Saturn barely moves 12°/year, so Earth laps it every 378 days!",
+      "blurb": "Copernican synodic-period calculator computing planetary opposition and launch-window intervals, windows per decade, and relative angular catch-up speed.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU",
+        "JP"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1273,
+      "slug": "solstice-daylight-twilight-duration-latitude-law",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Solstice Daylight & Twilight Physics: Why Singapore Swings 9 Minutes While London Swings 9 Hours",
+      "question": "How does Earth's 23.44° axial tilt shape summer daylength and twilight duration from the Equator to the Arctic Circle?",
+      "hook": "Spherical trigonometry (cos H₀ = −tan φ · tan δ) explains why equatorial Singapore (1.3°N)",
+      "key_stat": "Spherical trigonometry (cos H₀ = −tan φ · tan δ) explains why equatorial Singapore (1.3°N) sees barely 9 minutes of seasonal daylength swing and abrupt 21-minute twilight, Delhi (28.6°N) swings 3.7 hours, London (51.5°N) swings 8.8 hours, and Tromsø (69.6°N) flips between 24-hour Midnight Sun and 24-hour Polar Night!",
+      "blurb": "Exact spherical-astronomy sunrise, solstice daylength, seasonal swing, and civil/nautical/astronomical twilight duration calculator across latitude and solar declination.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "SG",
+        "GB",
+        "NO"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1274,
+      "slug": "jantar-mantar-samrat-yantra-shadow-resolution-sec",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Jaipur's Giant 1734 Samrat Yantra: Why Building a 15-Meter Stone Sundial Hit a Penumbra Wall",
+      "question": "Why did Maharaja Sawai Jai Singh II build a 27-meter-tall stone sundial at Jaipur in 1734 — and how could it read solar time to 2 seconds despite a 14 cm blurry shadow edge?",
+      "hook": "An equatorial sundial's shadow sweeps at 4.36 mm/min per meter of quadrant radius. Scaling",
+      "key_stat": "An equatorial sundial's shadow sweeps at 4.36 mm/min per meter of quadrant radius. Scaling Jaipur's Brihat Samrat Yantra to a massive 15.15 m marble radius accelerated the shadow to 66.1 mm/min (1.10 mm/second!), making 2-second engravings 2.2 mm wide — even though the Sun's 0.53° disk casts a 141 mm fuzzy penumbra!",
+      "blurb": "Optical shadow-mechanics calculator for Sawai Jai Singh's Jantar Mantar Samrat Yantras computing shadow sweep velocity, time per graduation, and solar penumbra blur width.",
+      "parent": "PanchangAudit",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1275,
+      "slug": "mercator-map-area-inflation-secant-squared-law",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "The Mercator Projection Illusion: How sec²(φ) Inflates Greenland 10.5× While Leaving India True",
+      "question": "Why does Greenland (2.17M km²) look nearly as huge as Africa (30.4M km²) on classroom and web maps — and how fast does conformal area inflation explode near the poles?",
+      "hook": "To keep compass bearings straight (conformal), Mercator stretches east-west longitudes by",
+      "key_stat": "To keep compass bearings straight (conformal), Mercator stretches east-west longitudes by sec(φ) AND north-south latitudes by sec(φ) — inflating map AREA by sec²(φ)! Equator Kenya stays 1.00× and India (21°N) just 1.15×, yet UK (55°N) bloats 3.04×, Russia (62°N) 4.54×, and Greenland (72°N) an astonishing 10.5×!",
+      "blurb": "Geodesic conformal map-projection calculator quantifying Mercator linear stretch sec(φ), area inflation sec²(φ), and apparent vs. true landmass size across latitudes.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "CA",
+        "NO",
+        "KE"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1276,
+      "slug": "panchang-tithi-elliptical-orbit-duration-swing",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Why Indian Panchang Tithis Swing From 21 to 27 Hours: Kepler's Second Law in Festival Dates",
+      "question": "Why are Hindu lunar festival dates occasionally skipped (Kshaya Tithi) or repeated over two consecutive days (Vriddhi Tithi) on the calendar?",
+      "hook": "Each Panchang Tithi marks an exact 12° Moon-Sun angular separation (mean = 23.62 hr)",
+      "key_stat": "Each Panchang Tithi marks an exact 12° Moon-Sun angular separation (mean = 23.62 hr). Because the Moon's orbit is elliptical (e = 0.0549), Kepler's 2nd Law accelerates it 25% faster at perigee than apogee — swinging pure 2-body Tithi duration from 20.9 hours (easily skipped between two sunrises!) to 26.7 hours (spanning two sunrises!)",
+      "blurb": "Keplerian angular-momentum calculator explaining Panchang Tithi and Nakshatra duration swings, Kshaya skipped days, and Vriddhi repeated festival dates.",
+      "parent": "PanchangAudit",
+      "places": [
+        "IN",
+        "NP",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1277,
+      "slug": "stellar-parallax-parsec-arcsecond-distance-wall",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Stellar Parallax: Why Even Proxima Centauri Shifts Too Little for Tycho Brahe to See",
+      "question": "If Earth swings 300 million km side-to-side around the Sun every six months, why did ancient astronomers see ZERO star shift — and how far can ESA's Gaia triangulate?",
+      "hook": "One parsec is the distance where a star wobbles by 1 arcsecond (1/1860th of the Moon's",
+      "key_stat": "One parsec is the distance where a star wobbles by 1 arcsecond (1/1860th of the Moon's width!). Even our closest star Proxima Centauri (1.30 pc) shifts just 0.77″ — 78× smaller than Tycho Brahe's 60″ naked-eye wall! ESA's Gaia satellite (0.02 mas precision) expanded direct geometric triangulation 100,000× — clear across the Milky Way's 8,200 pc core!",
+      "blurb": "Trigonometric stellar parallax calculator computing parallax angle (mas), light-years, detection signal-to-noise ratio, and 5-sigma triangulation horizon from Tycho Brahe to Gaia.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1278,
+      "slug": "ancient-polispastos-pulley-friction-ceiling",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Roman Polispastos Cranes: Why Adding Pulleys Hits a Hard Rope-Friction Ceiling",
+      "question": "If a textbook says 10 pulley sheaves multiply lifting force by 10×, why did Roman Vitruvian cranes stop at 5 pulleys — and what hard ceiling stops wooden blocks?",
+      "hook": "Each hemp-rope bend over a dry wooden sheave loses ~15% of tension to axle friction and",
+      "key_stat": "Each hemp-rope bend over a dry wooden sheave loses ~15% of tension to axle friction and rope stiffness (η = 0.85). By the compound hoist series AMA = η(1−η^N)/(1−η), a Roman pentaspastos (5 sheaves) delivers 3.15× (not 5×!), and adding sheaves to infinity can NEVER exceed 5.67× — wasting >50% of crew sweat past 8 sheaves!",
+      "blurb": "Compound block-and-tackle friction calculator modeling Roman trispastos, pentaspastos, medieval treadwheel cranes, and modern ball-bearing hoists.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "EG",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1279,
+      "slug": "al-biruni-mountain-dip-earth-radius-sensitivity",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Al-Biruni's 1020 CE Mountain Method: How a 1-Arcminute Astrolabe Error Swings Earth's Radius by 6%",
+      "question": "How did Al-Biruni measure Earth's radius from a single Punjab hilltop without walking 800 km — and how violently sensitive is his dip-of-horizon formula to tiny sighting errors?",
+      "hook": "Standing atop Nandana hill (~315 m = 652 cubits), Al-Biruni sighted the flat horizon",
+      "key_stat": "Standing atop Nandana hill (~315 m = 652 cubits), Al-Biruni sighted the flat horizon dipping just 34′ below level! Because R ≈ 2h/θ², a tiny +1′ astrolabe error shrinks his estimated Earth radius by −5.6% (to 6,014 km), while Earth's atmospheric refraction (k = 0.13) bends light downward and inflates a naive vacuum calculation by +14.9%!",
+      "blurb": "Geodesic error-sensitivity calculator for Al-Biruni's 1020 CE dip-of-horizon Earth-radius measurement across hill height, astrolabe angle error, and atmospheric refraction.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "PK",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1280,
+      "slug": "uranium-lead-zircon-dual-clock-concordia-age",
+      "chunk": 118,
+      "section": "DD",
+      "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+      "title": "Uranium-Lead Zircon Clocks: How Two Independent Isotopes Catch Contamination Over 4.4 Billion Years",
+      "question": "How do geologists prove an Australian zircon crystal is truly 4.40 billion years old — and how does the dual U-Pb Concordia diagram catch leaked lead automatically?",
+      "hook": "Zircon locks two independent uranium clocks inside the same crystal: ²³⁸U→²⁰⁶Pb (t½ = 4.47",
+      "key_stat": "Zircon locks two independent uranium clocks inside the same crystal: ²³⁸U→²⁰⁶Pb (t½ = 4.47 Gyr) and ²³⁵U→²⁰⁷Pb (t½ = 0.70 Gyr). An undisturbed 4.40 Gyr grain reads exact 4.40 Gyr on BOTH clocks; losing 30% lead splits them to 3.36 Gyr vs 4.04 Gyr (a 17% discordance alarm!), while the ²⁰⁷Pb/²⁰⁶Pb ratio stays completely immune!",
+      "blurb": "Wetherill U-Pb Concordia dual-decay geochronology calculator computing ²⁰⁶Pb/²³⁸U age, ²⁰⁷Pb/²³⁵U age, metamorphic lead-loss discordance, and immune Pb-Pb ratio.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "AU",
+        "CA",
+        "IN"
+      ],
+      "tone": "slate",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

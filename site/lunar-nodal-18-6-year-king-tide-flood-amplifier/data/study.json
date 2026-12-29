@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "num": 1271,
+    "slug": "lunar-nodal-18-6-year-king-tide-flood-amplifier",
+    "title": "The 18.6-Year Lunar Nodal Cycle: Why Coastal High-Tide Flooding Will Jump 4× in the 2030s",
+    "question": "How does the Moon's slow 18.6-year orbital wobble temporarily mask sea-level rise for a decade — then suddenly unleash a burst of sunny-day coastal floods?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "NL",
+      "AU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2025 lunar trough (200cm tide)",
+      "meanTideCm": 200,
+      "slrMmYr": 5.0,
+      "yearsAhead": 0,
+      "freeboardCm": 35
+    },
+    {
+      "name": "2030 neutral phase (200cm)",
+      "meanTideCm": 200,
+      "slrMmYr": 5.0,
+      "yearsAhead": 4.65,
+      "freeboardCm": 35
+    },
+    {
+      "name": "2034 lunar peak (200cm tide)",
+      "meanTideCm": 200,
+      "slrMmYr": 5.0,
+      "yearsAhead": 9.3,
+      "freeboardCm": 35
+    },
+    {
+      "name": "2034 Miami small tide (50cm)",
+      "meanTideCm": 50,
+      "slrMmYr": 6.0,
+      "yearsAhead": 9.3,
+      "freeboardCm": 25
+    },
+    {
+      "name": "2034 Mumbai/macro (250cm)",
+      "meanTideCm": 250,
+      "slrMmYr": 4.5,
+      "yearsAhead": 9.3,
+      "freeboardCm": 35
+    },
+    {
+      "name": "2043 next trough (200cm)",
+      "meanTideCm": 200,
+      "slrMmYr": 5.0,
+      "yearsAhead": 18.6,
+      "freeboardCm": 35
+    }
+  ]
+}

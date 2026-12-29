@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1278,
+    "slug": "ancient-polispastos-pulley-friction-ceiling",
+    "title": "Roman Polispastos Cranes: Why Adding Pulleys Hits a Hard Rope-Friction Ceiling",
+    "question": "If a textbook says 10 pulley sheaves multiply lifting force by 10×, why did Roman Vitruvian cranes stop at 5 pulleys — and what hard ceiling stops wooden blocks?",
+    "parent": "KnowledgeAtlas",
+    "section": "DD",
+    "section_name": "Time, Astronomy, Geodesy & Ancient Engineering IV",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "EG",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single whip pulley (N=1, 85%)",
+      "sheaves": 1,
+      "sheaveEffPct": 85,
+      "loadKg": 1000
+    },
+    {
+      "name": "Roman trispastos (N=3, 85%)",
+      "sheaves": 3,
+      "sheaveEffPct": 85,
+      "loadKg": 1000
+    },
+    {
+      "name": "Roman pentaspastos (N=5, 85%)",
+      "sheaves": 5,
+      "sheaveEffPct": 85,
+      "loadKg": 1000
+    },
+    {
+      "name": "Over-rigged wood (N=10, 85%)",
+      "sheaves": 10,
+      "sheaveEffPct": 85,
+      "loadKg": 1000
+    },
+    {
+      "name": "Greased bronze ship (N=6, 90%)",
+      "sheaves": 6,
+      "sheaveEffPct": 90,
+      "loadKg": 1000
+    },
+    {
+      "name": "Modern ball-bearing (N=8, 97%)",
+      "sheaves": 8,
+      "sheaveEffPct": 97,
+      "loadKg": 1000
+    }
+  ]
+}
