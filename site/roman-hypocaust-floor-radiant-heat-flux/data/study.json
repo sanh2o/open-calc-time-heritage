@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "num": 1158,
+    "slug": "roman-hypocaust-floor-radiant-heat-flux",
+    "title": "Roman Hypocaust Bathhouses: Underfloor Radiant Heat & Firewood Burn",
+    "question": "How many tons of dry oak firewood did a Roman caldarium bathhouse burn each day to keep 150 m² of thick brick floors steaming at 40°C?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "EU",
+      "GB",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Villa tepidarium (40 m²)",
+      "areaM2": 40,
+      "flueC": 65,
+      "floorC": 32,
+      "slabCm": 22
+    },
+    {
+      "name": "Fort bath caldarium (100 m²)",
+      "areaM2": 100,
+      "flueC": 90,
+      "floorC": 40,
+      "slabCm": 25
+    },
+    {
+      "name": "Town caldarium (150 m²)",
+      "areaM2": 150,
+      "flueC": 95,
+      "floorC": 40,
+      "slabCm": 25
+    },
+    {
+      "name": "Thin tile floor (12 cm)",
+      "areaM2": 100,
+      "flueC": 75,
+      "floorC": 40,
+      "slabCm": 12
+    },
+    {
+      "name": "Imperial hot hall (600 m²)",
+      "areaM2": 600,
+      "flueC": 105,
+      "floorC": 42,
+      "slabCm": 28
+    },
+    {
+      "name": "Overheated sauna (130°C flue)",
+      "areaM2": 80,
+      "flueC": 130,
+      "floorC": 48,
+      "slabCm": 25
+    }
+  ]
+}

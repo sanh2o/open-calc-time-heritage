@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Roman Hypocaust Bathhouses: Underfloor Radiant Heat &amp; Firewood Burn</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1158</div>
+  <h1>How Roman Hypocaust Bathhouses: Underfloor Radiant Heat &amp; Firewood Burn is computed</h1>
+  <p class="thesis">Steady-state 1D Fourier slab conduction across Roman brick-concrete (k = 1.10 W/m·K) converted to dry oak mass at 4.2 kWh/kg and 45% furnace capture.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">q = k · (T_flue − T_floor) / L  |  Wood (kg/d) = (q·A·24) / (4200 · 0.45)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Yegül, F. (2010); Rook, T. (1978), Britannia:</strong> The Development and Operation of Roman Hypocausted Baths.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Excludes additional boiler fuel required to heat hot-plunge bathwater pools.</li><li>Assumes uniform sub-floor flue temperature; real flues cooled sharply away from the praefurnium furnace.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Hypocaust", "brandSub": "Roman Radiant", "repo": "https://github.com/sanh2o/open-calc-time-heritage", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

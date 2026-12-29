@@ -1,0 +1,7 @@
+name,base,maxDenom,cleanCount,cleanShare,divisors,firstFail
+"Binary (base 2)",2,30,4,0.13793103448275862,2,3
+"Octal (base 8)",8,30,4,0.13793103448275862,4,3
+"Decimal (base 10)",10,30,8,0.27586206896551724,4,3
+"Duodecimal (base 12)",12,30,11,0.3793103448275862,6,5
+"Babylonian (base 60)",60,30,17,0.5862068965517241,12,7
+"Base-210 (2·3·5·7)",210,30,21,0.7241379310344828,16,11

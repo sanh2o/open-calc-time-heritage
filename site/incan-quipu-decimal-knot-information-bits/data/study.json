@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "num": 1159,
+    "slug": "incan-quipu-decimal-knot-information-bits",
+    "title": "Incan Quipu Information Density: How Many Kilobytes Fit on Knotted Strings?",
+    "question": "Without ink, paper, or an alphabet, how much numerical and categorical data could a single Incan khipukamayuq encode on one bundle of cotton cords?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "PE",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small village tally (20 cords)",
+      "cords": 20,
+      "digits": 3,
+      "colors": 8,
+      "hasSpinBits": 1
+    },
+    {
+      "name": "Tribute ledger (100 cords)",
+      "cords": 100,
+      "digits": 4,
+      "colors": 16,
+      "hasSpinBits": 1
+    },
+    {
+      "name": "Provincial census (500 cords)",
+      "cords": 500,
+      "digits": 5,
+      "colors": 24,
+      "hasSpinBits": 1
+    },
+    {
+      "name": "Largest surviving (~1,500)",
+      "cords": 1500,
+      "digits": 5,
+      "colors": 32,
+      "hasSpinBits": 1
+    },
+    {
+      "name": "Calendar quipu (365 cords)",
+      "cords": 365,
+      "digits": 3,
+      "colors": 12,
+      "hasSpinBits": 1
+    },
+    {
+      "name": "Numeric-only (no color)",
+      "cords": 500,
+      "digits": 4,
+      "colors": 1,
+      "hasSpinBits": 0
+    }
+  ]
+}

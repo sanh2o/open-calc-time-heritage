@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "num": 1154,
+    "slug": "archimedes-burning-mirror-parabolic-flux",
+    "title": "Archimedes' Burning Mirrors: How Many Bronze Shields to Ignite a Roman Ship?",
+    "question": "Could soldiers holding polished bronze shields on Syracuse's walls actually set Roman oak warships ablaze at 50 meters?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10 bronze shields @ 50m",
+      "mirrors": 10,
+      "distM": 50,
+      "mirrorM": 1.0,
+      "reflPct": 65
+    },
+    {
+      "name": "40 bronze shields @ 50m",
+      "mirrors": 40,
+      "distM": 50,
+      "mirrorM": 1.0,
+      "reflPct": 65
+    },
+    {
+      "name": "70 bronze shields @ 50m",
+      "mirrors": 70,
+      "distM": 50,
+      "mirrorM": 1.0,
+      "reflPct": 65
+    },
+    {
+      "name": "50 bronze @ close 25m",
+      "mirrors": 50,
+      "distM": 25,
+      "mirrorM": 1.0,
+      "reflPct": 65
+    },
+    {
+      "name": "MIT 2005 (127 glass @ 30m)",
+      "mirrors": 127,
+      "distM": 30,
+      "mirrorM": 0.3,
+      "reflPct": 85
+    },
+    {
+      "name": "Long range 100m (70 br.)",
+      "mirrors": 70,
+      "distM": 100,
+      "mirrorM": 1.0,
+      "reflPct": 65
+    }
+  ]
+}

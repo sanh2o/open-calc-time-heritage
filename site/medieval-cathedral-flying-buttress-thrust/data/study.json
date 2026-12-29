@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1156,
+    "slug": "medieval-cathedral-flying-buttress-thrust",
+    "title": "Gothic Flying Buttresses: Why Pointed Arches Cut Outward Wall Thrust in Half",
+    "question": "How did medieval master masons replace thick Romanesque fortress walls with towering 40-meter stained-glass walls without the stone roof pushing them outward?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "EU",
+      "FR",
+      "GB",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Shallow Romanesque (f=4.5m)",
+      "spanM": 14,
+      "riseM": 4.5,
+      "vaultTons": 120,
+      "wallH": 20
+    },
+    {
+      "name": "Semicircular arch (f=7.0m)",
+      "spanM": 14,
+      "riseM": 7.0,
+      "vaultTons": 120,
+      "wallH": 24
+    },
+    {
+      "name": "Notre-Dame Paris (f=9.5m)",
+      "spanM": 13,
+      "riseM": 9.5,
+      "vaultTons": 110,
+      "wallH": 33
+    },
+    {
+      "name": "Chartres Nave (f=11.0m)",
+      "spanM": 16.4,
+      "riseM": 11.0,
+      "vaultTons": 150,
+      "wallH": 37
+    },
+    {
+      "name": "Beauvais peak (f=13.0m)",
+      "spanM": 15.5,
+      "riseM": 13.0,
+      "vaultTons": 160,
+      "wallH": 48
+    },
+    {
+      "name": "Compact chapel (f=5.0m)",
+      "spanM": 8,
+      "riseM": 5.0,
+      "vaultTons": 45,
+      "wallH": 14
+    }
+  ]
+}

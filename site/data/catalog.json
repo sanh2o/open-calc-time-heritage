@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (80)",
-  "count": 80,
+  "title": "Time, Calendars & Heritage Studies (90)",
+  "count": 90,
   "studies": [
     {
       "num": 175,
@@ -2011,6 +2011,267 @@
       "tone": "sage",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1151,
+      "slug": "heron-aeolipile-steam-reaction-torque-rpm",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Hero's 1st-Century Aeolipile: Why Ancient Steam Stayed a Temple Curiosity",
+      "question": "If Hero of Alexandria built a working steam reaction turbine in 60 CE, how much mechanical shaft power did his spinning copper sphere actually produce?",
+      "hook": "At low boiler gauge pressure (~0.3 bar) through two 3 mm copper nozzles on a 10 cm sphere",
+      "key_stat": "At low boiler gauge pressure (~0.3 bar) through two 3 mm copper nozzles on a 10 cm sphere, Hero's aeolipile spins fast (~1,200 RPM) yet delivers only ~8–15 watts of shaft power at <1% thermal efficiency — ~50× weaker than a single ox!",
+      "blurb": "Reaction-jet physics calculator for Hero's Alexandrian aeolipile modeling boiler pressure, nozzle area, jet thrust, torque, and thermal efficiency.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1152,
+      "slug": "medieval-waterwheel-overshot-vs-undershot",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Overshot vs. Undershot Waterwheels: Why Gravity Buckets Tripled Medieval Power",
+      "question": "Why did John Smeaton's 1759 experiments prove that pouring river water onto the TOP of a wooden wheel harvests 3× more power than dipping paddles into the stream?",
+      "hook": "An undershot paddle wheel relies on flat-plate impulse impact (~22–28% efficiency), wasting",
+      "key_stat": "An undershot paddle wheel relies on flat-plate impulse impact (~22–28% efficiency), wasting 3/4 of the river's energy in splash! Channeling the same 0.5 m³/s stream over a 4 m overshot gravity wheel lifts efficiency to 75% — jumping output from 4.9 kW to 14.7 kW (20 horsepower)!",
+      "blurb": "Historical hydraulics calculator comparing Vitruvian undershot, Poncelet curved-blade, breastshot, and overshot gravity waterwheels.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "GB",
+        "CN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1153,
+      "slug": "indian-vighati-ghati-60-base-time-division",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Ancient Indian Sexagesimal Time: Converting Ghati, Pala & Prana to SI Seconds",
+      "question": "How does classical Indian astronomy divide a full day into 60 Ghatis, 3,600 Palas, and 21,600 Pranas — and how neatly do they match human breathing and Earth's rotation?",
+      "hook": "1 solar day = 60 Ghati (24 min each) = 3,600 Vighati/Pala (24 s) = 21,600 Prana (exact",
+      "key_stat": "1 solar day = 60 Ghati (24 min each) = 3,600 Vighati/Pala (24 s) = 21,600 Prana (exact 4.000 seconds!) — matching BOTH a calm human breath (~15 breaths/min) AND exact 1 arcminute of Earth's 360° × 60′ = 21,600′ rotation!",
+      "blurb": "Exact Surya Siddhanta sexagesimal time converter translating modern hours/minutes/seconds into Muhurta, Ghati, Pala, Prana, and Earth rotation arcminutes.",
+      "parent": "PanchangAudit",
+      "places": [
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1154,
+      "slug": "archimedes-burning-mirror-parabolic-flux",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Archimedes' Burning Mirrors: How Many Bronze Shields to Ignite a Roman Ship?",
+      "question": "Could soldiers holding polished bronze shields on Syracuse's walls actually set Roman oak warships ablaze at 50 meters?",
+      "hook": "Because the Sun spans a 0.53° angular disk, even a flat 1 m mirror at 50 m casts a 1.46 m",
+      "key_stat": "Because the Sun spans a 0.53° angular disk, even a flat 1 m mirror at 50 m casts a 1.46 m spot (diluting sunlight!). Igniting dry pine/oak (~15 kW/m²) with 65%-reflective bronze shields takes ~48–60 perfectly aimed shields simultaneously — feasible on a stationary ship, brutal on a rolling sea!",
+      "blurb": "Solar optics flux-concentration calculator modeling Sun angular diameter (9.3 mrad), shield count, bronze reflectivity, and wood ignition threshold.",
+      "parent": "ANS",
+      "places": [
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1155,
+      "slug": "roman-mile-mille-passus-vs-english-mile",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Ancient Route Metrology: Roman Mille Passus, Chinese Li & Greek Stadion",
+      "question": "Why is an English statute mile 1,609 m while a Roman legion's 'mille passus' (1,000 double-paces) was 1,480 m — and how far did ancient armies actually march in a day?",
+      "hook": "A Roman mille passus = 1,000 double-steps (5,000 pedes = 1,480 m), 8% shorter than the 1593",
+      "key_stat": "A Roman mille passus = 1,000 double-steps (5,000 pedes = 1,480 m), 8% shorter than the 1593 English statute mile (1,609 m, stretched to fit 8 furlongs!). A legion's 20-Roman-mile standard march equaled 29.6 km — almost identical to 60 Tang-era Chinese li!",
+      "blurb": "Historical distance unit converter translating kilometers into Roman miles, English miles, nautical miles, Chinese li, Greek stadia, and Roman marching days.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "CN",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1156,
+      "slug": "medieval-cathedral-flying-buttress-thrust",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Gothic Flying Buttresses: Why Pointed Arches Cut Outward Wall Thrust in Half",
+      "question": "How did medieval master masons replace thick Romanesque fortress walls with towering 40-meter stained-glass walls without the stone roof pushing them outward?",
+      "hook": "Horizontal arch thrust scales inversely with rise: H = W·L / (8·f)! Raising a 15 m nave",
+      "key_stat": "Horizontal arch thrust scales inversely with rise: H = W·L / (8·f)! Raising a 15 m nave vault from a shallow semicircular arch (rise 5 m) to a steep Gothic pointed arch (rise 11 m) slices outward thrust by 55% — letting exterior flying buttresses catch the rest!",
+      "blurb": "Masonry vault static-thrust calculator comparing Romanesque vs. Gothic pointed arches and sizing required buttress stone weight.",
+      "parent": "ANS",
+      "places": [
+        "EU",
+        "FR",
+        "GB",
+        "GLOBAL"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1157,
+      "slug": "ancient-babylonian-sexagesimal-regular-recip",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Why Babylon Picked Base-60: Counting Clean Terminating Fractions",
+      "question": "Why do we still use 60 minutes, 60 seconds, and 360 degrees 4,000 years after Babylon fell — what makes base-60 mathematically superior to base-10?",
+      "hook": "A fraction 1/k terminates cleanly in base B iff k's prime factors all divide B! Among",
+      "key_stat": "A fraction 1/k terminates cleanly in base B iff k's prime factors all divide B! Among denominators 2..20, base-10 terminates only 7 (36.8% — stalling on 1/3, 1/6, 1/12!), whereas base-60 terminates 13 (68.4%!) — nearly DOUBLE the clean fractions, which is why Babylonian clay tablets replaced division with multiplication by regular reciprocals!",
+      "blurb": "Number-theory base comparator counting exact terminating unit fractions (1/2..1/N) and clean divisor counts across base-2, 10, 12, 60, and 360.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1158,
+      "slug": "roman-hypocaust-floor-radiant-heat-flux",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Roman Hypocaust Bathhouses: Underfloor Radiant Heat & Firewood Burn",
+      "question": "How many tons of dry oak firewood did a Roman caldarium bathhouse burn each day to keep 150 m² of thick brick floors steaming at 40°C?",
+      "hook": "Conducting heat through 25 cm of suspended Roman concrete (suspensura) requires flue gases",
+      "key_stat": "Conducting heat through 25 cm of suspended Roman concrete (suspensura) requires flue gases near 95°C to keep the bath tile at 40°C (~240 W/m²)! For a 150 m² caldarium at 45% furnace efficiency, that demands ~440 kg of dry oak EVERY SINGLE DAY!",
+      "blurb": "Fourier steady-state conduction calculator for Roman hypocaust underfloor heating modeling slab thickness, flue temperature, floor flux, and daily firewood.",
+      "parent": "ANS",
+      "places": [
+        "EU",
+        "GB",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1159,
+      "slug": "incan-quipu-decimal-knot-information-bits",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Incan Quipu Information Density: How Many Kilobytes Fit on Knotted Strings?",
+      "question": "Without ink, paper, or an alphabet, how much numerical and categorical data could a single Incan khipukamayuq encode on one bundle of cotton cords?",
+      "hook": "Each pendant cord encodes up to a 5-digit decimal number (~16.6 bits) PLUS ply spin (S/Z: 1",
+      "key_stat": "Each pendant cord encodes up to a 5-digit decimal number (~16.6 bits) PLUS ply spin (S/Z: 1 bit), attachment rect/verso (1 bit), and ~24 color/mottle patterns (~4.6 bits) = ~23.2 bits/cord! A grand 500-cord imperial census quipu packed ~1.45 KB of structured database!",
+      "blurb": "Information-theory bit-capacity calculator for Incan knotted khipu archives modeling decimal tiers, color palettes, spin polarity, and cord count.",
+      "parent": "ANS",
+      "places": [
+        "PE",
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1160,
+      "slug": "astrolabe-stereographic-projection-altitude",
+      "chunk": 106,
+      "section": "CR",
+      "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+      "title": "Planispheric Astrolabe Geometry: Why Stereographic Projection Keeps Circles Round",
+      "question": "How did Hipparchus and medieval Islamic & Indian astronomers compress the entire rotating 3D celestial sphere onto a flat brass pocket disk?",
+      "hook": "Projecting from the South Celestial Pole onto the Equatorial plane maps every star at",
+      "key_stat": "Projecting from the South Celestial Pole onto the Equatorial plane maps every star at declination δ to radius r = R_eq · tan((90° − δ)/2)! The Celestial Equator sits at 1.00·R, Tropic of Cancer (+23.4°) shrinks to 0.656·R, and Tropic of Capricorn (−23.4°) expands to 1.524·R (the brass rim)!",
+      "blurb": "Exact stereographic projection radius calculator for planispheric astrolabe plates, tropics, and ecliptic star positions.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",

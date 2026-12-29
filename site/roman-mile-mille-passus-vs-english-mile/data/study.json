@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1155,
+    "slug": "roman-mile-mille-passus-vs-english-mile",
+    "title": "Ancient Route Metrology: Roman Mille Passus, Chinese Li & Greek Stadion",
+    "question": "Why is an English statute mile 1,609 m while a Roman legion's 'mille passus' (1,000 double-paces) was 1,480 m — and how far did ancient armies actually march in a day?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Via Appia (Rome–Capua)",
+      "distKm": 212
+    },
+    {
+      "name": "Hadrian's Wall",
+      "distKm": 117.5
+    },
+    {
+      "name": "Legion 1-day march",
+      "distKm": 29.6
+    },
+    {
+      "name": "Marathon to Athens",
+      "distKm": 40.0
+    },
+    {
+      "name": "Grand Trunk (Delhi–Agra)",
+      "distKm": 205
+    },
+    {
+      "name": "Silk Road (Chang'an–Dunhuang)",
+      "distKm": 1750
+    }
+  ]
+}

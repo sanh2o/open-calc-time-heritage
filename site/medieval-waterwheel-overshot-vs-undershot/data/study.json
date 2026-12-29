@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1152,
+    "slug": "medieval-waterwheel-overshot-vs-undershot",
+    "title": "Overshot vs. Undershot Waterwheels: Why Gravity Buckets Tripled Medieval Power",
+    "question": "Why did John Smeaton's 1759 experiments prove that pouring river water onto the TOP of a wooden wheel harvests 3× more power than dipping paddles into the stream?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "GB",
+      "CN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Vitruvian undershot (25%)",
+      "flowM3s": 0.5,
+      "headM": 4.0,
+      "effPct": 25
+    },
+    {
+      "name": "Horizontal Norse mill (30%)",
+      "flowM3s": 0.5,
+      "headM": 4.0,
+      "effPct": 30
+    },
+    {
+      "name": "Breastshot wheel (55%)",
+      "flowM3s": 0.5,
+      "headM": 4.0,
+      "effPct": 55
+    },
+    {
+      "name": "Poncelet curved-vane (65%)",
+      "flowM3s": 0.5,
+      "headM": 4.0,
+      "effPct": 65
+    },
+    {
+      "name": "Overshot gravity (75%)",
+      "flowM3s": 0.5,
+      "headM": 4.0,
+      "effPct": 75
+    },
+    {
+      "name": "Laxey Great Wheel (22m)",
+      "flowM3s": 0.9,
+      "headM": 22.0,
+      "effPct": 78
+    }
+  ]
+}

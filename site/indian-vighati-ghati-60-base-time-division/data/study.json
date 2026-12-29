@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 1153,
+    "slug": "indian-vighati-ghati-60-base-time-division",
+    "title": "Ancient Indian Sexagesimal Time: Converting Ghati, Pala & Prana to SI Seconds",
+    "question": "How does classical Indian astronomy divide a full day into 60 Ghatis, 3,600 Palas, and 21,600 Pranas — and how neatly do they match human breathing and Earth's rotation?",
+    "parent": "PanchangAudit",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Prana (1′ sky arc)",
+      "siSeconds": 4
+    },
+    {
+      "name": "1 Pala / Vighati (24 s)",
+      "siSeconds": 24
+    },
+    {
+      "name": "1 Ghati / Nadi (24 min)",
+      "siSeconds": 1440
+    },
+    {
+      "name": "1 Muhurta (48 min)",
+      "siSeconds": 2880
+    },
+    {
+      "name": "1 Prahara / Yama (3 hr)",
+      "siSeconds": 10800
+    },
+    {
+      "name": "Full Ahoratra (24 hr)",
+      "siSeconds": 86400
+    }
+  ]
+}

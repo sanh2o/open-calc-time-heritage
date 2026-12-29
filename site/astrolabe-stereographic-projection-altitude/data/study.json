@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1160,
+    "slug": "astrolabe-stereographic-projection-altitude",
+    "title": "Planispheric Astrolabe Geometry: Why Stereographic Projection Keeps Circles Round",
+    "question": "How did Hipparchus and medieval Islamic & Indian astronomers compress the entire rotating 3D celestial sphere onto a flat brass pocket disk?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "North Celestial Pole (+90°)",
+      "declDeg": 90,
+      "eqRadiusMm": 65
+    },
+    {
+      "name": "Ursa Major / Dubhe (+61.8°)",
+      "declDeg": 61.8,
+      "eqRadiusMm": 65
+    },
+    {
+      "name": "Tropic of Cancer (+23.44°)",
+      "declDeg": 23.44,
+      "eqRadiusMm": 65
+    },
+    {
+      "name": "Celestial Equator (0°)",
+      "declDeg": 0,
+      "eqRadiusMm": 65
+    },
+    {
+      "name": "Sirius (−16.72°)",
+      "declDeg": -16.72,
+      "eqRadiusMm": 65
+    },
+    {
+      "name": "Tropic of Capricorn (−23.44°)",
+      "declDeg": -23.44,
+      "eqRadiusMm": 65
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "num": 1151,
+    "slug": "heron-aeolipile-steam-reaction-torque-rpm",
+    "title": "Hero's 1st-Century Aeolipile: Why Ancient Steam Stayed a Temple Curiosity",
+    "question": "If Hero of Alexandria built a working steam reaction turbine in 60 CE, how much mechanical shaft power did his spinning copper sphere actually produce?",
+    "parent": "ANS",
+    "section": "CR",
+    "section_name": "Ancient Hydraulics, Calendars, Optics & Chronology III",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Temple bronze toy (0.2 bar)",
+      "pressBar": 0.2,
+      "nozzleMm": 3.0,
+      "armCm": 10,
+      "rpm": 800
+    },
+    {
+      "name": "Hero standard (0.3 bar)",
+      "pressBar": 0.3,
+      "nozzleMm": 3.0,
+      "armCm": 10,
+      "rpm": 1200
+    },
+    {
+      "name": "Braced copper (0.6 bar)",
+      "pressBar": 0.6,
+      "nozzleMm": 3.5,
+      "armCm": 12,
+      "rpm": 1800
+    },
+    {
+      "name": "High-RPM lab replica",
+      "pressBar": 1.0,
+      "nozzleMm": 4.0,
+      "armCm": 15,
+      "rpm": 3000
+    },
+    {
+      "name": "Over-sized nozzles (6mm)",
+      "pressBar": 0.3,
+      "nozzleMm": 6.0,
+      "armCm": 12,
+      "rpm": 1200
+    },
+    {
+      "name": "Modern De Laval (5 bar)",
+      "pressBar": 5.0,
+      "nozzleMm": 4.0,
+      "armCm": 15,
+      "rpm": 10000
+    }
+  ]
+}
