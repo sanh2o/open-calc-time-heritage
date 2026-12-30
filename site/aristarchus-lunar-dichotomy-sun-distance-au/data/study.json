@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1773,
+    "slug": "aristarchus-lunar-dichotomy-sun-distance-au",
+    "title": "Aristarchus's Sun Trick (270 BCE): Why a 0.14° Angle Broke Earth-to-Sun Math",
+    "question": "If the half-Moon Sun–Moon–Earth triangle has an angle of 89.85° (not 87°!), how wildly does a tiny eyeballing error warp Solar distance?",
+    "parent": "ScienceLedger",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "GR",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Aristarchus (87.0°)",
+      "angleDeg": 87.0
+    },
+    {
+      "name": "Better (88.5°)",
+      "angleDeg": 88.5
+    },
+    {
+      "name": "Close (89.0°)",
+      "angleDeg": 89.0
+    },
+    {
+      "name": "Near 89.5°",
+      "angleDeg": 89.5
+    },
+    {
+      "name": "True Sky (89.853°)",
+      "angleDeg": 89.853
+    },
+    {
+      "name": "Overshoot (89.90°)",
+      "angleDeg": 89.9
+    }
+  ]
+}

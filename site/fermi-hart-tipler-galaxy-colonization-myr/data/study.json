@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1780,
+    "slug": "fermi-hart-tipler-galaxy-colonization-myr",
+    "title": "Fermi–Hart Crossing Clock: Why Even Slow 1%-c Probes Fill the Galaxy Fast",
+    "question": "If a civilization launches self-replicating probes at barely 1% of light speed, how long until they span the entire 100,000-light-year Milky Way?",
+    "parent": "ScienceLedger",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Voyager (0.006% c)",
+      "speedPctC": 0.006,
+      "galaxyKly": 100
+    },
+    {
+      "name": "Fusion (0.1% c)",
+      "speedPctC": 0.1,
+      "galaxyKly": 100
+    },
+    {
+      "name": "Slow Ark (1.0% c)",
+      "speedPctC": 1.0,
+      "galaxyKly": 100
+    },
+    {
+      "name": "Laser Sail (10% c)",
+      "speedPctC": 10.0,
+      "galaxyKly": 100
+    },
+    {
+      "name": "Fast Rel (50% c)",
+      "speedPctC": 50.0,
+      "galaxyKly": 100
+    },
+    {
+      "name": "Andromeda (2.5 Mly)",
+      "speedPctC": 1.0,
+      "galaxyKly": 2500
+    }
+  ]
+}

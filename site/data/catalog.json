@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (140)",
-  "count": 140,
+  "title": "Time, Calendars & Heritage Studies (150)",
+  "count": 150,
   "studies": [
     {
       "num": 175,
@@ -3619,6 +3619,276 @@
         "US"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1771,
+      "slug": "callippic-vs-metonic-lunar-calendar-drift",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Callippic vs. Metonic Cycle: How Ancient Greeks Shaved Calendar Drift 2.7×",
+      "question": "If 19 solar years nearly equal 235 lunar months, why did Callippus in 330 BCE fuse FOUR Metonic cycles and delete a single day?",
+      "hook": "76 years = 940 lunar months = 27,759 exact days —",
+      "key_stat": "Over 76 solar years (27,758.39 days) and 940 synodic months (27,758.76 days), four Metonic cycles run 1 full day too long (27,760 d) — Callippus's 1-day trim slices solar drift straight from 2.10 → 0.78 days/century (0.0078 d/yr)!",
+      "blurb": "Exact Callippic (330 BCE) vs. Metonic (432 BCE) lunisolar calendar drift calculator measured over centuries.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "GR",
+        "IN",
+        "CN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1772,
+      "slug": "hipparchic-304yr-lunar-month-accuracy-sec",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Hipparchus's 304-Year Month: Accurate to 0.32 Seconds in 150 BCE!",
+      "question": "Without telescopes or quartz clocks, how many seconds per lunar month did Hipparchus miss using 3,760 lunations in 111,035 days?",
+      "hook": "111,035 / 3,760 = 29.5305851 days —",
+      "key_stat": "Hipparchus's 304-year lunisolar ratio (111,035 days / 3,760 months) lands at 29 d 12 h 44 m 02.55 s — missing today's exact atomic synodic month (29.5305889 d) by barely 0.32 seconds!",
+      "blurb": "Exact accuracy comparison of ancient Babylonian, Metonic, Callippic, Hipparchic, and modern synodic lunar-month ratios.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "GR",
+        "IQ",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1773,
+      "slug": "aristarchus-lunar-dichotomy-sun-distance-au",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Aristarchus's Sun Trick (270 BCE): Why a 0.14° Angle Broke Earth-to-Sun Math",
+      "question": "If the half-Moon Sun–Moon–Earth triangle has an angle of 89.85° (not 87°!), how wildly does a tiny eyeballing error warp Solar distance?",
+      "hook": "d_Sun / d_Moon = 1 / cos(θ) diverges at 90° —",
+      "key_stat": "Aristarchus guessed θ = 87° and got 19.1× lunar distance! The TRUE angle is 89.85° — meaning just a 2.85° timing slip crushed his Solar distance 20× short (true ratio ≈ 389×!)",
+      "blurb": "Exact Aristarchus (270 BCE) secant-sensitivity calculator showing why timing half-Moon exactly to 0.01° broke ancient astronomy.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "GR",
+        "EU",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1774,
+      "slug": "jeans-mass-molecular-cloud-star-collapse",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Jeans Mass (Star Birth): Exact Cloud Weight Needed to Collapse Into a Star",
+      "question": "A freezing cosmic gas cloud drifts calmly in space — how brutally does temperature raise the minimum solar masses needed to ignite collapse?",
+      "hook": "M_J ∝ T^(3/2) / √n explodes sharply with warmth —",
+      "key_stat": "Under exact Jeans instability (n = 10⁴ H₂/cm³), a freezing 10 K dark molecular core collapses at just ~5.4 solar masses — heat it to 100 K and Jeans mass skyrockets 31.6× straight to 171 M☉!",
+      "blurb": "Exact Jeans-mass star-formation calculator linking interstellar cloud temperature T and density n to minimum collapse mass.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1775,
+      "slug": "virial-theorem-galaxy-cluster-dark-matter",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Virial Galaxy Mass: How Zwicky Spotted Dark Matter in 1933",
+      "question": "If galaxies inside the Coma Cluster zip around at 1,000 km/s across 1 Mpc, how much invisible mass keeps them from flying straight apart?",
+      "hook": "M = 5 · R · σ_v² / G grows with velocity² —",
+      "key_stat": "Using the exact Virial estimator (R = 1.0 Mpc, velocity spread σ_v = 1,000 km/s), total binding mass equals 1.16 × 10¹⁵ solar masses — roughly 10× heavier than all visible stars combined!",
+      "blurb": "Exact Zwicky (1933) Virial-theorem galaxy-cluster dynamical mass calculator revealing the dark-matter multiplier.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "CH",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1776,
+      "slug": "rubidium-strontium-isochron-rock-age-gyr",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Rb–Sr Rock Clock: Reading Billion-Year Ages Straight From Isochron Slope",
+      "question": "If radioactive rubidium-87 takes 48.8 billion years to half-decay, how do geologists date 3.8-billion-year Earth rocks accurately?",
+      "hook": "Slope m = exp(λ · t) − 1 solves t directly —",
+      "key_stat": "With λ = 1.42×10⁻¹¹ yr⁻¹, a steep isochron slope of m = 0.066 yields exact age 4.50 Gyr (age of Earth & meteorites!) — zero guesswork about initial daughter strontium!",
+      "blurb": "Exact Rubidium–Strontium isochron radiometric dating calculator spanning historic eruptions to solar-system formation.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "AU",
+        "CA"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1777,
+      "slug": "solar-analemma-equation-of-time-sundial-min",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Equation of Time: Why Sundials Run 16 Minutes Fast or 14 Minutes Slow",
+      "question": "If Earth spins smoothly once a day, why does noon on a backyard sundial jump 31 full minutes between November and February?",
+      "hook": "EoT = 9.87·sin(2B) − 7.53·cos(B) − 1.5·sin(B) min —",
+      "key_stat": "Adding Earth's 23.4° axial tilt (twice-yearly wave!) to orbital eccentricity shifts apparent solar noon from −14.3 min slow (Feb 12) straight to +16.4 min fast (Nov 3) — a 30.7-minute swing!",
+      "blurb": "Exact Equation of Time calculator converting day-of-year directly into sundial-minus-clock minutes.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EU",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1778,
+      "slug": "roman-torsion-ballista-bolt-range-joules",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Roman Ballista Physics: How Twisted Rope Springs Flung Bolts 400 Meters",
+      "question": "If two Roman sinew torsion skeins store 1,200 Joules of elastic energy, how fast does a 0.4 kg iron bolt launch — and how far does it fly?",
+      "hook": "v = √(2 · η · E / m) turns twist energy into range —",
+      "key_stat": "Storing 1,200 J at 60% transfer efficiency shoots a 0.40 kg bolt at exact 60.0 m/s — hitting a theoretical vacuum range of 367 m (roughly 260–300 m with air drag!)",
+      "blurb": "First-principles ancient-artillery energy & ballistic range calculator for Roman scorpio and torsion ballista bolts.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "IT",
+        "GR",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1779,
+      "slug": "tolman-oppenheimer-volkoff-neutron-star-cap",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Neutron Star Weight Cap (TOV): Why Collapse Past 2.2 Suns Turns Black Hole",
+      "question": "If Chandrasekhar caps white dwarfs at 1.44 Suns, what exact limit crushes a neutron star straight into a black hole?",
+      "hook": "Compactness R / R_s shrinks toward Buchdahl's 9/8 cliff —",
+      "key_stat": "Inside a 12 km-radius neutron star, 1.4 solar masses pack to 4.1× Schwarzschild radius (R_s = 4.1 km)! Push past ~2.2 solar masses (TOV cap!) and nuclear degeneracy collapses irreversibly into a black hole!",
+      "blurb": "Exact Schwarzschild radius, Buchdahl compactness limit, and surface-gravity calculator comparing neutron stars from 1.0 to 3.0 M☉.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1780,
+      "slug": "fermi-hart-tipler-galaxy-colonization-myr",
+      "chunk": 168,
+      "section": "FB",
+      "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+      "title": "Fermi–Hart Crossing Clock: Why Even Slow 1%-c Probes Fill the Galaxy Fast",
+      "question": "If a civilization launches self-replicating probes at barely 1% of light speed, how long until they span the entire 100,000-light-year Milky Way?",
+      "hook": "Crossing time t = D / v beats cosmic age 1,000× —",
+      "key_stat": "Even crawling at 1% of light speed (0.01 c, no warp drives!), crossing the entire 100,000 ly Milky Way takes just 10.0 million years — 0.07% of the universe's 13.8-billion-year age!",
+      "blurb": "Exact Hart–Tipler Fermi-paradox galactic crossing-time calculator comparing probe speed %c against cosmic age.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1772,
+    "slug": "hipparchic-304yr-lunar-month-accuracy-sec",
+    "title": "Hipparchus's 304-Year Month: Accurate to 0.32 Seconds in 150 BCE!",
+    "question": "Without telescopes or quartz clocks, how many seconds per lunar month did Hipparchus miss using 3,760 lunations in 111,035 days?",
+    "parent": "PanchangAudit",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "GR",
+      "IQ",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Simple 29.5 d",
+      "days": 59,
+      "months": 2
+    },
+    {
+      "name": "Metonic (19 yr)",
+      "days": 6940,
+      "months": 235
+    },
+    {
+      "name": "Callippic (76 yr)",
+      "days": 27759,
+      "months": 940
+    },
+    {
+      "name": "Hipparchic (304 yr)",
+      "days": 111035,
+      "months": 3760
+    },
+    {
+      "name": "Babylonian System B",
+      "days": 7412.177,
+      "months": 251
+    },
+    {
+      "name": "Surya Siddhanta",
+      "days": 1577917828,
+      "months": 53433336
+    }
+  ]
+}

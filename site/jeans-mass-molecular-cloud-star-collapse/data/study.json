@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1774,
+    "slug": "jeans-mass-molecular-cloud-star-collapse",
+    "title": "Jeans Mass (Star Birth): Exact Cloud Weight Needed to Collapse Into a Star",
+    "question": "A freezing cosmic gas cloud drifts calmly in space — how brutally does temperature raise the minimum solar masses needed to ignite collapse?",
+    "parent": "ScienceLedger",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dense Core (10 K, 1e5)",
+      "tempK": 10,
+      "logN": 5
+    },
+    {
+      "name": "Cold Cloud (10 K, 1e4)",
+      "tempK": 10,
+      "logN": 4
+    },
+    {
+      "name": "Warm Core (30 K, 1e4)",
+      "tempK": 30,
+      "logN": 4
+    },
+    {
+      "name": "Hot Cloud (100 K, 1e4)",
+      "tempK": 100,
+      "logN": 4
+    },
+    {
+      "name": "Diffuse Gas (100 K, 1e2)",
+      "tempK": 100,
+      "logN": 2
+    },
+    {
+      "name": "First Stars (300 K, 1e4)",
+      "tempK": 300,
+      "logN": 4
+    }
+  ]
+}

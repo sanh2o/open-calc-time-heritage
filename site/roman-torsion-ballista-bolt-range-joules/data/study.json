@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1778,
+    "slug": "roman-torsion-ballista-bolt-range-joules",
+    "title": "Roman Ballista Physics: How Twisted Rope Springs Flung Bolts 400 Meters",
+    "question": "If two Roman sinew torsion skeins store 1,200 Joules of elastic energy, how fast does a 0.4 kg iron bolt launch — and how far does it fly?",
+    "parent": "KnowledgeAtlas",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "IT",
+      "GR",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small Scorpio (600 J)",
+      "energyJ": 600,
+      "boltKg": 0.25,
+      "effPct": 60
+    },
+    {
+      "name": "Field Ballista (1.2kJ)",
+      "energyJ": 1200,
+      "boltKg": 0.4,
+      "effPct": 60
+    },
+    {
+      "name": "Heavy Bolt (0.8 kg)",
+      "energyJ": 1200,
+      "boltKg": 0.8,
+      "effPct": 60
+    },
+    {
+      "name": "Siege Engine (4.0 kJ)",
+      "energyJ": 4000,
+      "boltKg": 1.2,
+      "effPct": 60
+    },
+    {
+      "name": "Wet Rope (35% eff)",
+      "energyJ": 1200,
+      "boltKg": 0.4,
+      "effPct": 35
+    },
+    {
+      "name": "Light Dart (0.15 kg)",
+      "energyJ": 600,
+      "boltKg": 0.15,
+      "effPct": 60
+    }
+  ]
+}

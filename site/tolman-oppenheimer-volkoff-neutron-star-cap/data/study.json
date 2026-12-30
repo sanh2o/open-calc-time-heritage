@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1779,
+    "slug": "tolman-oppenheimer-volkoff-neutron-star-cap",
+    "title": "Neutron Star Weight Cap (TOV): Why Collapse Past 2.2 Suns Turns Black Hole",
+    "question": "If Chandrasekhar caps white dwarfs at 1.44 Suns, what exact limit crushes a neutron star straight into a black hole?",
+    "parent": "ScienceLedger",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Light NS (1.2 M☉)",
+      "massSolar": 1.2,
+      "radiusKm": 12
+    },
+    {
+      "name": "Canonical (1.4 M☉)",
+      "massSolar": 1.4,
+      "radiusKm": 12
+    },
+    {
+      "name": "Heavy (1.9 M☉)",
+      "massSolar": 1.9,
+      "radiusKm": 12
+    },
+    {
+      "name": "TOV Edge (2.2 M☉)",
+      "massSolar": 2.2,
+      "radiusKm": 11.5
+    },
+    {
+      "name": "Past Cap (2.5 M☉)",
+      "massSolar": 2.5,
+      "radiusKm": 11
+    },
+    {
+      "name": "Compact 9 km (2.0)",
+      "massSolar": 2.0,
+      "radiusKm": 9
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1771,
+    "slug": "callippic-vs-metonic-lunar-calendar-drift",
+    "title": "Callippic vs. Metonic Cycle: How Ancient Greeks Shaved Calendar Drift 2.7×",
+    "question": "If 19 solar years nearly equal 235 lunar months, why did Callippus in 330 BCE fuse FOUR Metonic cycles and delete a single day?",
+    "parent": "PanchangAudit",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "GR",
+      "IN",
+      "CN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "19 yr (1 Metonic)",
+      "years": 19,
+      "calDays": 6940
+    },
+    {
+      "name": "76 yr (4× Metonic)",
+      "years": 76,
+      "calDays": 27760
+    },
+    {
+      "name": "76 yr (Callippic)",
+      "years": 76,
+      "calDays": 27759
+    },
+    {
+      "name": "304 yr (4× Callippic)",
+      "years": 304,
+      "calDays": 111036
+    },
+    {
+      "name": "304 yr (Hipparchic)",
+      "years": 304,
+      "calDays": 111035
+    },
+    {
+      "name": "1000 yr drift check",
+      "years": 1000,
+      "calDays": 365250
+    }
+  ]
+}

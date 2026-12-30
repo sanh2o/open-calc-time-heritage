@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1775,
+    "slug": "virial-theorem-galaxy-cluster-dark-matter",
+    "title": "Virial Galaxy Mass: How Zwicky Spotted Dark Matter in 1933",
+    "question": "If galaxies inside the Coma Cluster zip around at 1,000 km/s across 1 Mpc, how much invisible mass keeps them from flying straight apart?",
+    "parent": "ScienceLedger",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "CH",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small Group (200 km/s)",
+      "velKms": 200,
+      "radiusMpc": 0.5,
+      "lightBillion": 500
+    },
+    {
+      "name": "Virgo-like (600 km/s)",
+      "velKms": 600,
+      "radiusMpc": 1.0,
+      "lightBillion": 50000
+    },
+    {
+      "name": "Coma (1,000 km/s)",
+      "velKms": 1000,
+      "radiusMpc": 1.0,
+      "lightBillion": 100000
+    },
+    {
+      "name": "Super Cluster (1,400)",
+      "velKms": 1400,
+      "radiusMpc": 1.5,
+      "lightBillion": 200000
+    },
+    {
+      "name": "Double R (2 Mpc)",
+      "velKms": 1000,
+      "radiusMpc": 2.0,
+      "lightBillion": 100000
+    },
+    {
+      "name": "Star Cluster (10 km/s)",
+      "velKms": 10,
+      "radiusMpc": 1e-05,
+      "lightBillion": 0.001
+    }
+  ]
+}

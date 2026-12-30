@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1777,
+    "slug": "solar-analemma-equation-of-time-sundial-min",
+    "title": "Equation of Time: Why Sundials Run 16 Minutes Fast or 14 Minutes Slow",
+    "question": "If Earth spins smoothly once a day, why does noon on a backyard sundial jump 31 full minutes between November and February?",
+    "parent": "PanchangAudit",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slowest Feb 12 (d=43)",
+      "dayOfYr": 43
+    },
+    {
+      "name": "Zero Apr 15 (d=105)",
+      "dayOfYr": 105
+    },
+    {
+      "name": "Solstice Jun 21 (172)",
+      "dayOfYr": 172
+    },
+    {
+      "name": "Dip Jul 26 (d=207)",
+      "dayOfYr": 207
+    },
+    {
+      "name": "Fastest Nov 3 (d=307)",
+      "dayOfYr": 307
+    },
+    {
+      "name": "Zero Dec 25 (d=359)",
+      "dayOfYr": 359
+    }
+  ]
+}

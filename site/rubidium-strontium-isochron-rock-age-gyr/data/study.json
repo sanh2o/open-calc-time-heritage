@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1776,
+    "slug": "rubidium-strontium-isochron-rock-age-gyr",
+    "title": "Rb–Sr Rock Clock: Reading Billion-Year Ages Straight From Isochron Slope",
+    "question": "If radioactive rubidium-87 takes 48.8 billion years to half-decay, how do geologists date 3.8-billion-year Earth rocks accurately?",
+    "parent": "ScienceLedger",
+    "section": "FB",
+    "section_name": "Time, Astronomy, Calendars & Heritage Engineering IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "AU",
+      "CA"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Young Granite (0.1 Gyr)",
+      "slope": 0.00142
+    },
+    {
+      "name": "Dinosaurs (0.066)",
+      "slope": 0.00094
+    },
+    {
+      "name": "Paleozoic (0.4 Gyr)",
+      "slope": 0.0057
+    },
+    {
+      "name": "Billion Yr (1.0 Gyr)",
+      "slope": 0.0143
+    },
+    {
+      "name": "Oldest Crust (3.8 Gyr)",
+      "slope": 0.0554
+    },
+    {
+      "name": "Earth / Meteorite (4.5)",
+      "slope": 0.066
+    }
+  ]
+}
