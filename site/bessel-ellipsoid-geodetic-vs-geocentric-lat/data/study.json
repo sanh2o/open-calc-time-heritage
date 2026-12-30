@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1578,
+    "slug": "bessel-ellipsoid-geodetic-vs-geocentric-lat",
+    "title": "Geodetic vs. Geocentric Latitude: Why Plumb Lines Miss Earth's Exact Center by 21 km",
+    "question": "If you stand at 45°N latitude on our squashed spinning Earth, by how many arcminutes does your gravity plumb line miss Earth's geometric center?",
+    "parent": "PanchangAudit",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "DE",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Equator (0°)",
+      "latDeg": 0
+    },
+    {
+      "name": "Mumbai (19°)",
+      "latDeg": 19
+    },
+    {
+      "name": "Delhi (28.6°)",
+      "latDeg": 28.6
+    },
+    {
+      "name": "Peak Offset (45°)",
+      "latDeg": 45
+    },
+    {
+      "name": "London (51.5°)",
+      "latDeg": 51.5
+    },
+    {
+      "name": "North Pole (90°)",
+      "latDeg": 90
+    }
+  ]
+}

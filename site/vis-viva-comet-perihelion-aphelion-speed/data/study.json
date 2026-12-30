@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1577,
+    "slug": "vis-viva-comet-perihelion-aphelion-speed",
+    "title": "Vis-Viva Equation: Why Halley's Comet Races 60× Faster Past the Sun Than Beyond Neptune",
+    "question": "When a comet plunges from deep space past Earth's orbit, what exact velocity equation snaps it from a lazy crawl to 54 km/s?",
+    "parent": "PanchangAudit",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Earth (1.0 AU, e=0.017)",
+      "semiMajorAu": 1.0,
+      "ecc": 0.017
+    },
+    {
+      "name": "Mars (1.52 AU, e=0.093)",
+      "semiMajorAu": 1.52,
+      "ecc": 0.093
+    },
+    {
+      "name": "Mercury (0.39, e=0.206)",
+      "semiMajorAu": 0.39,
+      "ecc": 0.206
+    },
+    {
+      "name": "Asteroid (2.7, e=0.45)",
+      "semiMajorAu": 2.7,
+      "ecc": 0.45
+    },
+    {
+      "name": "Halley (17.8, e=0.967)",
+      "semiMajorAu": 17.8,
+      "ecc": 0.967
+    },
+    {
+      "name": "Oort Comet (50, e=0.99)",
+      "semiMajorAu": 50,
+      "ecc": 0.99
+    }
+  ]
+}

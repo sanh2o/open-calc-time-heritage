@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1579,
+    "slug": "snell-atmospheric-refraction-sunset-arcmin",
+    "title": "Bennett Sunset Refraction: Why the Sun You Watch Touch the Sea Already Set Minutes Ago",
+    "question": "When the glowing orange disk kisses the ocean horizon, how many arcminutes is the real geometric Sun already hidden BELOW the horizon?",
+    "parent": "PanchangAudit",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Horizon (0°)",
+      "altDeg": 0,
+      "pressHpa": 1013,
+      "tempC": 10
+    },
+    {
+      "name": "Low (2°)",
+      "altDeg": 2,
+      "pressHpa": 1013,
+      "tempC": 10
+    },
+    {
+      "name": "Mid-Low (10°)",
+      "altDeg": 10,
+      "pressHpa": 1013,
+      "tempC": 10
+    },
+    {
+      "name": "Half-Sky (45°)",
+      "altDeg": 45,
+      "pressHpa": 1013,
+      "tempC": 10
+    },
+    {
+      "name": "Cold Arctic (−25 °C)",
+      "altDeg": 0,
+      "pressHpa": 1020,
+      "tempC": -25
+    },
+    {
+      "name": "Mauna Kea (615 hPa)",
+      "altDeg": 0,
+      "pressHpa": 615,
+      "tempC": 0
+    }
+  ]
+}

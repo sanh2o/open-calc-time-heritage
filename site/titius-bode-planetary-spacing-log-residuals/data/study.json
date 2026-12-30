@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1580,
+    "slug": "titius-bode-planetary-spacing-log-residuals",
+    "title": "Titius–Bode Law: Why a Simple 1766 Pattern Predicted Ceres & Uranus — Then Failed on Neptune",
+    "question": "How closely does the 1766 doubling rule a = 0.4 + 0.3 × 2^n match every real planet orbit in our Solar System?",
+    "parent": "PanchangAudit",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Venus (n=0)",
+      "indexN": 0,
+      "actualAu": 0.723
+    },
+    {
+      "name": "Earth (n=1)",
+      "indexN": 1,
+      "actualAu": 1.0
+    },
+    {
+      "name": "Mars (n=2)",
+      "indexN": 2,
+      "actualAu": 1.524
+    },
+    {
+      "name": "Ceres (n=3)",
+      "indexN": 3,
+      "actualAu": 2.767
+    },
+    {
+      "name": "Jupiter (n=4)",
+      "indexN": 4,
+      "actualAu": 5.204
+    },
+    {
+      "name": "Neptune (n=7)",
+      "indexN": 7,
+      "actualAu": 30.069
+    }
+  ]
+}

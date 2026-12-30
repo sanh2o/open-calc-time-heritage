@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1572,
+    "slug": "chandrasekhar-white-dwarf-degeneracy-144",
+    "title": "Chandrasekhar Limit (1.44 M☉): Exact Quantum Wall Where White Dwarfs Go Supernova",
+    "question": "Why can't a dead Earth-sized white dwarf star weigh 1.5 Suns — no matter how tightly gravity squeezes it?",
+    "parent": "ScienceLedger",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pure H (μ_e=1.0)",
+      "muE": 1.0,
+      "dwarfMass": 1.2
+    },
+    {
+      "name": "Carbon–O (μ_e=2.0)",
+      "muE": 2.0,
+      "dwarfMass": 1.0
+    },
+    {
+      "name": "Near Nova (1.38)",
+      "muE": 2.0,
+      "dwarfMass": 1.38
+    },
+    {
+      "name": "At Limit (1.44)",
+      "muE": 2.0,
+      "dwarfMass": 1.44
+    },
+    {
+      "name": "Iron Core (μ_e=2.15)",
+      "muE": 2.15,
+      "dwarfMass": 1.25
+    },
+    {
+      "name": "Sirius B (1.02)",
+      "muE": 2.0,
+      "dwarfMass": 1.02
+    }
+  ]
+}

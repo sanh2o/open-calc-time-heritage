@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1571,
+    "slug": "eddington-luminosity-star-radiation-cap",
+    "title": "Eddington Luminosity Limit: Why Giant Stars Blast Themselves Apart Above 32,000·(M/M☉)",
+    "question": "If a star or black-hole accretion disk shines too brightly, when does pure light pressure literally blow away its own gravity?",
+    "parent": "ScienceLedger",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sun (1 M☉)",
+      "massSolar": 1,
+      "starLumSolar": 1
+    },
+    {
+      "name": "O-Star (20 M☉)",
+      "massSolar": 20,
+      "starLumSolar": 100000
+    },
+    {
+      "name": "Monster (100 M☉)",
+      "massSolar": 100,
+      "starLumSolar": 1500000
+    },
+    {
+      "name": "Eta Carinae (120)",
+      "massSolar": 120,
+      "starLumSolar": 4000000
+    },
+    {
+      "name": "Stellar BH (10 M☉)",
+      "massSolar": 10,
+      "starLumSolar": 320000
+    },
+    {
+      "name": "Quasar (1e9 M☉)",
+      "massSolar": 1000000000.0,
+      "starLumSolar": 10000000000000.0
+    }
+  ]
+}

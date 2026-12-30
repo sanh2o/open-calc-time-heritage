@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1576,
+    "slug": "archimedes-screw-pitch-tilt-water-lift-lps",
+    "title": "Archimedes Screw Pump: Why Ancient Helices Still Beat Centrifugal Pumps for Muddy Floods",
+    "question": "How much irrigation water does a giant rotating spiral lift per second — and why does tilting it too steeply spill every bucket backward?",
+    "parent": "HydroAuditSeries",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "NL",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Farm Mini (0.4 m)",
+      "diamM": 0.4,
+      "rpm": 50,
+      "tiltDeg": 30
+    },
+    {
+      "name": "Village Canal (0.7 m)",
+      "diamM": 0.7,
+      "rpm": 40,
+      "tiltDeg": 30
+    },
+    {
+      "name": "Standard (1.0 m)",
+      "diamM": 1.0,
+      "rpm": 35,
+      "tiltDeg": 30
+    },
+    {
+      "name": "Dutch Drain (2.0 m)",
+      "diamM": 2.0,
+      "rpm": 25,
+      "tiltDeg": 25
+    },
+    {
+      "name": "Steep Loss (42°)",
+      "diamM": 1.0,
+      "rpm": 35,
+      "tiltDeg": 42
+    },
+    {
+      "name": "Flat Gentle (20°)",
+      "diamM": 1.0,
+      "rpm": 35,
+      "tiltDeg": 20
+    }
+  ]
+}

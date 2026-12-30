@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (120)",
-  "count": 120,
+  "title": "Time, Calendars & Heritage Studies (130)",
+  "count": 130,
   "studies": [
     {
       "num": 175,
@@ -3079,6 +3079,276 @@
         "IN"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1571,
+      "slug": "eddington-luminosity-star-radiation-cap",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Eddington Luminosity Limit: Why Giant Stars Blast Themselves Apart Above 32,000·(M/M☉)",
+      "question": "If a star or black-hole accretion disk shines too brightly, when does pure light pressure literally blow away its own gravity?",
+      "hook": "Exact balance of outward photon force vs. inward gravity —",
+      "key_stat": "For pure ionized hydrogen, L_Edd = 32,000 × (M/M☉) solar luminosities! A 100 M☉ monster star can't exceed 3.2 million Suns before photon winds strip its outer envelope straight into space!",
+      "blurb": "Exact Eddington luminosity limit calculator balancing electron-scattering radiation pressure against gravity for stars and black holes.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1572,
+      "slug": "chandrasekhar-white-dwarf-degeneracy-144",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Chandrasekhar Limit (1.44 M☉): Exact Quantum Wall Where White Dwarfs Go Supernova",
+      "question": "Why can't a dead Earth-sized white dwarf star weigh 1.5 Suns — no matter how tightly gravity squeezes it?",
+      "hook": "Electron degeneracy pressure runs out of relativistic headroom —",
+      "key_stat": "Under Chandrasekhar's exact μ_e scaling M_Ch = 5.76 / μ_e² M☉, a carbon–oxygen white dwarf (μ_e = 2.0) caps at EXACTLY 1.44 M☉ (vs. 5.83 / μ_e² = 1.458 ideal) — triggering Type Ia standard-candle supernovae!",
+      "blurb": "Exact Chandrasekhar relativistic electron-degeneracy mass limit calculator across nuclear composition μ_e.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1573,
+      "slug": "jeans-instability-molecular-cloud-collapse",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Jeans Mass Star Birth: Why Cold 10 K Dust Clouds Collapse While Warm Gas Floats Forever",
+      "question": "How much gas must gather inside a nebula before gravity finally crushes internal heat pressure to spark a brand-new star?",
+      "hook": "Jeans mass scales steeply as T^(3/2) / √ρ —",
+      "key_stat": "Doubling cloud temperature from 10 K to 20 K raises Jeans collapse mass 2.83× — explaining why stars form strictly inside freezing 10 K dark molecular cores rather than warm 1,000 K clouds!",
+      "blurb": "Exact Jeans-mass gravitational-collapse calculator illustrating the T^1.5 / ρ^0.5 threshold for star formation.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1574,
+      "slug": "poynting-robertson-interplanetary-dust-drag",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Poynting–Robertson Drag: How Plain Sunlight Slowly Spirals Asteroids' Dust Into the Sun",
+      "question": "If sunlight pushes tiny dust grains outward, how does relativistic aberration make them lose orbital energy and spiral straight into the Sun?",
+      "hook": "Spiral-in clock scales linearly with grain radius AND r² —",
+      "key_stat": "Starting at Earth's orbit (1 AU, ρ = 2,500 kg/m³), a 10 μm zodiacal dust speck falls into the Sun in just ~17,500 years — proving the solar system's zodiacal glow MUST be constantly refilled by comets!",
+      "blurb": "Exact Poynting–Robertson relativistic radiation-drag spiral-time calculator for interplanetary dust grains around the Sun.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1575,
+      "slug": "heyman-masonry-arch-minimum-thickness-107",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Heyman's Masonry Arch Limit (t/R ≥ 0.107): Exact Secret Behind 2,000-Year-Old Roman Bridges",
+      "question": "Without a single steel rod or drop of tensile glue, how thin can a semicircular stone arch be before it collapses in four hinges?",
+      "hook": "Jacques Heyman's exact geometric minimum: t / R = 0.1075 —",
+      "key_stat": "An unreinforced semicircular stone arch needs thickness-to-radius ratio t/R ≥ 0.1075 to fit its catenary thrust line safely inside the stone! A 10 m radius Roman bridge requires ≥1.08 m voussoirs — explaining why ancient builders doubled it to ~2 m for factor-of-safety 2×!",
+      "blurb": "Exact Heyman (1966) semicircular masonry-arch minimum thickness calculator evaluating geometric factor of safety against hinge collapse.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "GLOBAL",
+        "FR",
+        "GB",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1576,
+      "slug": "archimedes-screw-pitch-tilt-water-lift-lps",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Archimedes Screw Pump: Why Ancient Helices Still Beat Centrifugal Pumps for Muddy Floods",
+      "question": "How much irrigation water does a giant rotating spiral lift per second — and why does tilting it too steeply spill every bucket backward?",
+      "hook": "Volumetric lift scales as D³ × RPM × fill factor —",
+      "key_stat": "A 1.0 m diameter Archimedes screw (35 RPM, 30° tilt, 65.2% fill) lifts 190.3 liters/sec (11,418 L/min!) continuously — swallowing fish and twigs whole with zero clogging!",
+      "blurb": "Archimedes screw pump discharge and lift-head calculator comparing diameter, RPM, tilt angle, and power needed.",
+      "parent": "HydroAuditSeries",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "NL",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1577,
+      "slug": "vis-viva-comet-perihelion-aphelion-speed",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Vis-Viva Equation: Why Halley's Comet Races 60× Faster Past the Sun Than Beyond Neptune",
+      "question": "When a comet plunges from deep space past Earth's orbit, what exact velocity equation snaps it from a lazy crawl to 54 km/s?",
+      "hook": "Exact vis-viva v = √(GM · (2/r − 1/a)) —",
+      "key_stat": "Halley's Comet (a = 17.8 AU, e = 0.967) crawls at just 0.91 km/s at aphelion beyond Neptune (35.1 AU) — then whips around perihelion (0.59 AU) at 54.5 km/s, a 60.0× speed explosion!",
+      "blurb": "Exact Keplerian vis-viva orbital velocity calculator comparing perihelion sprint vs. aphelion crawl across eccentricity e.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "GB",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1578,
+      "slug": "bessel-ellipsoid-geodetic-vs-geocentric-lat",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Geodetic vs. Geocentric Latitude: Why Plumb Lines Miss Earth's Exact Center by 21 km",
+      "question": "If you stand at 45°N latitude on our squashed spinning Earth, by how many arcminutes does your gravity plumb line miss Earth's geometric center?",
+      "hook": "Exact flattening relation tan(φ_c) = (1 − f)² · tan(φ_g) —",
+      "key_stat": "Because Earth flattens at the poles (WGS84 f = 1/298.257, 21.4 km shorter polar radius!), at 45°N your plumb line misses Earth's center by 11.54 arcminutes (0.192°) — shifting surface north/south maps by 21.4 km!",
+      "blurb": "Exact WGS84 ellipsoid calculator comparing geodetic (map/GPS) latitude vs. geocentric latitude toward Earth's center.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "DE",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1579,
+      "slug": "snell-atmospheric-refraction-sunset-arcmin",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Bennett Sunset Refraction: Why the Sun You Watch Touch the Sea Already Set Minutes Ago",
+      "question": "When the glowing orange disk kisses the ocean horizon, how many arcminutes is the real geometric Sun already hidden BELOW the horizon?",
+      "hook": "Exact Bennett (1982) formula lifts horizon objects +34 arcminutes —",
+      "key_stat": "At sea level (1,013 hPa, 10 °C), atmospheric bending lifts the apparent Sun by ~34.5 arcminutes — wider than the Sun's entire 32′ disk! You watch a full ghost Sun for ~2.3 extra minutes after sunset!",
+      "blurb": "Exact Bennett (1982) astronomical atmospheric refraction calculator scaled for air pressure and temperature across altitude angles.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "GB",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1580,
+      "slug": "titius-bode-planetary-spacing-log-residuals",
+      "chunk": 148,
+      "section": "EH",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+      "title": "Titius–Bode Law: Why a Simple 1766 Pattern Predicted Ceres & Uranus — Then Failed on Neptune",
+      "question": "How closely does the 1766 doubling rule a = 0.4 + 0.3 × 2^n match every real planet orbit in our Solar System?",
+      "hook": "Predicts Mercury through Uranus within 5% — then misses Neptune by 29% —",
+      "key_stat": "Titius–Bode nails Earth (1.00 vs 1.00 AU), Jupiter (5.20 vs 5.20 AU), Saturn (10.0 vs 9.54 AU), and Uranus (19.6 vs 19.2 AU) — yet bombs catastrophically on Neptune (38.8 vs 30.1 AU)!",
+      "blurb": "Exact Titius–Bode (1766) orbital-spacing residual audit comparing predicted vs. actual semi-major axes from Mercury to Neptune.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "GB",
+        "US"
+      ],
+      "tone": "terra",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

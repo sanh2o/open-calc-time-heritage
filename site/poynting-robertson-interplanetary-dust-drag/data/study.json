@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1574,
+    "slug": "poynting-robertson-interplanetary-dust-drag",
+    "title": "Poynting–Robertson Drag: How Plain Sunlight Slowly Spirals Asteroids' Dust Into the Sun",
+    "question": "If sunlight pushes tiny dust grains outward, how does relativistic aberration make them lose orbital energy and spiral straight into the Sun?",
+    "parent": "ScienceLedger",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 μm @ Earth (1 AU)",
+      "radiusUm": 1,
+      "startAu": 1.0
+    },
+    {
+      "name": "10 μm @ Earth (1 AU)",
+      "radiusUm": 10,
+      "startAu": 1.0
+    },
+    {
+      "name": "100 μm @ Earth",
+      "radiusUm": 100,
+      "startAu": 1.0
+    },
+    {
+      "name": "10 μm @ Asteroid (3 AU)",
+      "radiusUm": 10,
+      "startAu": 3.0
+    },
+    {
+      "name": "10 μm @ Jupiter (5.2)",
+      "radiusUm": 10,
+      "startAu": 5.2
+    },
+    {
+      "name": "1 mm Pebble @ 1 AU",
+      "radiusUm": 1000,
+      "startAu": 1.0
+    }
+  ]
+}

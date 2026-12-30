@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1575,
+    "slug": "heyman-masonry-arch-minimum-thickness-107",
+    "title": "Heyman's Masonry Arch Limit (t/R ≥ 0.107): Exact Secret Behind 2,000-Year-Old Roman Bridges",
+    "question": "Without a single steel rod or drop of tensile glue, how thin can a semicircular stone arch be before it collapses in four hinges?",
+    "parent": "ExecutableStandards",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "FR",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Razor Thin (0.09)",
+      "radiusM": 10,
+      "thickM": 0.9
+    },
+    {
+      "name": "Exact Limit (0.108)",
+      "radiusM": 10,
+      "thickM": 1.08
+    },
+    {
+      "name": "Gothic Safe (0.15)",
+      "radiusM": 10,
+      "thickM": 1.5
+    },
+    {
+      "name": "Roman 2× (0.215)",
+      "radiusM": 10,
+      "thickM": 2.15
+    },
+    {
+      "name": "Pont du Gard (12m)",
+      "radiusM": 12,
+      "thickM": 2.4
+    },
+    {
+      "name": "Small Door (1.5m)",
+      "radiusM": 1.5,
+      "thickM": 0.3
+    }
+  ]
+}

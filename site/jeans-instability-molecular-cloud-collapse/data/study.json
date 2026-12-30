@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1573,
+    "slug": "jeans-instability-molecular-cloud-collapse",
+    "title": "Jeans Mass Star Birth: Why Cold 10 K Dust Clouds Collapse While Warm Gas Floats Forever",
+    "question": "How much gas must gather inside a nebula before gravity finally crushes internal heat pressure to spark a brand-new star?",
+    "parent": "ScienceLedger",
+    "section": "EH",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cold Core (10K, 10⁴)",
+      "tempK": 10,
+      "logNumDens": 4
+    },
+    {
+      "name": "Dense Core (10K, 10⁵)",
+      "tempK": 10,
+      "logNumDens": 5
+    },
+    {
+      "name": "Warm Cloud (30K, 10⁴)",
+      "tempK": 30,
+      "logNumDens": 4
+    },
+    {
+      "name": "Hot H II (100K, 10⁴)",
+      "tempK": 100,
+      "logNumDens": 4
+    },
+    {
+      "name": "Diffuse ISM (100K, 10²)",
+      "tempK": 100,
+      "logNumDens": 2
+    },
+    {
+      "name": "Early Pop-III (200K,10⁴)",
+      "tempK": 200,
+      "logNumDens": 4
+    }
+  ]
+}
