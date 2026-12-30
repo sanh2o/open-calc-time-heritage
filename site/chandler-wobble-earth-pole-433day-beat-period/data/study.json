@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1675,
+    "slug": "chandler-wobble-earth-pole-433day-beat-period",
+    "title": "Chandler Wobble Beat: Why Earth's North Pole Traces a 6.4-Year Daisy Spiral",
+    "question": "Earth's axis wobbles freely every 433 days while oceans slosh every 365 days — what giant beat cycle emerges when those two rhythms interfere?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Rigid Earth (305 d)",
+      "chandlerDays": 305,
+      "annualDays": 365.25
+    },
+    {
+      "name": "Real Elastic (433 d)",
+      "chandlerDays": 433,
+      "annualDays": 365.25
+    },
+    {
+      "name": "Soft Mantle (460 d)",
+      "chandlerDays": 460,
+      "annualDays": 365.25
+    },
+    {
+      "name": "Closer (400 d)",
+      "chandlerDays": 400,
+      "annualDays": 365.25
+    },
+    {
+      "name": "Lunar Nodal (410 d)",
+      "chandlerDays": 410,
+      "annualDays": 365.25
+    },
+    {
+      "name": "Longer (500 d)",
+      "chandlerDays": 500,
+      "annualDays": 365.25
+    }
+  ]
+}

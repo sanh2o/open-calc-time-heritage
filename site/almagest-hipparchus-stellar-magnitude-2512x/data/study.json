@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1672,
+    "slug": "almagest-hipparchus-stellar-magnitude-2512x",
+    "title": "Pogson Stellar Magnitude Scale: Why 5 Magnitudes Equal EXACTLY 100× Brightness",
+    "question": "Hipparchus ranked stars 1st to 6th magnitude by eye 2,100 years ago — how did Norman Pogson formalize that ancient logarithmic guess into exact 2.512× steps?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1-Mag Step (Δ=1)",
+      "deltaMag": 1
+    },
+    {
+      "name": "5-Mag Step (100×)",
+      "deltaMag": 5
+    },
+    {
+      "name": "Vega→Eye (Δ=6)",
+      "deltaMag": 6
+    },
+    {
+      "name": "Sirius→Moon (11.2)",
+      "deltaMag": 11.2
+    },
+    {
+      "name": "Vega→JWST (Δ=30)",
+      "deltaMag": 30
+    },
+    {
+      "name": "Sun→Full Moon (14)",
+      "deltaMag": 14
+    }
+  ]
+}

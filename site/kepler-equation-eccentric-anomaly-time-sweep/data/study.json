@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1680,
+    "slug": "kepler-equation-eccentric-anomaly-time-sweep",
+    "title": "Kepler's Equation (M = E − e·sin E): Predicting Exact Planet Position Since 1609",
+    "question": "A comet orbits faster near the Sun and slower far away — how many degrees ahead of its average clock does it race at quarter-orbit?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Circle (e=0, 90°)",
+      "ecc": 0,
+      "meanDeg": 90
+    },
+    {
+      "name": "Earth (0.0167, 90°)",
+      "ecc": 0.0167,
+      "meanDeg": 90
+    },
+    {
+      "name": "Mars (0.093, 90°)",
+      "ecc": 0.093,
+      "meanDeg": 90
+    },
+    {
+      "name": "Mercury (0.206, 90°)",
+      "ecc": 0.206,
+      "meanDeg": 90
+    },
+    {
+      "name": "Asteroid (0.45, 90°)",
+      "ecc": 0.45,
+      "meanDeg": 90
+    },
+    {
+      "name": "Comet (0.75, 45°)",
+      "ecc": 0.75,
+      "meanDeg": 45
+    }
+  ]
+}

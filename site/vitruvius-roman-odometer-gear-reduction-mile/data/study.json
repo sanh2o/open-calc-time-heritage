@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1677,
+    "slug": "vitruvius-roman-odometer-gear-reduction-mile",
+    "title": "Vitruvius Roman Odometer: Counting Exact Miles With One Dropping Pebble",
+    "question": "How did Roman engineers measure exact road miles around 25 BCE using only wooden wagon wheels and a box of pebbles?",
+    "parent": "KnowledgeAtlas",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "GB",
+      "EG"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Vitruvius (1.178 m)",
+      "wheelDiamM": 1.178,
+      "teeth": 400
+    },
+    {
+      "name": "Small Cart (0.9 m)",
+      "wheelDiamM": 0.9,
+      "teeth": 400
+    },
+    {
+      "name": "Large Wagon (1.4 m)",
+      "wheelDiamM": 1.4,
+      "teeth": 400
+    },
+    {
+      "name": "Modern km (1.0 m)",
+      "wheelDiamM": 1.0,
+      "teeth": 318
+    },
+    {
+      "name": "UK Mile (1.178 m)",
+      "wheelDiamM": 1.178,
+      "teeth": 435
+    },
+    {
+      "name": "Short Lap (100 t)",
+      "wheelDiamM": 1.178,
+      "teeth": 100
+    }
+  ]
+}

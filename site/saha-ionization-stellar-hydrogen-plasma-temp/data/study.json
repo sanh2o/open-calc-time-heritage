@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1673,
+    "slug": "saha-ionization-stellar-hydrogen-plasma-temp",
+    "title": "Saha Ionization Cliff: Why Stars Flip From Dark Neutral Gas to Glowing Plasma",
+    "question": "Hydrogen takes 13.6 eV to ionize (158,000 K!) — so why do stars hit 50% ionized hydrogen all the way down at just 9,600 K?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sun (5,800 K)",
+      "tempK": 5800
+    },
+    {
+      "name": "F-Star (7,000 K)",
+      "tempK": 7000
+    },
+    {
+      "name": "Sirius A (9,600 K)",
+      "tempK": 9600
+    },
+    {
+      "name": "A0 Hot (11,000 K)",
+      "tempK": 11000
+    },
+    {
+      "name": "B-Star (14,000 K)",
+      "tempK": 14000
+    },
+    {
+      "name": "O-Star (25,000 K)",
+      "tempK": 25000
+    }
+  ]
+}

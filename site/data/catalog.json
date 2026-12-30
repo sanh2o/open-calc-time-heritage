@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (130)",
-  "count": 130,
+  "title": "Time, Calendars & Heritage Studies (140)",
+  "count": 140,
   "studies": [
     {
       "num": 175,
@@ -3349,6 +3349,276 @@
         "US"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1671,
+      "slug": "hubble-expansion-recession-redshift-distance",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Hubble–Lemaître Expansion: Recession Speed & Lookback Horizon From Redshift z",
+      "question": "If a galaxy's light arrives stretched by redshift z = 0.10, how far away is it and how fast is space carrying it away from Earth?",
+      "hook": "v = H₀ · d gives 70 km/s per megaparsec —",
+      "key_stat": "Using H₀ = 70 km/s/Mpc, redshift z = 0.10 puts a galaxy 428 Mpc (1.40 billion light-years!) away receding at ~30,000 km/s — while the Hubble radius c/H₀ sits near 13.97 billion light-years!",
+      "blurb": "Interactive Hubble–Lemaître law calculator converting low-redshift z into recession velocity, distance (Mpc & Gly), and lookback time.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1672,
+      "slug": "almagest-hipparchus-stellar-magnitude-2512x",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Pogson Stellar Magnitude Scale: Why 5 Magnitudes Equal EXACTLY 100× Brightness",
+      "question": "Hipparchus ranked stars 1st to 6th magnitude by eye 2,100 years ago — how did Norman Pogson formalize that ancient logarithmic guess into exact 2.512× steps?",
+      "hook": "F₁ / F₂ = 100^((m₂ − m₁) / 5) —",
+      "key_stat": "Every 1-magnitude step multiplies starlight by 2.512× (100^(1/5)): Vega (m = 0) outshines the faintest naked-eye star (m = 6) by 251×, the Full Moon (m = −12.7) by 120,000×, and the Sun (m = −26.7) by 48 billion×!",
+      "blurb": "Exact Pogson (1856) astronomical magnitude-to-flux-ratio calculator bridging naked-eye stars, planets, Hubble, and JWST.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1673,
+      "slug": "saha-ionization-stellar-hydrogen-plasma-temp",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Saha Ionization Cliff: Why Stars Flip From Dark Neutral Gas to Glowing Plasma",
+      "question": "Hydrogen takes 13.6 eV to ionize (158,000 K!) — so why do stars hit 50% ionized hydrogen all the way down at just 9,600 K?",
+      "hook": "Huge thermal entropy factor overwhelms Boltzmann energy —",
+      "key_stat": "Under the exact Saha equation (n = 10²⁰ m⁻³), hydrogen jumps from 4.7% ionized at 7,000 K straight to 70.2% at 9,600 K and 99.8% at 14,000 K — carving the exact B–A–F–G stellar spectral classes!",
+      "blurb": "Interactive Saha (1920) stellar hydrogen ionization-fraction calculator showing the sharp phase cliff around 9,600 K.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1674,
+      "slug": "hawking-radiation-black-hole-evaporation-yr",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Hawking Radiation Clock: Why Tiny Black Holes Explode While Giant Ones Outlive Stars",
+      "question": "If a solar-mass black hole radiates barely 60 nanokelvin, how steeply does shrinking mass speed up its evaporation?",
+      "hook": "Evaporation time explodes as Mass³ (t ∝ M³) —",
+      "key_stat": "A 1-solar-mass black hole survives 2.1 × 10⁶⁷ years (10⁵⁷× longer than the universe!) — yet a tiny 1-million-tonne primordial black hole blasts away completely in just 2,667 years!",
+      "blurb": "Exact Hawking temperature and evaporation-lifetime log-scale calculator spanning primordial to supermassive black holes.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1675,
+      "slug": "chandler-wobble-earth-pole-433day-beat-period",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Chandler Wobble Beat: Why Earth's North Pole Traces a 6.4-Year Daisy Spiral",
+      "question": "Earth's axis wobbles freely every 433 days while oceans slosh every 365 days — what giant beat cycle emerges when those two rhythms interfere?",
+      "hook": "1/T_beat = 1/365.25 − 1/433.0 —",
+      "key_stat": "Beating the annual 365.25-day weather cycle against Earth's elastic 433-day Chandler wobble yields a slow 6.40-year (2,337-day) spiral — shifting the geographic North Pole across ~9 meters on the ice!",
+      "blurb": "Exact beat-frequency calculator linking Earth's 365.25-day seasonal forcing to the elastic 433-day Chandler wobble.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1676,
+      "slug": "milankovitch-eccentricity-aphelion-solar-pct",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Orbital Eccentricity Swing: Why Earth Gets 6.9% Less Sunlight Every July",
+      "question": "Earth's orbit is nearly a circle (e = 0.0167) — how strongly does even that tiny oval swing solar power from January to July?",
+      "hook": "F_peri / F_aph = ((1 + e) / (1 − e))² ≈ 1 + 4e —",
+      "key_stat": "Today's tiny e = 0.0167 gives Earth +6.9% stronger sunlight in January than July! When Jupiter nudges Earth's eccentricity up to e = 0.058 (every 100 kyr), that seasonal swing explodes straight to +26.2%!",
+      "blurb": "Exact inverse-square solar-flux swing calculator across planetary orbital eccentricities (Earth, Mars, Mercury, and ancient Milankovitch peaks).",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "NO",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1677,
+      "slug": "vitruvius-roman-odometer-gear-reduction-mile",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Vitruvius Roman Odometer: Counting Exact Miles With One Dropping Pebble",
+      "question": "How did Roman engineers measure exact road miles around 25 BCE using only wooden wagon wheels and a box of pebbles?",
+      "hook": "Exact integer gear ratio 400 × wheel circumference —",
+      "key_stat": "Vitruvius's 4-foot Roman wheel (C = 3.70 m) spinning 400 turns drops one pebble every exact 1,480 meters — matching the historical Roman mile (mille passus) to within 0.07%!",
+      "blurb": "Interactive ancient Vitruvian odometer gear-ratio calculator verifying how a single-tooth peg & 400-tooth wheel counted exact Roman miles.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "GB",
+        "EG"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1678,
+      "slug": "aberration-of-starlight-bradley-20-5-arcsec",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Aberration of Starlight (20.5″): First Direct Proof That Earth Moves Around the Sun",
+      "question": "Why does rain fall sideways when you run with an umbrella — and how did James Bradley measure Earth's 29.8 km/s orbit from starlight in 1728?",
+      "hook": "θ = v / c × 206,265″ gives EXACTLY 20.5 arcseconds —",
+      "key_stat": "Earth racing at 29.78 km/s through vertical starlight tilts every telescope forward by exact θ = 20.49 arcseconds — proving heliocentrism directly 110 years BEFORE the first stellar parallax was seen!",
+      "blurb": "Exact stellar-aberration tilt calculator comparing Earth, Mercury, Venus, Mars, and Jupiter orbital speeds.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "EU",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1679,
+      "slug": "pyramidal-ramp-slope-sled-friction-manpower",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Pyramid Sled Physics: How Wet Sand Cut Hauling Crew Size in Half",
+      "question": "Pulling a 2.5-tonne limestone block up a 7° Great Pyramid ramp takes brutal manpower — how dramatically did pouring water on sand shrink the team?",
+      "hook": "Force = m·g·(sin θ + μ · cos θ) —",
+      "key_stat": "Hauling a 2.5-tonne stone up a 7° ramp over dry sand (μ = 0.60) demands 17.6 kN (71 pullers @ 250 N) — wetting the sand (μ = 0.30, Fall et al. 2014!) slashes force 41% straight down to 10.3 kN (42 pullers!)",
+      "blurb": "First-principles ancient-engineering inclined-plane sled friction calculator verifying wet-sand lubrication savings at Giza.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EG",
+        "IN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1680,
+      "slug": "kepler-equation-eccentric-anomaly-time-sweep",
+      "chunk": 158,
+      "section": "ER",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+      "title": "Kepler's Equation (M = E − e·sin E): Predicting Exact Planet Position Since 1609",
+      "question": "A comet orbits faster near the Sun and slower far away — how many degrees ahead of its average clock does it race at quarter-orbit?",
+      "hook": "Exact Newton–Raphson solution to M = E − e·sin E —",
+      "key_stat": "Solving Kepler's transcendental equation at mean anomaly M = 90°: Earth (e = 0.0167) runs barely 1.9° ahead of a steady circle — whereas eccentric Mars (e = 0.093) leads +10.6°, and Mercury (e = 0.206) leaps +23.0° ahead!",
+      "blurb": "Exact Newton–Raphson Kepler's equation solver converting mean time anomaly M into eccentric E, true anomaly ν, and equation-of-center lead.",
+      "parent": "ScienceLedger",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN",
+        "US"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

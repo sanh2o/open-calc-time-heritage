@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1671,
+    "slug": "hubble-expansion-recession-redshift-distance",
+    "title": "Hubble–Lemaître Expansion: Recession Speed & Lookback Horizon From Redshift z",
+    "question": "If a galaxy's light arrives stretched by redshift z = 0.10, how far away is it and how fast is space carrying it away from Earth?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Virgo Cluster (0.004)",
+      "z": 0.004,
+      "h0": 70
+    },
+    {
+      "name": "Coma (z=0.023)",
+      "z": 0.023,
+      "h0": 70
+    },
+    {
+      "name": "Nearby QSO (z=0.10)",
+      "z": 0.1,
+      "h0": 70
+    },
+    {
+      "name": "Mid z=0.30",
+      "z": 0.3,
+      "h0": 70
+    },
+    {
+      "name": "Planck H₀ (67.4)",
+      "z": 0.1,
+      "h0": 67.4
+    },
+    {
+      "name": "SH0ES H₀ (73.0)",
+      "z": 0.1,
+      "h0": 73.0
+    }
+  ]
+}

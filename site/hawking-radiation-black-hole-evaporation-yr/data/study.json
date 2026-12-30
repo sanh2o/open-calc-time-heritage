@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1674,
+    "slug": "hawking-radiation-black-hole-evaporation-yr",
+    "title": "Hawking Radiation Clock: Why Tiny Black Holes Explode While Giant Ones Outlive Stars",
+    "question": "If a solar-mass black hole radiates barely 60 nanokelvin, how steeply does shrinking mass speed up its evaporation?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10⁶ Tonne Primordial",
+      "logMassKg": 9
+    },
+    {
+      "name": "10¹¹ kg (~13 Gyr!)",
+      "logMassKg": 11.2
+    },
+    {
+      "name": "Everest (10¹⁴ kg)",
+      "logMassKg": 14
+    },
+    {
+      "name": "Moon (7×10²² kg)",
+      "logMassKg": 22.86
+    },
+    {
+      "name": "Sun (2×10³⁰ kg)",
+      "logMassKg": 30.3
+    },
+    {
+      "name": "Sgr A* (4×10⁶ M☉)",
+      "logMassKg": 36.9
+    }
+  ]
+}

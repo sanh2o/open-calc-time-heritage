@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1676,
+    "slug": "milankovitch-eccentricity-aphelion-solar-pct",
+    "title": "Orbital Eccentricity Swing: Why Earth Gets 6.9% Less Sunlight Every July",
+    "question": "Earth's orbit is nearly a circle (e = 0.0167) — how strongly does even that tiny oval swing solar power from January to July?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "NO",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Circular (e=0)",
+      "ecc": 0
+    },
+    {
+      "name": "Earth Now (0.0167)",
+      "ecc": 0.0167
+    },
+    {
+      "name": "Milankovitch (0.058)",
+      "ecc": 0.058
+    },
+    {
+      "name": "Mars (e=0.093)",
+      "ecc": 0.093
+    },
+    {
+      "name": "Mercury (e=0.206)",
+      "ecc": 0.206
+    },
+    {
+      "name": "Pluto (e=0.249)",
+      "ecc": 0.249
+    }
+  ]
+}

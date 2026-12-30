@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1679,
+    "slug": "pyramidal-ramp-slope-sled-friction-manpower",
+    "title": "Pyramid Sled Physics: How Wet Sand Cut Hauling Crew Size in Half",
+    "question": "Pulling a 2.5-tonne limestone block up a 7° Great Pyramid ramp takes brutal manpower — how dramatically did pouring water on sand shrink the team?",
+    "parent": "KnowledgeAtlas",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "EG",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dry Sand (7°, μ=0.60)",
+      "massKg": 2500,
+      "slopeDeg": 7,
+      "mu": 0.6
+    },
+    {
+      "name": "Wet Sand (7°, μ=0.30)",
+      "massKg": 2500,
+      "slopeDeg": 7,
+      "mu": 0.3
+    },
+    {
+      "name": "Flat Wet (0°, μ=0.30)",
+      "massKg": 2500,
+      "slopeDeg": 0,
+      "mu": 0.3
+    },
+    {
+      "name": "Steep Wet (15°, 0.30)",
+      "massKg": 2500,
+      "slopeDeg": 15,
+      "mu": 0.3
+    },
+    {
+      "name": "Granite King (50 t)",
+      "massKg": 50000,
+      "slopeDeg": 7,
+      "mu": 0.3
+    },
+    {
+      "name": "Soaked (7°, μ=0.45)",
+      "massKg": 2500,
+      "slopeDeg": 7,
+      "mu": 0.45
+    }
+  ]
+}

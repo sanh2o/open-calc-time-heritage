@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1678,
+    "slug": "aberration-of-starlight-bradley-20-5-arcsec",
+    "title": "Aberration of Starlight (20.5″): First Direct Proof That Earth Moves Around the Sun",
+    "question": "Why does rain fall sideways when you run with an umbrella — and how did James Bradley measure Earth's 29.8 km/s orbit from starlight in 1728?",
+    "parent": "ScienceLedger",
+    "section": "ER",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VIII",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "EU",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mercury (47.4 km/s)",
+      "orbKms": 47.36
+    },
+    {
+      "name": "Venus (35.0 km/s)",
+      "orbKms": 35.02
+    },
+    {
+      "name": "Earth (29.8 km/s)",
+      "orbKms": 29.78
+    },
+    {
+      "name": "Mars (24.1 km/s)",
+      "orbKms": 24.07
+    },
+    {
+      "name": "Jupiter (13.1 km/s)",
+      "orbKms": 13.07
+    },
+    {
+      "name": "Saturn (9.7 km/s)",
+      "orbKms": 9.68
+    }
+  ]
+}
