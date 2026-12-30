@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1479,
+    "slug": "kamal-arab-navigation-knot-latitude-arcmin",
+    "title": "Indian Ocean Kamal Navigation: A Wood Card & Knotted String Good to ±30 Nautical Miles",
+    "question": "Before sextants or GPS, medieval Arab and Indian mariners held a rectangular wood card between their teeth and sighted Polaris — how accurate is one millimeter of string error?",
+    "parent": "IndiaGeoHarness",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "OM",
+      "YE"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Kozhikode (25 cm)",
+      "cardCm": 5.0,
+      "stringCm": 25.0,
+      "slipMm": 2
+    },
+    {
+      "name": "Goa (18 cm)",
+      "cardCm": 5.0,
+      "stringCm": 18.0,
+      "slipMm": 2
+    },
+    {
+      "name": "Mumbai (14.5 cm)",
+      "cardCm": 5.0,
+      "stringCm": 14.5,
+      "slipMm": 2
+    },
+    {
+      "name": "Muscat (11.5 cm)",
+      "cardCm": 5.0,
+      "stringCm": 11.5,
+      "slipMm": 2
+    },
+    {
+      "name": "Sloppy Slip (10 mm)",
+      "cardCm": 5.0,
+      "stringCm": 18.0,
+      "slipMm": 10
+    },
+    {
+      "name": "Small Card (3 cm)",
+      "cardCm": 3.0,
+      "stringCm": 15.0,
+      "slipMm": 2
+    }
+  ]
+}

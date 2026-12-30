@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1480,
+    "slug": "egyptian-nilometer-sha-slope-silt-accretion",
+    "title": "Nile Silt Accretion Clock: Why a 1 mm/yr Deposit Shifts Ancient Flood Markers by 3 Meters",
+    "question": "If annual monsoon silt raised Egypt's Nile floodplain by ~1 mm every year for 3,000 years, how wildly does a fixed stone Nilometer drift against reality?",
+    "parent": "KnowledgeAtlas",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "EG",
+      "GLOBAL",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Nile (0.6 mm/y)",
+      "rateMmYr": 0.6,
+      "years": 3000
+    },
+    {
+      "name": "Typical Nile (1.0)",
+      "rateMmYr": 1.0,
+      "years": 3000
+    },
+    {
+      "name": "Fast Delta (1.8 mm/y)",
+      "rateMmYr": 1.8,
+      "years": 3000
+    },
+    {
+      "name": "1,000 Yr Shift",
+      "rateMmYr": 1.0,
+      "years": 1000
+    },
+    {
+      "name": "5,000 Yr Shift",
+      "rateMmYr": 1.0,
+      "years": 5000
+    },
+    {
+      "name": "Indus Floodplain (1.5)",
+      "rateMmYr": 1.5,
+      "years": 4000
+    }
+  ]
+}

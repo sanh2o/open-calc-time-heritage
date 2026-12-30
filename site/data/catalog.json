@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-time-heritage",
   "theme": "Time, calendars & lore",
-  "title": "Time, Calendars & Heritage Studies (110)",
-  "count": 110,
+  "title": "Time, Calendars & Heritage Studies (120)",
+  "count": 120,
   "studies": [
     {
       "num": 175,
@@ -2812,6 +2812,275 @@
       "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1471,
+      "slug": "lunar-standstill-major-minor-azimuth-swing",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "18.6-Year Lunar Standstill: Why the Moon Swings 20° Wider Than the Sun at Stonehenge",
+      "question": "Every 18.6 years, the full moon rises noticeably farther north and south than the solstice sun ever does — how wide is that celestial azimuth swing at your latitude?",
+      "hook": "Moon's ±5.14° orbital tilt adds to Earth's 23.44° obliquity",
+      "key_stat": "At Stonehenge's latitude (51.2°N), the sun never rises more than 39.7° north of east at summer solstice. During a Major Lunar Standstill (±28.58° declination), the moon swings all the way to 50.1° north of east — a dramatic +10.4° overshoot past the sun's outermost point every 18.6 years!",
+      "blurb": "Spherical-astronomy lunar standstill azimuth calculator comparing Minor (±18.30°), Solar Solstice (±23.44°), and Major (±28.58°) moonrise bearings across latitude.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "IN",
+        "PE"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1472,
+      "slug": "ancient-siege-battering-ram-pendulum-impulse",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Siege Battering-Ram Physics: Converting a 2-Tonne Log Into 300 kN of Masonry-Cracking Impact",
+      "question": "If 20 soldiers swing a 1.5-tonne oak battering ram back 45° on 4 m ropes, how many kilojoules of kinetic energy and peak stopping force slam into a timber castle gate?",
+      "hook": "Pendulum drop KE = m·g·L·(1 − cos θ) converts muscle patience",
+      "key_stat": "Swinging a 1,500 kg oak ram on 4.0 m ropes back 45° delivers 17.2 kJ of kinetic energy at 4.79 m/s — crashing into an iron-bound gate over a 4 cm stopping crush for a massive 431 kN (44 tonnes-force!) average impact blow, beating bare fists by >500×!",
+      "blurb": "Classical suspended siege battering-ram pendulum calculator computing drop height, impact speed, kinetic energy (kJ), and stopping impulse force (kN).",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "EG",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1473,
+      "slug": "roman-concrete-pozzolana-seawater-cure-yr",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Roman Marine Concrete vs. Modern Steel-Rebar: The 2,000-Year Saltwater Lifespan Gap",
+      "question": "Why do 2,000-year-old Roman harbors at Caesarea and Pozzuoli stay rock-solid in Mediterranean surf while modern reinforced piers spall apart inside 60 years?",
+      "hook": "Fick's chloride diffusion depth scales as √t — reaching modern",
+      "key_stat": "Under Fick's second-law chloride diffusion x = 2·√(D·t)·erfinv(1 − C_crit/C_s), modern steel rebar buried 50 mm deep corrodes once saltwater reaches it in just 6.0 years at D = 5×10⁻¹² m²/s (or 68 years with silica-fume 75 mm cover at D = 1×10⁻¹² m²/s)! Unreinforced Roman pozzolana concrete contains zero iron rebar — eliminating chloride corrosion entirely across 2,000+ years!",
+      "blurb": "Fickian chloride-ingress durability calculator comparing years until steel-rebar corrosion spalling across cover thickness, concrete diffusivity, and rebar-free Roman concrete.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "EG",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1474,
+      "slug": "medieval-bell-foundry-tuning-radius-pitch",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Church Bell Scaling Law: Why Dropping Pitch One Octave Multiplies Bronze Weight 8×",
+      "question": "If a cathedral bell sounding middle C (261.6 Hz) weighs 2.5 tonnes, how much molten bronze does the foundry need to cast a bass bell exactly one octave lower?",
+      "hook": "Geometric similarity gives f ∝ 1/D and mass M ∝ D³ — forcing",
+      "key_stat": "Under exact Rayleigh acoustic similarity (f ∝ 1 / D, M ∝ D³), lowering a bell's pitch by ONE octave (halving frequency from 262 Hz to 131 Hz) requires doubling diameter — multiplying molten bronze weight by EXACTLY 8× from 2.5 tonnes straight to a massive 20 tonnes!",
+      "blurb": "Exact geometric bell-foundry acoustic scaling calculator computing required diameter, wall thickness, and bronze mass (tonnes) across target pitch (Hz).",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "GB",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1475,
+      "slug": "pythagorean-groma-survey-right-angle-drift",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Roman Groma Grid Error: How a 0.2° Right-Angle Slip Misses a Town Gate by 35 Meters",
+      "question": "Roman surveyors laid out straight roads and rectangular centuriation farms using hanging plumb-bobs — how far off target does a tiny 0.2° twist drift over 10 kilometers?",
+      "hook": "Lateral drift Δy = L · sin(θ) turns sub-degree human eye limits",
+      "key_stat": "Using a hanging-plumb-bob groma, a seemingly invisible 0.2° right-angle error drifts just 3.5 m across 1 km — yet stretch that Roman road 10 km across a valley and you miss the far city gate by 34.9 meters! By contrast, precision 0.01° modern total stations drift just 1.75 m!",
+      "blurb": "Ancient surveying angular-drift calculator comparing lateral closure error (m) across distance (km) and instrument error (degrees / arcminutes).",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "IN",
+        "EG"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1476,
+      "slug": "thermoluminescence-kiln-ceramic-dose-clock",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Thermoluminescence Pottery Dating: How Wet Soil Silently Makes Clay Look 20% Older",
+      "question": "If archaeologists date ancient fired pottery via trapped radiation dose t = D_e / D_annual, how much error sneaks in when soil moisture shields cosmic gamma rays?",
+      "hook": "Moisture absorbs radiation — raising calculated ceramic age roughly",
+      "key_stat": "If a 3,000-year-old clay sherd absorbed 9.0 Gy of radiation (annual dry dose = 3.0 mGy/yr), assuming bone-dry soil gives 3,000 yrs — yet realistic 20% wet burial soil attenuates annual dose ~19%, stretching apparent ceramic age by +700 years to 3,704 yrs!",
+      "blurb": "Thermoluminescence (TL) pottery-dating calculator illustrating how environmental soil moisture attenuates annual radiation dose rate and shifts apparent age.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "EG",
+        "CN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1477,
+      "slug": "diophantine-epact-easter-computus-35-day",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Gregorian Easter Computus: Exact Modular Date Across the 35-Day Window (Mar 22 – Apr 25)",
+      "question": "Why does Easter jump wildly between March 22 and April 25 — hitting March 22 only once every century or two while clustering around April 16?",
+      "hook": "The Anonymous Gregorian Algorithm encodes exact Metonic + solar",
+      "key_stat": "Using the exact Meeus/Anonymous Gregorian Computus, Easter jumps across a 35-day window: hitting ultra-rare March 22 (1818, 2285 — 0.48% frequency!), April 16–19 peak cluster (~4.0% each), and ultra-rare April 25 (1943, 2038 — 0.73% frequency!)!",
+      "blurb": "Exact Anonymous Gregorian Computus calculator determining Easter Sunday's day-offset inside the 35-day window (Mar 22 = Day 1 … Apr 25 = Day 35) for any year 1900–2299.",
+      "parent": "PanchangAudit",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "GB",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1478,
+      "slug": "greek-stadium-acoustics-epidaurus-seat-filter",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Epidaurus Amphitheater Acoustics: How Limestone Steps Mute Low Murmurs Under 500 Hz",
+      "question": "How can 14,000 spectators at ancient Epidaurus hear a coin drop on stage 60 meters away while wind and crowd rumble quietly vanish?",
+      "hook": "Periodic stepped seating acts as a Bragg acoustic notch filter near",
+      "key_stat": "At Epidaurus (row pitch d ≈ 0.75 m, speed of sound 343 m/s), Bragg diffraction off limestone risers creates destructive interference around f_notch = c / (2·d) ≈ 229 Hz (suppressing <500 Hz wind & crowd rumble by up to 20 dB!) while letting crisp 1,000–4,000 Hz speech soar cleanly across 60 m!",
+      "blurb": "Acoustic Bragg diffraction filter calculator estimating the low-frequency crowd-rumble notch frequency and speech-clarity band across stepped amphitheater row pitch.",
+      "parent": "ANS",
+      "places": [
+        "GLOBAL",
+        "EU",
+        "EG",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1479,
+      "slug": "kamal-arab-navigation-knot-latitude-arcmin",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Indian Ocean Kamal Navigation: A Wood Card & Knotted String Good to ±30 Nautical Miles",
+      "question": "Before sextants or GPS, medieval Arab and Indian mariners held a rectangular wood card between their teeth and sighted Polaris — how accurate is one millimeter of string error?",
+      "hook": "Tangent geometry θ = 2·arctan(h/(2L)) maps Polaris altitude",
+      "key_stat": "Sighting Polaris with a 5.0 cm tall kamal wood card held on a 25 cm knotted string yields 11.4°N latitude (near Kozhikode!). A tiny 2 mm hand-slip shifts measured altitude by just 0.09° — drifting only 5.4 nautical miles across the entire Arabian Sea!",
+      "blurb": "Exact trigonometric kamal celestial-navigation calculator converting wood-card height, string length, and hand slip (mm) into Polaris latitude and nautical-mile error.",
+      "parent": "IndiaGeoHarness",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "OM",
+        "YE"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1480,
+      "slug": "egyptian-nilometer-sha-slope-silt-accretion",
+      "chunk": 138,
+      "section": "DX",
+      "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+      "title": "Nile Silt Accretion Clock: Why a 1 mm/yr Deposit Shifts Ancient Flood Markers by 3 Meters",
+      "question": "If annual monsoon silt raised Egypt's Nile floodplain by ~1 mm every year for 3,000 years, how wildly does a fixed stone Nilometer drift against reality?",
+      "hook": "Linear silt accretion shifts datum zero by Δz = r · t — burying",
+      "key_stat": "Even a whisper-thin 1.0 mm/yr alluvial silt deposit lifts the entire river valley by 3.0 meters (5.7 ancient royal cubits!) over 3,000 years — meaning the exact flood height that meant 'perfect harvest' under Pharaoh Ramesses II left late-Roman Egypt starving!",
+      "blurb": "Millennial river-floodplain silt accretion calculator converting deposition rate (mm/yr) and centuries into vertical rise (m) and ancient cubit shift.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "EG",
+        "GLOBAL",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
       "tab_labels": [
         "Overview",
         "Calculator",

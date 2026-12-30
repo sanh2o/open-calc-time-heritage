@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1476,
+    "slug": "thermoluminescence-kiln-ceramic-dose-clock",
+    "title": "Thermoluminescence Pottery Dating: How Wet Soil Silently Makes Clay Look 20% Older",
+    "question": "If archaeologists date ancient fired pottery via trapped radiation dose t = D_e / D_annual, how much error sneaks in when soil moisture shields cosmic gamma rays?",
+    "parent": "IndiaEarthAtlas",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "EG",
+      "CN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Bone-Dry Desert (0%)",
+      "paleodoseGy": 9.0,
+      "dryDoseMgyYr": 3.0,
+      "soilWaterPct": 0
+    },
+    {
+      "name": "Semi-Arid (8%)",
+      "paleodoseGy": 9.0,
+      "dryDoseMgyYr": 3.0,
+      "soilWaterPct": 8
+    },
+    {
+      "name": "Temperate Soil (15%)",
+      "paleodoseGy": 9.0,
+      "dryDoseMgyYr": 3.0,
+      "soilWaterPct": 15
+    },
+    {
+      "name": "Wet Floodplain (25%)",
+      "paleodoseGy": 9.0,
+      "dryDoseMgyYr": 3.0,
+      "soilWaterPct": 25
+    },
+    {
+      "name": "Bog / Monsoon (35%)",
+      "paleodoseGy": 9.0,
+      "dryDoseMgyYr": 3.0,
+      "soilWaterPct": 35
+    },
+    {
+      "name": "Ancient Kiln (24 Gy)",
+      "paleodoseGy": 24.0,
+      "dryDoseMgyYr": 3.0,
+      "soilWaterPct": 15
+    }
+  ]
+}

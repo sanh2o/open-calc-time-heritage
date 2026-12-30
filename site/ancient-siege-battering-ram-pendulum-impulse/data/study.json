@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1472,
+    "slug": "ancient-siege-battering-ram-pendulum-impulse",
+    "title": "Siege Battering-Ram Physics: Converting a 2-Tonne Log Into 300 kN of Masonry-Cracking Impact",
+    "question": "If 20 soldiers swing a 1.5-tonne oak battering ram back 45° on 4 m ropes, how many kilojoules of kinetic energy and peak stopping force slam into a timber castle gate?",
+    "parent": "KnowledgeAtlas",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "EG",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Small Hand Ram (300 kg)",
+      "massKg": 300,
+      "ropeM": 2.0,
+      "angleDeg": 35
+    },
+    {
+      "name": "Roman Standard (1.5 t)",
+      "massKg": 1500,
+      "ropeM": 4.0,
+      "angleDeg": 45
+    },
+    {
+      "name": "Heavy Oak (3.0 t)",
+      "massKg": 3000,
+      "ropeM": 4.5,
+      "angleDeg": 45
+    },
+    {
+      "name": "High Arc (60°)",
+      "massKg": 1500,
+      "ropeM": 4.0,
+      "angleDeg": 60
+    },
+    {
+      "name": "Short Pull (25°)",
+      "massKg": 1500,
+      "ropeM": 4.0,
+      "angleDeg": 25
+    },
+    {
+      "name": "Iron-Capped (5.0 t)",
+      "massKg": 5000,
+      "ropeM": 5.0,
+      "angleDeg": 50
+    }
+  ]
+}

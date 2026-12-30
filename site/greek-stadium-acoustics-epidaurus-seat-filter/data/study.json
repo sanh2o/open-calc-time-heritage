@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1478,
+    "slug": "greek-stadium-acoustics-epidaurus-seat-filter",
+    "title": "Epidaurus Amphitheater Acoustics: How Limestone Steps Mute Low Murmurs Under 500 Hz",
+    "question": "How can 14,000 spectators at ancient Epidaurus hear a coin drop on stage 60 meters away while wind and crowd rumble quietly vanish?",
+    "parent": "ANS",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "EG",
+      "IN"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Narrow Seats (0.60 m)",
+      "rowPitchM": 0.6,
+      "distM": 60,
+      "soundMs": 343
+    },
+    {
+      "name": "Epidaurus (0.75 m)",
+      "rowPitchM": 0.75,
+      "distM": 60,
+      "soundMs": 343
+    },
+    {
+      "name": "Wide Steps (0.90 m)",
+      "rowPitchM": 0.9,
+      "distM": 60,
+      "soundMs": 343
+    },
+    {
+      "name": "Cold Night (331 m/s)",
+      "rowPitchM": 0.75,
+      "distM": 60,
+      "soundMs": 331
+    },
+    {
+      "name": "Hot Greek Day (352)",
+      "rowPitchM": 0.75,
+      "distM": 60,
+      "soundMs": 352
+    },
+    {
+      "name": "Grand Arena (1.20 m)",
+      "rowPitchM": 1.2,
+      "distM": 60,
+      "soundMs": 343
+    }
+  ]
+}

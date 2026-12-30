@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1473,
+    "slug": "roman-concrete-pozzolana-seawater-cure-yr",
+    "title": "Roman Marine Concrete vs. Modern Steel-Rebar: The 2,000-Year Saltwater Lifespan Gap",
+    "question": "Why do 2,000-year-old Roman harbors at Caesarea and Pozzuoli stay rock-solid in Mediterranean surf while modern reinforced piers spall apart inside 60 years?",
+    "parent": "KnowledgeAtlas",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "EG",
+      "GB"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Thin Cover (30 mm)",
+      "coverMm": 30,
+      "diffIndex": 5.0,
+      "rebarFree": 0
+    },
+    {
+      "name": "Modern Pier (50 mm)",
+      "coverMm": 50,
+      "diffIndex": 5.0,
+      "rebarFree": 0
+    },
+    {
+      "name": "Marine Code (75 mm)",
+      "coverMm": 75,
+      "diffIndex": 5.0,
+      "rebarFree": 0
+    },
+    {
+      "name": "Silica-Fume (D=1.0)",
+      "coverMm": 75,
+      "diffIndex": 1.0,
+      "rebarFree": 0
+    },
+    {
+      "name": "Cracked OPC (D=15)",
+      "coverMm": 50,
+      "diffIndex": 15.0,
+      "rebarFree": 0
+    },
+    {
+      "name": "Pozzolana Harbor",
+      "coverMm": 75,
+      "diffIndex": 0.5,
+      "rebarFree": 1
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1471,
+    "slug": "lunar-standstill-major-minor-azimuth-swing",
+    "title": "18.6-Year Lunar Standstill: Why the Moon Swings 20° Wider Than the Sun at Stonehenge",
+    "question": "Every 18.6 years, the full moon rises noticeably farther north and south than the solstice sun ever does — how wide is that celestial azimuth swing at your latitude?",
+    "parent": "PanchangAudit",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "IN",
+      "PE"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Equator (0°)",
+      "latDeg": 0,
+      "declinationDeg": 28.58
+    },
+    {
+      "name": "Cusco (13.5°S)",
+      "latDeg": 13.5,
+      "declinationDeg": 28.58
+    },
+    {
+      "name": "Delhi (28.6°N)",
+      "latDeg": 28.6,
+      "declinationDeg": 28.58
+    },
+    {
+      "name": "Stonehenge Major",
+      "latDeg": 51.2,
+      "declinationDeg": 28.58
+    },
+    {
+      "name": "Stonehenge Sun",
+      "latDeg": 51.2,
+      "declinationDeg": 23.44
+    },
+    {
+      "name": "Stonehenge Minor",
+      "latDeg": 51.2,
+      "declinationDeg": 18.3
+    }
+  ]
+}

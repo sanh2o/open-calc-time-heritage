@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1475,
+    "slug": "pythagorean-groma-survey-right-angle-drift",
+    "title": "Roman Groma Grid Error: How a 0.2° Right-Angle Slip Misses a Town Gate by 35 Meters",
+    "question": "Roman surveyors laid out straight roads and rectangular centuriation farms using hanging plumb-bobs — how far off target does a tiny 0.2° twist drift over 10 kilometers?",
+    "parent": "IndiaGeoHarness",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "IN",
+      "EG"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Paced Sight (1.0°)",
+      "angleErrDeg": 1.0,
+      "distKm": 10
+    },
+    {
+      "name": "Sloppy Groma (0.5°)",
+      "angleErrDeg": 0.5,
+      "distKm": 10
+    },
+    {
+      "name": "Good Groma (0.2°)",
+      "angleErrDeg": 0.2,
+      "distKm": 10
+    },
+    {
+      "name": "Expert Crew (0.1°)",
+      "angleErrDeg": 0.1,
+      "distKm": 10
+    },
+    {
+      "name": "Theodolite (0.01°)",
+      "angleErrDeg": 0.01,
+      "distKm": 10
+    },
+    {
+      "name": "Good Groma (1 km)",
+      "angleErrDeg": 0.2,
+      "distKm": 1
+    }
+  ]
+}

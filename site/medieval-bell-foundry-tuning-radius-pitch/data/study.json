@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1474,
+    "slug": "medieval-bell-foundry-tuning-radius-pitch",
+    "title": "Church Bell Scaling Law: Why Dropping Pitch One Octave Multiplies Bronze Weight 8×",
+    "question": "If a cathedral bell sounding middle C (261.6 Hz) weighs 2.5 tonnes, how much molten bronze does the foundry need to cast a bass bell exactly one octave lower?",
+    "parent": "ANS",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "GB",
+      "JP"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "High Chime (523 Hz)",
+      "freqHz": 523.25,
+      "refDiamM": 1.6,
+      "refMassT": 2.5
+    },
+    {
+      "name": "Middle C (262 Hz)",
+      "freqHz": 261.63,
+      "refDiamM": 1.6,
+      "refMassT": 2.5
+    },
+    {
+      "name": "Low G (196 Hz)",
+      "freqHz": 196.0,
+      "refDiamM": 1.6,
+      "refMassT": 2.5
+    },
+    {
+      "name": "Bass C (131 Hz)",
+      "freqHz": 130.81,
+      "refDiamM": 1.6,
+      "refMassT": 2.5
+    },
+    {
+      "name": "Great Tom (110 Hz)",
+      "freqHz": 110.0,
+      "refDiamM": 1.6,
+      "refMassT": 2.5
+    },
+    {
+      "name": "Sub-Bass (82 Hz)",
+      "freqHz": 82.41,
+      "refDiamM": 1.6,
+      "refMassT": 2.5
+    }
+  ]
+}

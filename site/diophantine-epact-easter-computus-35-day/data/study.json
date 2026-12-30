@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1477,
+    "slug": "diophantine-epact-easter-computus-35-day",
+    "title": "Gregorian Easter Computus: Exact Modular Date Across the 35-Day Window (Mar 22 – Apr 25)",
+    "question": "Why does Easter jump wildly between March 22 and April 25 — hitting March 22 only once every century or two while clustering around April 16?",
+    "parent": "PanchangAudit",
+    "section": "DX",
+    "section_name": "Time, Astronomy, Geodesy & Historical Engineering VI",
+    "places": [
+      "GLOBAL",
+      "EU",
+      "GB",
+      "US"
+    ],
+    "hub": "open-calc-time-heritage",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2026 (Apr 5)",
+      "year": 2026,
+      "windowSpan": 35
+    },
+    {
+      "name": "2027 (Mar 28)",
+      "year": 2027,
+      "windowSpan": 35
+    },
+    {
+      "name": "2038 (Apr 25 Max)",
+      "year": 2038,
+      "windowSpan": 35
+    },
+    {
+      "name": "2008 (Mar 23 Early)",
+      "year": 2008,
+      "windowSpan": 35
+    },
+    {
+      "name": "2285 (Mar 22 Min)",
+      "year": 2285,
+      "windowSpan": 35
+    },
+    {
+      "name": "2000 (Apr 23)",
+      "year": 2000,
+      "windowSpan": 35
+    }
+  ]
+}
